@@ -1,6 +1,6 @@
 # OpenV
 
-[![Join the OpenV Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/59jFg4K2Kd)
+[![Join the OpenV Discord](https://img.shields.io/discord/1580597967742836748?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/59jFg4K2Kd)
 
 **OpenV** is an open-source, MIT-licensed, server-authoritative FiveM framework written in TypeScript.
 
