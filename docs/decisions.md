@@ -14,6 +14,9 @@ None.
 
 ## 2026-12-10
 
+- **Phase 1 signed off, Phase 2 unlocked (owner):** every Phase 1 exit criterion met and tested in game. Phase 2
+  (SDKs, character service, headless `openv-gov`, module guides) is ACTIVE; still no NUI.
+
 - **Kernel vs module split confirmed (owner):** tax *application* stays in the kernel ledger (same transaction,
   impossible to forget); tax *policy* belongs to `openv-gov` (Phase 2), publishing through config records;
   `openv-finance` is player-facing money and never computes tax. `/bug` capture and storage stay in the kernel next

@@ -7,7 +7,7 @@ complete roleplay server built on it: characters, jobs, police and EMS, vehicles
 Run it as shipped, or turn modules off and bring your own. Every planned system is in the
 [Feature Catalogue](docs/feature-catalogue.md).
 
-> **Status:** Phase 1 (core kernel) complete: every exit criterion met, awaiting the owner's sign-off for Phase 2.
+> **Status:** Phase 1 (core kernel) signed off. Now: Phase 2, SDKs, characters and the government module.
 > Built: database layer and migrations, sessions, RPC guardrails, telemetry with Discord logs, the state-bag guard,
 > the double-entry ledger, permissions, versioned config records with live tax rules, zones, `doctor`,
 > `support-bundle`, `/bug`, the `openv-devtest` cheating-client checks and the docs site
@@ -37,8 +37,8 @@ A framework a server owner can trust with a real economy and a real staff team:
 | Phase | Scope | Status |
 | :--- | :--- | :--- |
 | Gate S0 | Architecture sign-off (`docs/00`–`05`) | Signed off |
-| 1 | Core kernel and runtime: workspace and tooling, contracts, `openv-core` (database adapter, sessions, RPC, ledger and taxes, RBAC, spatial, state-bag guard, telemetry, diagnostics), docs site | **Complete, awaiting sign-off** |
-| 2 | SDKs and foundational modules: `@openv/sdk-server` / `sdk-client`, characters, `openv-gov` (treasury, tax policy, societies) | Locked |
+| 1 | Core kernel and runtime: workspace and tooling, contracts, `openv-core` (database adapter, sessions, RPC, ledger and taxes, RBAC, spatial, state-bag guard, telemetry, diagnostics), docs site | Signed off |
+| 2 | SDKs and foundational modules: `@openv/sdk-server` / `sdk-client`, characters, `openv-gov` (treasury, tax policy, societies) | **In progress** |
 | 3 | `openv-ui` and `openv-control-plane` | Locked |
 | 4 | Playable base: characters and appearance, HUD, chat, staff panel and anticheat, inventory, finance and shops, vehicles, garages, medical, world | Locked |
 | 5 | Services and jobs: police, EMS, dispatch, MDT, jail, mechanics, businesses, civilian jobs | Locked |

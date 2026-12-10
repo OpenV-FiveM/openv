@@ -45,7 +45,7 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
 6. `framework/apps/docs` building `docs/`; `docs:gen` and `docs:check`; reference pages for everything above;
    `docs/reference/fxserver-apis.md` covering every native used.
 
-**Exit criteria** (all met 2026-12-10; Phase 2 unlocks when the owner signs off)
+**Exit criteria** (all met; signed off by the owner 2026-12-10)
 - [x] `pnpm check`, `pnpm test`, `pnpm build`, `pnpm docs:build` pass in CI.
 - [x] Domain engines have unit tests: ledger (balance, overdraft, idempotent replay, tax rounding, reversal), RBAC
       (precedence, wildcards, expiry), rate limiter, spatial geometry, config publish/rollback, migration ordering. *(Config: the pure merge, diff and
