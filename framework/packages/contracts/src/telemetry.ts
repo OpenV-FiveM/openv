@@ -11,6 +11,8 @@ export const TELEMETRY_EVENTS = {
   'session:started': 'world_activity',
   'session:ended': 'world_activity',
   'rpc:rejected': 'security_telemetry',
+  'state:reverted': 'security_telemetry',
+  'state:refused': 'security_telemetry',
 } as const satisfies Record<string, TelemetryStream>;
 export type TelemetryEventName = keyof typeof TELEMETRY_EVENTS;
 

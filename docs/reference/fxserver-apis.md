@@ -38,6 +38,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `onNet` | `resources/[core]/fv-core/src/server/events/controllers/net.ts` (**`openv-core` RPC module only**) |
 | `emitNet`, `TriggerLatentClientEvent` | `resources/[core]/fv-core/src/server/events/services/transport.ts` (**`openv-core` RPC module only**) |
 | `SetPlayerRoutingBucket`, `SetRoutingBucketEntityLockdownMode`, `SetRoutingBucketPopulationEnabled` | `resources/[core]/fv-core/src/server/routing/managers/buckets.ts` |
+| `GlobalState` | `resources/[core]/fv-core/src/server/identity/controllers/server.ts` |
 | `AddStateBagChangeHandler`, `GetPlayerFromStateBagName`, `Player(id).state`, `Entity(id).state`, `DoesEntityExist`, `NetworkGetNetworkIdFromEntity` | `resources/[core]/fv-core/src/server/state/managers/guard.ts` |
 
 ## Natives — client

@@ -29,6 +29,8 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 | `session:started` | `world_activity` | a player joins | `name` |
 | `session:ended` | `world_activity` | a player leaves or `openv-core` stops | `name`, `reason`, `minutes`, `dropMessage` |
 | `rpc:rejected` | `security_telemetry` | a call is refused ([RPC Reference](/reference/rpc/)) | `failure`, `suppressed`; `subject` is the call name |
+| `state:reverted` | `security_telemetry` | a player's game changed guarded state ([Replicated State](/reference/state/)) | `subject` is `<bag> <key>` |
+| `state:refused` | `security_telemetry` | a second resource tried to write a key it doesn't own | `resource`; `subject` is the key |
 
 Rejections are recorded at most once per 10 seconds per player, failure and call name; `suppressed` counts the ones in
 between.
@@ -56,7 +58,7 @@ up to 200 wait, then the oldest are dropped and the doctor warns.
 | `error` | `openv_webhook_error` | every `error` log line, including players' script errors |
 | `admin` | `openv_webhook_admin` | `config_audit` events (with their slices) |
 | `connection` | `openv_webhook_connection` | `session:started`, `session:ended` |
-| `security` | `openv_webhook_security` | `rpc:rejected` |
+| `security` | `openv_webhook_security` | `rpc:rejected`, `state:reverted`, `state:refused` |
 
 Webhook URLs are secrets: put them in `server.cfg` only, never in a committed file or a bug report.
 

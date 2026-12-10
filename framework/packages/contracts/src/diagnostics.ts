@@ -23,4 +23,6 @@ export const KERNEL_COMMANDS = {
   sessions: 'openv:sessions',
   /** Server console: `openv:ping <source>` calls that player. Client F8: `openv:ping [count]` calls the server. */
   ping: 'openv:ping',
+  /** `openv:state <source> [key value]`: shows a player's guarded state, or sets a key for testing. */
+  state: 'openv:state',
 } as const;

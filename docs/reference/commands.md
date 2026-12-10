@@ -79,3 +79,20 @@ appear once in the server console.
 ```text
 ping x15 in 48 ms: ok 10, rate_limited 5 | session 01KC0Q4M3V7X8Y9Z0A1B2C3D4E, account 1
 ```
+
+## `openv:state`
+
+```text
+openv:state <source>               show a player's guarded state
+openv:state <source> <key> <value> set a key on that player (for testing)
+```
+
+**Who:** the server console only.
+
+The value is read as JSON when it parses (`5`, `true`, `"text"`, `{"a":1}`), otherwise as plain text. Keys follow
+the rules in the [Replicated State Reference](/reference/state/); a refused write prints the reason.
+
+```text
+openv:state 1 ov:job police
+set ov:job = "police"
+```

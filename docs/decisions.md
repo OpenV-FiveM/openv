@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-10
 
+- **State guard (accepted by owner after in-game test):** keys `<module>:<name>` camelCase, values at most 4 096 JSON characters; a
+  second writer is refused (Framework-V only warned); global state is not watched because only the server can write
+  it; events `state:reverted` and `state:refused` go to `security_telemetry` and the Discord security channel;
+  `openv:state` console command for testing.
+
 - **Commits (owner):** once a slice passes the owner's in-game test, agents commit and push it without asking again.
 
 - **Telemetry slice (accepted by owner after in-game test):** convars `openv_environment` (default `development`, Discord only in

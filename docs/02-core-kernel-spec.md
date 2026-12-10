@@ -253,6 +253,8 @@ Pattern from `E:\Framework-V\framework\resources\[core]\fv-core\src\server\state
 - Recommended convars (`server.cfg.example`, from `E:\Framework-V\server-data\server.cfg.example`):
   `sv_stateBagStrictMode true`, `sv_protectServerEntities true`, `sv_filterRequestControl 2`,
   `sv_enableNetworkedSounds false`, `sv_enableNetworkedScriptEntityStates false`. The doctor WARNs if they differ.
+- **Built (Phase 1):** key and size rules, one writer per key (refused + `state:refused`), revert with
+  `state:reverted`, cleanup on session end and `entityRemoved`, `openv:state` (see `docs/reference/state.md`).
 
 ---
 
