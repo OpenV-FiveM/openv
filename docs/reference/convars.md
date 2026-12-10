@@ -1,0 +1,47 @@
+---
+title: Convars Reference
+description: Every server.cfg setting OpenV reads, its default, and the network-security convars openv:doctor expects.
+---
+
+# Convars Reference
+
+Set these in `server.cfg` with `set <name> <value>`. All are optional; an invalid or non-positive value falls back
+to the default. The names are defined in `@openv/contracts` (`DB_CONVARS`).
+
+## Database (`openv-core`)
+
+See the [Database Reference](/reference/database/) for what each one does.
+
+| Convar | Default | Unit |
+| :--- | :--- | :--- |
+| `openv_db_read_timeout_ms` | `2000` | ms, per read |
+| `openv_db_write_timeout_ms` | `3000` | ms, per write |
+| `openv_db_transaction_timeout_ms` | `5000` | ms, per transaction |
+| `openv_db_migration_timeout_ms` | `60000` | ms, per migration statement |
+| `openv_db_connect_timeout_ms` | `30000` | ms to wait for `oxmysql` to connect at boot |
+| `openv_db_slow_query_ms` | `500` | ms; slower calls are logged |
+| `openv_db_breaker_threshold` | `5` | consecutive failures that open the circuit breaker |
+| `openv_db_breaker_cooldown_ms` | `10000` | ms the breaker stays open before a probe |
+
+They are read when `openv-core` starts; restart it after changing one.
+
+## Required by OpenV
+
+| Convar | Notes |
+| :--- | :--- |
+| `mysql_connection_string` | Read by `oxmysql`. Never share it or paste it into a bug report. |
+
+## Network security (checked by `openv:doctor`)
+
+The doctor WARNs if any of these differ (`1`/`true` and `0`/`false` are treated alike). They make the server, not
+clients, the authority over state bags, entities and sounds.
+
+| Convar | Expected |
+| :--- | :--- |
+| `sv_stateBagStrictMode` | `true` |
+| `sv_protectServerEntities` | `true` |
+| `sv_filterRequestControl` | `2` |
+| `sv_enableNetworkedSounds` | `false` |
+| `sv_enableNetworkedScriptEntityStates` | `false` |
+
+`server-data/server.cfg.example` already sets all of them.

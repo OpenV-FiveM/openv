@@ -135,7 +135,7 @@ Requirements: Node 22 or newer, and pnpm (the version pinned in `framework/packa
 | `pnpm dev [name…]` | Rebuild on change; `ensure <name>` in the server console to reload |
 | `pnpm new openv-<name> --group core\|dev` | Scaffold a resource from the template, then run `pnpm install`. (`modules` arrive with the SDK in Phase 2; `ui` is `openv-ui`'s alone) |
 | `pnpm server:deps [--force]` | Download `oxmysql` and cfx default resources (`ox_lib` only if ever adopted, see §3) |
-| `pnpm server` | Start FXServer from `server-data` (`FXSERVER_DIR` in `framework/.env`), forwarding console input |
+| `pnpm server` | Start FXServer from `server-data` (`FXSERVER_DIR` in `framework/.env`), forwarding console input. Downloads missing `server:deps` first, so `pnpm build` then `pnpm server` is the whole local loop |
 | `pnpm check` | `lint`, `format:check`, `typecheck`, `check:invariants`, `docs:check` |
 | `pnpm lint` / `pnpm format` | oxlint / oxfmt (`format:check` only reports) |
 | `pnpm typecheck` | `tsc` per package and per side (`src/domain`, `src/server`, `src/client` separately) |
@@ -230,7 +230,7 @@ UTC; transactions time out after about 30 s inside `oxmysql`
 All SQL goes through `openv-core`'s `DbAdapter`, never through `exports.oxmysql` directly:
 
 - **Per-call deadline.** Every call has a deadline (defaults: reads 2 s, writes 3 s, transactions 5 s, migrations
-  60 s; tunable by convar, names fixed in contracts in Phase 1). The adapter races the `oxmysql` promise against the
+  60 s; tunable by the `openv_db_*` convars in `reference/convars.md`, names fixed in contracts `DB_CONVARS`). The adapter races the `oxmysql` promise against the
   deadline. `oxmysql` cannot cancel a running query, so a timed-out call is **abandoned, not cancelled**: its late
   result is discarded and logged.
 - **Ledger safety under timeouts.** Because an abandoned transaction may still commit, every ledger transaction has a

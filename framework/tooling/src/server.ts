@@ -82,6 +82,9 @@ export async function runServer(): Promise<number> {
     throw new Error('server-data/server.cfg is missing. Copy server.cfg.example and fill in the secrets.');
   }
 
+  // Downloads oxmysql and the default resources on first run; already-installed ones are skipped.
+  await installServerDependencies(false);
+
   const child = spawn(executable, ['+exec', 'server.cfg'], {
     cwd: SERVER_DATA_DIR,
     stdio: ['pipe', 'inherit', 'inherit'],

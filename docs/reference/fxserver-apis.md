@@ -25,6 +25,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `GetConvar` | `packages/core-server/src/logger.ts` |
 | `GetConvarInt` | `resources/[core]/fv-core/src/server/identity/managers/queue.ts` |
 | `ExecuteCommand` | `resources/[core]/fv-core/src/server/permissions/managers/sessions.ts` |
+| `RegisterCommand` (server console commands; `source` is `0` for the console) | `resources/[core]/fv-core/src/server/permissions/controllers/commands.ts`, `resources/[core]/fv-core/src/server/identity/controllers/server.ts` |
 | `LoadResourceFile` | `resources/[core]/fv-core/src/server/db/services/migrations.ts` |
 | `GetCurrentResourceName` | `packages/core-server/src/lifecycle.ts` (`onThisResourceStop`) |
 | `GetInvokingResource` | `resources/[core]/fv-core/src/server/api/install.ts` |

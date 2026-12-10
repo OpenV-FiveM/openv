@@ -314,7 +314,7 @@ Prints one line per check as `PASS` / `WARN` / `FAIL`, each non-PASS followed by
 | RBAC | at least one owner role member; no orphaned overrides |
 | Telemetry | buffer healthy; dropped-event count |
 
-`openv:doctor --json` prints the same report as JSON for tools.
+`openv:doctor --json` prints the same report as JSON for tools. Phase 1 runs it from the server console only; usage and current checks: `docs/reference/commands.md`.
 
 ### 9.2 `openv:support-bundle`
 

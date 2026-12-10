@@ -1,3 +1,5 @@
+export * from './db.ts';
+export * from './diagnostics.ts';
 export * from './ids.ts';
 export * from './ledger.ts';
 export * from './money.ts';

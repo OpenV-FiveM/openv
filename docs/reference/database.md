@@ -1,0 +1,113 @@
+---
+title: Database Reference
+description: How OpenV talks to MariaDB through oxmysql, its timeout and circuit-breaker rules, migrations, and every table openv-core owns.
+---
+
+# Database Reference
+
+> **Status:** Phase 1, in progress. The adapter, the migration runner and the ledger tables exist
+> (`openv-core` `src/runtime/db/`, `src/domain/db/`, `src/domain/migrations/`, `migrations/`). Other kernel tables
+> from [Core Kernel Specification §2.1](/02-core-kernel-spec/) are added by later migrations as their subsystems land.
+> Design: [Workspace & Tooling §6](/01-workspace-and-tooling/).
+
+## Requirements
+
+- MariaDB with the upstream [`oxmysql`](https://overextended.dev/oxmysql) resource started **before** `openv-core`.
+- `set mysql_connection_string "mysql://user:password@host/database?charset=utf8mb4"` in `server.cfg`.
+- Database charset `utf8mb4`. Recommended: MariaDB time zone UTC (`default-time-zone = '+00:00'`). OpenV writes UTC
+  times itself either way; the setting only affects `NOW()` in manual queries.
+
+## The adapter
+
+All SQL goes through `openv-core`'s `DbAdapter`. No resource calls `exports.oxmysql` directly, and `pnpm check`
+rejects SQL strings outside `openv-core/src/runtime/db/` and `src/server/**/services/` folders.
+
+| Call kind | Methods | Default deadline |
+| :--- | :--- | :--- |
+| read | `query`, `single`, `scalar` | 2 s |
+| write | `insert` (returns the insert id), `update` (returns affected rows) | 3 s |
+| transaction | `transaction(label, fn)`; `fn` returns `true` to commit, `false` to roll back | 5 s |
+| migration | DDL run by the migration runner | 60 s |
+
+Every call returns a `Result`. Expected failures never throw:
+
+| Reason | Meaning |
+| :--- | :--- |
+| `db_unavailable` | The circuit breaker is open; the call was not attempted. |
+| `db_timeout_unknown` | The deadline passed. `oxmysql` cannot cancel a query, so the call was **abandoned**: it may still complete. If it does, the console logs a late result. Writes that must not run twice (ledger) use idempotency keys. |
+| `db_error` | The database returned an error; `message` has its text. |
+
+**Circuit breaker.** After `openv_db_breaker_threshold` consecutive failures or timeouts (default 5) the breaker
+opens and every call fails with `db_unavailable` for `openv_db_breaker_cooldown_ms` (default 10 s). Then one probe
+call is let through: success closes the breaker, failure re-opens it. Transitions are logged to the console.
+
+**Slow-query log.** A call slower than `openv_db_slow_query_ms` (default 500 ms) is logged as a warning with its SQL
+template (whitespace collapsed, first 160 characters) and the `correlationId`. **Parameter values are never
+logged.** All tuning convars are listed in the [Convars Reference](/reference/convars/).
+
+## Migrations
+
+- A resource ships `migrations/NNNN_snake_case.sql`. The build copies them next to the manifest and writes
+  `migrations/index.json`, the sorted list of files.
+- On start, `openv-core` creates `ov_schema_migrations`, then applies the files that are not yet recorded, in order,
+  one statement at a time. Each file is recorded with the SHA-256 of its contents (line endings normalised to LF).
+  Resources migrate one at a time.
+- **Forward only.** The runner stops the resource and `openv:doctor` reports FAIL when:
+  - an applied file's checksum changed (`checksum_drift`): add a new migration instead of editing one;
+  - an applied file is no longer shipped (`unknown_applied`);
+  - a new file sorts before one that is already applied (`out_of_order`): renumber it.
+- **Write every statement idempotently** (`CREATE TABLE IF NOT EXISTS`, `ADD COLUMN IF NOT EXISTS`, …). MariaDB
+  commits DDL immediately, so a file that fails halfway is re-run from the top on the next start.
+- One statement per query: no `DELIMITER`, stored procedures or triggers. Comments (`--`, `#`, `/* */`) are fine.
+- Every table is prefixed `ov_`, owned by exactly one resource, `InnoDB`, `utf8mb4`, with times as `DATETIME(3)` UTC.
+
+## Tables owned by `openv-core`
+
+### `ov_schema_migrations`
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `resource` | `VARCHAR(64)` | Primary key with `name` |
+| `name` | `VARCHAR(128)` | File name, e.g. `0001_create_ledger.sql` |
+| `checksum` | `CHAR(64)` | SHA-256 hex of the file (LF line endings) |
+| `applied_at` | `DATETIME(3)` | UTC |
+
+### `ov_ledger_accounts` (migration `0001_create_ledger.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` auto-increment | `LedgerAccountId` |
+| `owner` | `VARCHAR(80)` | `PrincipalId`, e.g. `character:42`. Indexed with `kind` |
+| `kind` | `VARCHAR(16)` | A ledger account kind ([Ledger Reference](/reference/ledger/)) |
+| `currency` | `CHAR(3)` | |
+| `balance` | `BIGINT` | Minor units. Cache of the sum of the account's entries |
+| `overdraft_limit` | `BIGINT` | Default 0 |
+| `frozen` | `TINYINT(1)` | Default 0 |
+| `created_at`, `updated_at` | `DATETIME(3)` | UTC |
+
+### `ov_ledger_transactions`
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` auto-increment | `LedgerTransactionId` |
+| `idempotency_key` | `VARCHAR(128)` | **Unique.** A retry with the same key returns the original receipt |
+| `correlation_id` | `CHAR(26)` | ULID. Indexed |
+| `category` | `VARCHAR(32)` | A transaction category |
+| `actor` | `VARCHAR(80)` | `PrincipalId` that caused it |
+| `gross`, `tax` | `BIGINT` | Minor units; `tax` defaults to 0 |
+| `tax_rule_id` | `VARCHAR(64)` NULL | The tax rule applied |
+| `reverses` | `BIGINT UNSIGNED` NULL | Only on `reversal` transactions. **Unique** (a transaction can be reversed once). Foreign key to `id` |
+| `memo` | `VARCHAR(255)` NULL | |
+| `created_at` | `DATETIME(3)` | UTC. Indexed |
+
+### `ov_ledger_entries`
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` auto-increment | |
+| `transaction_id` | `BIGINT UNSIGNED` | Foreign key to `ov_ledger_transactions.id` |
+| `account_id` | `BIGINT UNSIGNED` | Foreign key to `ov_ledger_accounts.id`. Indexed with `id` for statements |
+| `delta` | `BIGINT` | Signed minor units. The entries of one transaction sum to 0 |
+| `balance_after` | `BIGINT` | The account balance after this entry |
+
+Entries and transactions are never updated or deleted; corrections are `reversal` transactions.

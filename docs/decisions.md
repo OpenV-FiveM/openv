@@ -14,6 +14,19 @@ None.
 
 ## 2026-12-10
 
+- **Local dev loop (owner):** like Framework-V, the owner only runs `pnpm build` then `pnpm server`; the agent does
+  the one-time setup. `pnpm server` now downloads missing server dependencies itself. The local `server.cfg` and
+  `.env` reuse Framework-V's FXServer artifacts and secrets, with a separate `openv` database on the same MariaDB.
+  `ensure [dev]` is commented out until `openv-devtest` exists.
+
+- **Database slice (accepted by owner: "yeah push this slice"):** the ledger tables carry `gross`, `tax`, `tax_rule_id` and `reverses`
+  (unique, so a transaction is reversed at most once) in addition to the columns listed in `docs/02` §2.1, so an
+  idempotent retry can return the original receipt. Migration statements must be idempotent because MariaDB DDL
+  auto-commits. Adapter deadlines and breaker settings are `openv_db_*` convars (`docs/reference/convars.md`).
+  `openv:doctor` is server-console only until RBAC storage exists, and runs once at boot. If the database is
+  unreachable at boot, `openv-core` stays up in a `failed` state (doctor FAIL) instead of erroring out. See
+  `docs/reference/database.md` and `docs/reference/commands.md`.
+
 - **GitHub layout (owner):** set up the `OpenV-FiveM` GitHub organisation like WHIPFX, with **one source repo per
   resource** (chosen over a single monorepo after the trade-offs were explained). Repos are **public** from the
   start. The local repo gets a fresh `OpenV-FiveM` repo (no existing GitHub repo to reuse). Design confirmed by the
