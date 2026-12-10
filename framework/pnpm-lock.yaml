@@ -272,6 +272,9 @@ importers:
       '@openv/contracts':
         specifier: workspace:*
         version: link:../../../packages/contracts
+      '@openv/sdk-client':
+        specifier: workspace:*
+        version: link:../../../packages/sdk-client
       '@openv/shared':
         specifier: workspace:*
         version: link:../../../packages/shared

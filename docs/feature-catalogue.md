@@ -55,8 +55,8 @@ Inventoried 2026-12-10 from `docs/05-roadmap.md`, Framework-V (`packages/core-se
 | Scheduler | cron and interval jobs with pause, resume and skip, on the shared UTC cron | SDK | In progress |
 | Module template | `pnpm new <name> --group modules`: SDK only, no kernel imports (enforced by `pnpm check`) | tooling | In progress |
 | Sample module | built only on the SDK; proves the exit criterion in game | `[modules]` | In progress |
-| Characters: store | `ov_characters`: names, date of birth, gender, state id (never reused), position, health, armour, metadata; soft delete | `openv-core` | Planned |
-| Characters: rules | per-account limit (config, staff node for more), name and age validation, play/logout, periodic and drop saves | `openv-core` | Planned |
+| Characters: store | `ov_characters`: names, date of birth, gender, state id (never reused), position, health, armour, metadata; soft delete | `openv-core` | In progress |
+| Characters: rules | per-account limit (config, staff node for more), name and age validation, play/logout, periodic and drop saves | `openv-core` | In progress |
 | Characters: spawn | last location, default spawn points as config records, `characters:spawnPoints` / `spawnOverride` hooks (jail, ICU later) | `openv-core` | Planned |
 | Characters: staff commands | list, logout a player, logout all | `openv-core` | Planned |
 | Characters: AFK at selection | warn, then kick; staff exempt; on/off as config | `openv-core` | Planned |

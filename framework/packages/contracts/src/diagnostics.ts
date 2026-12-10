@@ -45,9 +45,13 @@ export const KERNEL_COMMANDS = {
   bugs: 'bugs',
   /** F8 in `openv-devtest`: `devtest <ping|badpayload|flood|forbidden|forge>`. */
   devtest: 'devtest',
+  /** F8 in `openv-devtest`: `char <list|create|delete>` until the character screen (Phase 4). */
+  char: 'char',
   zones: 'zones',
   /** `buckets` lists managed routing buckets; `buckets move <server id> <bucket>` moves a player. */
   buckets: 'buckets',
+  /** Console: `characters <account id>` lists an account's characters, deleted ones included. */
+  characters: 'characters',
 } as const;
 
 /** Resources that must never run in production; `doctor` fails when one is started there. */

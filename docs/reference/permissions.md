@@ -61,6 +61,8 @@ OpenV starts with:
 | `moderator` | | none yet |
 | `admin` | `moderator` | `economy.ledger.taxes.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back boundary tax rules (economy.taxRules config records). |
 | `world.spatial.zones.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back zones (spatial.zones config records). |
+| `players.characters.rules.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back character rules (characters.rules config records). |
+| `players.characters.limit.bypass` | `low` | `openv-core` | Have up to 100 characters instead of the characters.rules limit. |
 | `system.kernel.diagnostics.probe` | `low` | `openv-core` | Call kernel:permissionProbe (used by openv-devtest to prove permission checks on RPCs). |
 | `system.rbac.grants.manage` |
 | `owner` | `admin` | `*` (everything) |

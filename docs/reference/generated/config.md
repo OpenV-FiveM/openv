@@ -14,5 +14,6 @@ Namespaces match `^[a-z][a-zA-Z0-9]*\.[a-z][a-zA-Z0-9]*$`, keys match
 
 | Namespace |
 | :--- |
+| `characters.rules` |
 | `economy.taxRules` |
 | `spatial.zones` |

@@ -256,3 +256,20 @@ Append-only history of [config records](/reference/config/). A row's payload nev
 | `description` | `VARCHAR(1000)` | The player's text |
 | `snapshot` | `LONGTEXT` | Redacted JSON: position, routing bucket, zones, the session's last 20 telemetry events, started resources and versions. No IP addresses |
 | `created_at` | `DATETIME(3)` | UTC, indexed |
+
+### `ov_characters` (migration `0008_create_characters.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` | Auto-increment primary key |
+| `account_id` | `BIGINT UNSIGNED` | Owner; foreign key to `ov_accounts`; indexed with `deleted_at` |
+| `state_id` | `INT UNSIGNED` | Player-facing, unique, never reused |
+| `first_name`, `last_name` | `VARCHAR(32)` | Capitalised on create |
+| `dob` | `DATE` | |
+| `gender` | `ENUM('male','female')` | |
+| `position` | `JSON NULL` | `{x, y, z, heading}` in the shared world (written from part 2) |
+| `health`, `armour` | `SMALLINT` | Defaults 200 and 0 (written from part 2) |
+| `metadata` | `JSON NULL` | Kernel-owned extras |
+| `created_at` | `DATETIME(3)` | UTC |
+| `last_played_at` | `DATETIME(3) NULL` | Last spawn |
+| `deleted_at` | `DATETIME(3) NULL` | Soft delete |

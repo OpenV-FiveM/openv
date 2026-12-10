@@ -38,6 +38,8 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 | `rbac:overrideExpired` | `config_audit` | an override expired and was removed | `pattern`, `effect`, `grantedBy` |
 | `command:used` | `world_activity` | any server-console command is run (before it runs) | `command`, `args` |
 | `diagnostics:bundleCreated` | `world_activity` | a support bundle is stored | `withConfig`, `bytes` |
+| `characters:created` | `world_activity` | a player created a character; `subject` is `character:<id>` | `stateId`, `name` |
+| `characters:deleted` | `world_activity` | a player deleted a character | none |
 | `example:greeted` | `world_activity` | `openv-example` answered `example:greet`; `actor` is `resource:openv-example` | `zones`, `note` |
 | `diagnostics:bugReported` | `world_activity` | a player files a bug report; `subject` is `bug:<number>` | `length` |
 | `session:started` | `world_activity` | a player joins | `name` |

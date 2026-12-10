@@ -57,4 +57,6 @@ export const KERNEL_CONFIG_NAMESPACES = {
   taxRules: 'economy.taxRules',
   /** One record per zone; the key is the zone id (docs/reference/spatial.md). */
   zones: 'spatial.zones',
+  /** One record, `default`: character limits and rules (docs/reference/characters.md). */
+  characterRules: 'characters.rules',
 } as const;

@@ -74,6 +74,11 @@ channel in production ([Telemetry Reference](/reference/telemetry/)).
 One record per zone; the key is the zone id. Permission: `world.spatial.zones.publish` (critical). Fields and
 shapes: [Zones Reference](/reference/spatial/).
 
+### `characters.rules`
+
+One record, key `default`: character limit, first state id and age range. Defaults ship in code. Permission:
+`players.characters.rules.publish` (critical). Fields: [Characters Reference](/reference/characters/#rules-charactersrules).
+
 ### `economy.taxRules`
 
 One record per boundary tax rule; the key is the rule id. No defaults ship: there is no tax until an operator

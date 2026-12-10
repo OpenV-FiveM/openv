@@ -12,6 +12,8 @@ Tiers and roles: [Permissions Reference](/reference/permissions/).
 | Node | Risk tier | What it allows |
 | :--- | :--- | :--- |
 | `economy.ledger.taxes.publish` | `critical` | Draft, publish, discard and roll back boundary tax rules (economy.taxRules config records). |
+| `players.characters.limit.bypass` | `low` | Have up to 100 characters instead of the characters.rules limit. |
+| `players.characters.rules.publish` | `critical` | Draft, publish, discard and roll back character rules (characters.rules config records). |
 | `system.kernel.diagnostics.probe` | `low` | Call kernel:permissionProbe (used by openv-devtest to prove permission checks on RPCs). |
 | `system.rbac.grants.critical` | `critical` | Grant critical-tier overrides longer than the configured maximum duration, or permanently. |
 | `system.rbac.grants.manage` | `critical` | Grant and revoke personal permission overrides (only for nodes you hold yourself). |

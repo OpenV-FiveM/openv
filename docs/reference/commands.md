@@ -200,6 +200,22 @@ buckets release <bucket>             release a bucket: players back to 0, leftov
 
 Buckets are created by modules through the [SDK](/reference/sdk/); see its routing rules.
 
+## `characters`
+
+```text
+characters <account id>     every character on the account: id, state id, name, date of birth, gender, last played, deleted
+```
+
+## `char` (F8, `openv-devtest`)
+
+```text
+char list
+char create <first> <last> <YYYY-MM-DD> <male|female>
+char delete <id>
+```
+
+Drives the [character RPCs](/reference/characters/) until the character screen exists.
+
 ## `events`
 
 ```text

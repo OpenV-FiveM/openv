@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-10
 
+- **Characters part 1:** `ov_characters` (migration 0008) and create / list / delete, following Framework-V
+  (`migrations/0007_create_characters.sql`, `characters/services/{store,play}.ts`): names 2–20 letters with inner
+  `'` and `-`, age 18–100, 3 per account, state ids never reused. Rules are the `characters.rules` config record
+  (node `players.characters.rules.publish`); `players.characters.limit.bypass` allows 100. No phone, bio or origin
+  columns. Creations are queued in-process instead of retrying on a duplicate state id. F8 `char` lives in
+  `openv-devtest` until the Phase 4 character screen.
+
 - **Hooks and scheduler (slice 1b):** hooks are declared in `@openv/contracts` `HOOKS`, each with the one resource
   allowed to run it (Framework-V let any resource run any hook); handlers have a 5 s timeout and are removed when
   their resource stops (pattern: Framework-V `fv-core/src/server/hooks/managers/hooks.ts`). The scheduler lives in

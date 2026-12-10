@@ -9,6 +9,80 @@ description: Every RPC in @openv/contracts with its exact input and output shape
 
 Every RPC declared in `@openv/contracts`. Direction and meaning: [RPC Reference](/reference/rpc/).
 
+## `characters:create`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+
+```ts
+input: {
+  firstName: string;
+  lastName: string;
+  dob: string;
+  gender: "male" | "female";
+}
+
+output: {
+  ok: true;
+  value: {
+    id: number;
+    stateId: number;
+    firstName: string;
+    lastName: string;
+    dob: string;
+    gender: "male" | "female";
+    lastPlayedAt: unknown;
+  };
+} | {
+  ok: false;
+  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable";
+}
+```
+
+## `characters:delete`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+
+```ts
+input: {
+  id: number;
+}
+
+output: {
+  ok: true;
+  value: null;
+} | {
+  ok: false;
+  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable";
+}
+```
+
+## `characters:list`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+
+```ts
+input: null
+
+output: {
+  ok: true;
+  value: {
+    characters: {
+      id: number;
+      stateId: number;
+      firstName: string;
+      lastName: string;
+      dob: string;
+      gender: "male" | "female";
+      lastPlayedAt: unknown;
+    }[];
+    max: number;
+  };
+} | {
+  ok: false;
+  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable";
+}
+```
+
 ## `example:greet`
 
 - Rate limit (per session, when a client calls): 10/s, burst 10 (default)

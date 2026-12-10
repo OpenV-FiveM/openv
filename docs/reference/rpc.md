@@ -59,6 +59,9 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `kernel:ping` | client → server | returns the caller's session id, account id and server time |
 | `kernel:probe` | server → client | answers `null`; used by `ping <source>` |
 | `kernel:permissionProbe` | client → server | answers `{ allowed: true }` only to holders of `system.kernel.diagnostics.probe` |
+| `characters:list` | client → server | your characters and limit ([Characters](/reference/characters/)) |
+| `characters:create` | client → server | create a character; name, date of birth and limit rules apply ([Characters](/reference/characters/)) |
+| `characters:delete` | client → server | soft-delete one of your characters ([Characters](/reference/characters/)) |
 | `kernel:reportBug` | client → server | `bug <text>` in F8: stores a snapshot in `ov_bug_reports`, answers `{ id }`; 1 per minute, burst 3 |
 | `example:greet` | client → server | `openv-example`: answers the caller's principal, the zones the server sees them in and a greeting count ([SDK](/reference/sdk/)) |
 | `spatial:zones` | client → server | one page (100) of enabled zones; 20/s, burst 40 ([Zones](/reference/spatial/)) |
