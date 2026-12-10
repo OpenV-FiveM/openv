@@ -15,6 +15,7 @@
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "check:invariants": "tsx tooling/src/cli.ts check-invariants",
+    "docs:gen": "tsx tooling/src/cli.ts docs-gen",
     "docs:check": "tsx tooling/src/cli.ts docs-check",
     "check": "oxlint && oxfmt --check . && pnpm typecheck && pnpm check:invariants && pnpm docs:check",
     "test": "vitest run",

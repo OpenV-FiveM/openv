@@ -15,3 +15,33 @@ describe('docs-check', () => {
     expect(internalLinks(md)).toEqual(['./a.md', '/02-x/']);
   });
 });
+
+describe('docs-check contract checks', () => {
+  it('finds undocumented and unknown names', async () => {
+    const { crossCheck } = await import('./docs-check.ts');
+    const page = '| `a:one` | x |\n| `a:ghost` | y |\nsee `a:two now`';
+    const issues = crossCheck('p.md', page, ['a:one', 'a:two', 'a:three'], /^a:\w+$/).map((i) => i.message);
+    expect(issues).toEqual([
+      '`a:three` is in @openv/contracts but not documented here',
+      '`a:ghost` is documented here but missing from @openv/contracts',
+    ]);
+  });
+
+  it('compares migrations with database.md', async () => {
+    const { checkTables } = await import('./docs-check.ts');
+    const issues = checkTables(['ov_a', 'ov_b'], '### `ov_a`\n### `ov_c` (old)').map((i) => i.message);
+    expect(issues).toEqual([
+      'table `ov_b` is not documented',
+      'table `ov_c` is documented but no migration creates it',
+    ]);
+  });
+
+  it('lists natives called in code but missing from the ledger', async () => {
+    const { unlistedNatives } = await import('./docs-check.ts');
+    const declared = new Set(['GetPlayerPed', 'GetEntityCoords', 'setTimeout', 'DropPlayer']);
+    const code =
+      'GetPlayerPed(src); obj.DropPlayer(x); // DropPlayer(y)\nsetTimeout(f, 1); GetEntityCoords(p);';
+    expect(unlistedNatives(declared, [code], '| `GetPlayerPed`, `GetEntityCoords(entity)` |')).toEqual([]);
+    expect(unlistedNatives(declared, ['DropPlayer(1)'], '')).toEqual(['DropPlayer']);
+  });
+});

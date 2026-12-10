@@ -2,6 +2,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { buildResource, watchResource } from './build.ts';
 import { runDocsCheck } from './docs-check.ts';
+import { writeGeneratedReference } from './docs-gen.ts';
 import { runInvariantChecks } from './invariants.ts';
 import { log } from './log.ts';
 import { discoverResources } from './resources.ts';
@@ -15,7 +16,8 @@ const USAGE = `Usage (run from framework/):
   pnpm server:deps [--force]          Download oxmysql and FiveM's default resources
   pnpm server                         Start FXServer from server-data (needs FXSERVER_DIR in .env; runs server:deps first if needed)
   pnpm check:invariants               Static architecture checks
-  pnpm docs:check                     Docs frontmatter and link checks`;
+  pnpm docs:gen                       Regenerate docs/reference/generated from @openv/contracts
+  pnpm docs:check                     Docs checks (frontmatter, links, generated reference, contracts, tables, natives)`;
 
 async function main(): Promise<number> {
   const { positionals, values } = parseArgs({
@@ -77,6 +79,12 @@ async function main(): Promise<number> {
       for (const v of violations) log.error(v.rule, `${v.file}:${v.line} ${v.message}`);
       if (violations.length === 0) log.success('invariants', 'all checks passed');
       return violations.length > 0 ? 1 : 0;
+    }
+
+    case 'docs-gen': {
+      const files = await writeGeneratedReference();
+      log.success('docs', `wrote docs/reference/generated/{${files.join(',')}}`);
+      return 0;
     }
 
     case 'docs-check': {

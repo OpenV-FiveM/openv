@@ -144,8 +144,8 @@ Requirements: Node 22 or newer, and pnpm (the version pinned in `framework/packa
 | `pnpm typecheck` | `tsc` per package and per side (`src/domain`, `src/server`, `src/client` separately) |
 | `pnpm check:invariants` | The static checks in §5 |
 | `pnpm test` | vitest |
-| `pnpm docs:gen` | Regenerate `docs/reference/generated/*` from `@openv/contracts` *(planned, Phase 1)* |
-| `pnpm docs:check` | Docs checks from `04-public-docs-site.md` §4. Implemented so far: frontmatter and internal links |
+| `pnpm docs:gen` | Regenerate `docs/reference/generated/*` from `@openv/contracts`; run it after changing a contract |
+| `pnpm docs:check` | Every docs check from `04-public-docs-site.md` §4 (part of `pnpm check`) |
 | `pnpm docs:dev` / `pnpm docs:build` | Docs site dev server / static build |
 
 ## 5. Resource configuration and the generated manifest

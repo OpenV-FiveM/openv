@@ -14,6 +14,12 @@ None.
 
 ## 2026-12-10
 
+- **`docs:gen` and the full `docs:check`:** generated reference pages for RPCs, events, permission nodes, telemetry
+  and config namespaces come from `@openv/contracts` (shapes from the zod schemas via `z.toJSONSchema`). `docs:check`
+  now also fails on stale generated pages, contract names missing from (or unknown to) their reference pages,
+  undocumented `ov_*` tables, and natives (any function the `@citizenfx` typings declare) missing from the API
+  ledger. Its first run found `kernel:clientError` missing from the RPC reference; fixed.
+
 - **Docs site built (`framework/apps/docs`):** Astro 7 + Starlight 0.43 render `docs/` in place; Astro 7's default
   Markdown processor needs `@astrojs/markdown-remark` for remark plugins, so it is a dependency. A remark plugin
   drops each page's leading H1 and rewrites links, so pages stay readable on GitHub. Deployed to GitHub Pages by

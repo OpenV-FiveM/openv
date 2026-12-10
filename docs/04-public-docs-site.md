@@ -48,18 +48,23 @@ Reference pages carry side badges (`server`, `client`, `shared`) and a risk-tier
 ## 4. Keeping docs in sync with code
 
 1. **Rule (AGENTS.md §4):** any change to a public surface ships its docs in the same commit.
-2. **Generated reference.** `pnpm docs:gen` reads `@openv/contracts` and writes
-   `docs/reference/generated/{rpc,events,permissions,telemetry,config}.md` (and later SDK pages via TypeDoc-style
-   extraction). Generated files have a header saying so and are never hand-edited.
+2. **Generated reference.** `pnpm docs:gen` (`framework/tooling/src/docs-gen.ts`) reads `@openv/contracts` and writes
+   `docs/reference/generated/{rpc,events,permissions,telemetry,config}.md`: every RPC and event with its exact input,
+   output or payload shape (from the zod schemas), rate limit and permission; every permission node and risk tier;
+   every telemetry event and stream; every config namespace. Generated files say so in a header and are never
+   hand-edited. Direction and meaning stay on the hand-written pages, which the generated ones link to.
 3. **`pnpm docs:check`** (part of `pnpm check` and CI) fails when:
-   - generated reference is stale (regenerate and diff);
+   - a generated page is stale or no longer generated (run `pnpm docs:gen`);
    - a page lacks `title` / `description`;
-   - an internal link or anchor is broken;
-   - a permission node, command, RPC, telemetry event or config namespace exists in contracts but is missing from the
-     reference (or the reverse);
-   - an `ov_*` table exists in migrations but not in `docs/reference/database.md`;
-   - a native used in code is missing from `docs/reference/fxserver-apis.md` (name scan of `src/runtime/` and client
-     folders).
+   - an internal link points at no page;
+   - an RPC, event, permission node, telemetry event, config namespace or console command is in contracts but not on
+     its reference page (`rpc.md`, `permissions.md`, `telemetry.md`, `config.md`, `commands.md`), or a name
+     in the first column of the RPC, permission or telemetry tables is not in contracts;
+   - an `ov_*` table created by a migration has no heading of its own in `docs/reference/database.md`, or the
+     reverse;
+   - code outside `src/domain/` calls a function the `@citizenfx` typings declare and
+     `docs/reference/fxserver-apis.md` does not list (standard JavaScript timers excepted).
+   Links to a heading (`page.md#section`) are checked for the page only, not the heading.
 4. **PR template** includes the Task Gate's "Public docs sync" item.
 5. **`pnpm docs:build`** builds the site with Starlight's search (Pagefind); CI publishes `main`.
 
