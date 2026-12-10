@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-10
 
+- **Community Discord (owner):** OpenV gets its own Discord server. The agent drafted the channel, role and rules
+  layout; the owner asked the agent to manage Discord. Built by a re-runnable script kept outside the repos
+  (`D:\FiveM\OpenV-discord`). Invite: https://discord.gg/59jFg4K2Kd (README and org profile). Security reports
+  still go to GitHub private vulnerability reporting, never to Discord.
+
 - **Local dev loop (owner):** like Framework-V, the owner only runs `pnpm build` then `pnpm server`; the agent does
   the one-time setup. `pnpm server` now downloads missing server dependencies itself. The local `server.cfg` and
   `.env` reuse Framework-V's FXServer artifacts and secrets, with a separate `openv` database on the same MariaDB.

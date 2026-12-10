@@ -66,6 +66,11 @@ pnpm check && pnpm test && pnpm build
 - [Decisions Log](docs/decisions.md)
 - [Verified FXServer & oxmysql API Ledger](docs/reference/fxserver-apis.md)
 
+## Community
+
+Join the [OpenV Discord](https://discord.gg/59jFg4K2Kd) for announcements, help and development chat. Security issues
+are never reported there: use GitHub's private vulnerability reporting.
+
 ## Contributing
 
 Read [`AGENTS.md`](AGENTS.md) first. It applies to human contributors and AI agents alike: phase locks,
