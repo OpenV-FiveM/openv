@@ -1,4 +1,6 @@
 import type {
+  BucketOptions,
+  RoutingFailure,
   LedgerAccount,
   ModuleReversal,
   ModuleTelemetry,
@@ -43,6 +45,23 @@ export const Zones = {
   ofPlayer: (source: number): string[] => core().zonesOfPlayer(source),
   contains: (source: number, id: string): boolean => core().zonesContain(source, id),
   at: (point: Vec3, bucket: number): string[] => core().zonesAt(point, bucket),
+};
+
+/**
+ * Routing buckets (separate worlds). Buckets belong to the resource that made them and are released when it stops;
+ * players inside go back to the world (bucket 0) and leftover entities are deleted.
+ */
+export const Routing = {
+  create: (options: BucketOptions = {}): number => core().routingCreate(options),
+  /** The bucket with this name, created if there is none (one per apartment, say). */
+  named: (name: string, options: BucketOptions = {}): number => core().routingNamed(name, options),
+  find: (name: string): number | null => core().routingFind(name),
+  bucketOf: (source: number): number => core().routingBucketOf(source),
+  movePlayer: (source: number, bucket: number, correlationId?: string): Result<true, RoutingFailure> =>
+    core().routingMovePlayer(source, bucket, correlationId ?? null),
+  moveEntity: (entity: number, bucket: number): Result<true, RoutingFailure> =>
+    core().routingMoveEntity(entity, bucket),
+  release: (bucket: number): Result<true, RoutingFailure> => core().routingRelease(bucket),
 };
 
 /** Server-only writes; the first resource to write a key owns it. */

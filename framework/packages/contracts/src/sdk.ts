@@ -10,6 +10,7 @@ import type {
 import type { MinorUnits } from './money.ts';
 import type { Result } from './result.ts';
 import type { CallResult } from './rpc.ts';
+import type { BucketOptions, RoutingFailure } from './routing.ts';
 import type { Vec3 } from './spatial.ts';
 import type { StateFailure, StateTarget } from './state.ts';
 import type { ConfigFailure } from './config.ts';
@@ -91,6 +92,17 @@ export interface KernelServerExports {
   zonesOfPlayer(source: number): string[];
   zonesContain(source: number, id: string): boolean;
   zonesAt(point: Vec3, bucket: number): string[];
+  routingCreate(options: BucketOptions): number;
+  routingNamed(name: string, options: BucketOptions): number;
+  routingFind(name: string): number | null;
+  routingBucketOf(source: number): number;
+  routingMovePlayer(
+    source: number,
+    bucket: number,
+    correlationId: string | null,
+  ): Result<true, RoutingFailure>;
+  routingMoveEntity(entity: number, bucket: number): Result<true, RoutingFailure>;
+  routingRelease(bucket: number): Result<true, RoutingFailure>;
   stateSet(target: StateTarget, key: string, value: unknown): Result<true, StateFailure>;
   telemetryRecord(name: TelemetryEventName, input: ModuleTelemetry): Result<true, TelemetryFailure>;
   logWrite(level: LogLevel, scope: string, message: string, fields: Record<string, unknown> | null): void;
@@ -125,6 +137,13 @@ export const KERNEL_SERVER_EXPORTS = [
   'zonesOfPlayer',
   'zonesContain',
   'zonesAt',
+  'routingCreate',
+  'routingNamed',
+  'routingFind',
+  'routingBucketOf',
+  'routingMovePlayer',
+  'routingMoveEntity',
+  'routingRelease',
   'stateSet',
   'telemetryRecord',
   'logWrite',

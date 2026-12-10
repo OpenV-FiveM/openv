@@ -23,6 +23,8 @@ export const TELEMETRY_EVENTS = {
   'diagnostics:bundleCreated': 'world_activity',
   'diagnostics:bugReported': 'world_activity',
   'example:greeted': 'world_activity',
+  'routing:playerMoved': 'world_activity',
+  'routing:bucketReleased': 'world_activity',
   'session:started': 'world_activity',
   'session:ended': 'world_activity',
   'rpc:rejected': 'security_telemetry',

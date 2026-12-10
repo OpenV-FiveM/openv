@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-10
 
+- **Routing buckets (slice 1b):** kernel-managed buckets from 1000 up, owned by the creating resource and
+  released when it stops (players back to 0, leftover entities deleted), following Framework-V
+  `fv-core/src/server/routing/managers/buckets.ts`. Moves are recorded as `routing:playerMoved`. Console command
+  `buckets`. Restarting `openv-core` stops its dependents and FXServer does not start them again: use `ensure`.
+
 - **SDK slice 1 design:** modules reach `openv-core` only through kernel exports wrapped by `@openv/sdk-server` /
   `@openv/sdk-client` (pattern: Framework-V `fv-core/src/server/api/install.ts`). Modules pass names; the kernel
   keeps the schemas because every name lives in `@openv/contracts`. New principal type `resource:<name>` for

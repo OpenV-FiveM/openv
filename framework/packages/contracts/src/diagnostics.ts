@@ -46,6 +46,8 @@ export const KERNEL_COMMANDS = {
   /** F8 in `openv-devtest`: `devtest <ping|badpayload|flood|forbidden|forge>`. */
   devtest: 'devtest',
   zones: 'zones',
+  /** `buckets` lists managed routing buckets; `buckets move <server id> <bucket>` moves a player. */
+  buckets: 'buckets',
 } as const;
 
 /** Resources that must never run in production; `doctor` fails when one is started there. */

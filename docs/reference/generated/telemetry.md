@@ -26,6 +26,8 @@ What each event records: [Telemetry Reference](/reference/telemetry/).
 | `rbac:revoked` | `config_audit` |
 | `rbac:roleAssigned` | `config_audit` |
 | `rbac:roleRemoved` | `config_audit` |
+| `routing:bucketReleased` | `world_activity` |
+| `routing:playerMoved` | `world_activity` |
 | `rpc:rejected` | `security_telemetry` |
 | `session:ended` | `world_activity` |
 | `session:started` | `world_activity` |

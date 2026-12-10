@@ -189,6 +189,17 @@ zones watch    toggle "[zones] entered …" / "[zones] left …" messages
 
 These are your game's own hints; the server decides who is really inside a zone.
 
+## `buckets`
+
+```text
+buckets                              managed routing buckets: id, owner, lockdown, players, label
+buckets where <server id>            the bucket a player is in
+buckets move <server id> <bucket>    move a player (0 = the world, or a managed bucket)
+buckets release <bucket>             release a bucket: players back to 0, leftover entities deleted
+```
+
+Buckets are created by modules through the [SDK](/reference/sdk/); see its routing rules.
+
 ## `events`
 
 ```text
@@ -268,6 +279,7 @@ Each report carries the `correlationId` of the call; `events <correlationId>` sh
 ```text
 example [note]                            F8: calls example:greet through @openv/sdk-client
 example pay <from> <to> <amount>          console: a ledger transfer through @openv/sdk-server
+example room <server id>                  console: moves a player into the module's auto-release bucket
 ```
 
 `example pay` moves money as `resource:openv-example` (tax applies as for anyone). Paying from the mint or sink

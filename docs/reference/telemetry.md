@@ -41,6 +41,8 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 | `example:greeted` | `world_activity` | `openv-example` answered `example:greet`; `actor` is `resource:openv-example` | `zones`, `note` |
 | `diagnostics:bugReported` | `world_activity` | a player files a bug report; `subject` is `bug:<number>` | `length` |
 | `session:started` | `world_activity` | a player joins | `name` |
+| `routing:playerMoved` | `world_activity` | a player changed routing bucket through the kernel; `actor` is the resource, `system:console` or `system:routing` | `from`, `to` |
+| `routing:bucketReleased` | `world_activity` | a managed bucket was released (by its owner, auto-release, its owner stopping, or the console) | `label`, `owner`, `players`, `deleted` |
 | `session:ended` | `world_activity` | a player leaves or `openv-core` stops | `name`, `reason`, `minutes`, `dropMessage` |
 | `rpc:rejected` | `security_telemetry` | a call is refused ([RPC Reference](/reference/rpc/)) | `failure`, `suppressed`; `subject` is the call name |
 | `state:reverted` | `security_telemetry` | a player's game changed guarded state ([Replicated State](/reference/state/)) | `subject` is `<bag> <key>` |

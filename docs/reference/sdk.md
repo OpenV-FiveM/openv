@@ -48,6 +48,7 @@ Pattern: Framework-V `fv-core/src/server/api/install.ts` and `packages/core-serv
 | Ledger | `Ledger.transfer(request)`, `Ledger.reverse(request)`, `Ledger.openAccount(owner, kind)`, `Ledger.accounts(owner)` | `ledgerTransfer`, `ledgerReverse`, `ledgerOpenAccount`, `ledgerAccounts` |
 | Config | `Config.published(namespace)` | `configPublished` |
 | Zones | `Zones.ofPlayer(source)`, `Zones.contains(source, id)`, `Zones.at(point, bucket)` | `zonesOfPlayer`, `zonesContain`, `zonesAt` |
+| Routing | `Routing.create(options)`, `Routing.named(name, options)`, `Routing.find(name)`, `Routing.bucketOf(source)`, `Routing.movePlayer(source, bucket)`, `Routing.moveEntity(entity, bucket)`, `Routing.release(bucket)` | `routingCreate`, `routingNamed`, `routingFind`, `routingBucketOf`, `routingMovePlayer`, `routingMoveEntity`, `routingRelease` |
 | State | `State.player(source, key, value)`, `State.entity(entity, key, value)`, `State.global(key, value)` | `stateSet` |
 | Telemetry | `Telemetry.record(name, input)` | `telemetryRecord` |
 | Logs | `createLogger(scope)` | `logWrite` |
@@ -58,6 +59,12 @@ Rules the kernel enforces on module calls:
   idempotency key unless the module passes its own idempotency key (for retries). `mint` and `sink` categories are
   refused from modules (`forbidden_category`).
 - **State:** a key is owned by the first resource that writes it; another resource writing it gets `not_owner`.
+- **Routing:** managed buckets start at 1000 (`FIRST_MANAGED_BUCKET`); 0 is the shared world. Options: `label`,
+  `lockdown` (`strict` default: only the server creates entities; `relaxed`, `inactive`), `population` (ambient
+  peds and traffic, default off), `autoRelease` (release when the last player leaves). A bucket belongs to the
+  resource that created it: only it may release it, and it is released when that resource stops. Releasing sends
+  the players inside back to bucket 0 (attached objects go with them) and deletes the entities left behind. Every
+  player move records `routing:playerMoved`; a release records `routing:bucketReleased`.
 - **Telemetry:** the name must be in `TELEMETRY_EVENTS`; the stream comes from the contract, not the caller.
 
 ## Client SDK (`@openv/sdk-client`)

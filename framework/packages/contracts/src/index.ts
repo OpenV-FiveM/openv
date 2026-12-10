@@ -14,3 +14,4 @@ export * from './state.ts';
 export * from './telemetry.ts';
 export * from './sdk.ts';
 export * from './example.ts';
+export * from './routing.ts';
