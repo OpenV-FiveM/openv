@@ -178,7 +178,12 @@ original; entries are never updated or deleted.
 ### 3.5 Reconciliation
 
 `doctor` runs a **trial balance**: the sum of all account balances must be 0 and every cached balance must equal
-the sum of its entries (sampled on large databases, full on demand with `openv:ledger-verify`).
+the sum of its entries (sampled on large databases, full on demand with `ledger verify`).
+
+**Built (Phase 1):** transfers and reversals in one transaction with ordered row locks, idempotent retries, system
+accounts seeded at boot, `ledger:*` telemetry, the doctor trial balance and the `ledger` console command (see
+`docs/reference/ledger.md`). Tax rules wait for config records; the `critical` mint node waits for RBAC (console
+only until then).
 
 ---
 

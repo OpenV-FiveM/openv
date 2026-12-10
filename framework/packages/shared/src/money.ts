@@ -32,3 +32,18 @@ export function sumMinorUnits(values: readonly MinorUnits[]): MinorUnits {
   for (const value of values) total += value;
   return minorUnits(total);
 }
+
+/** `"12.50"` → 1250. Exact string parsing (no floats); at most two decimals; positive amounts only. */
+export function parseMajorUnits(text: string): MinorUnits | null {
+  const match = /^(\d{1,13})(?:\.(\d{1,2}))?$/.exec(text.trim());
+  if (!match) return null;
+  const cents = Number(match[1]) * 100 + Number((match[2] ?? '').padEnd(2, '0'));
+  return isMinorUnits(cents) ? cents : null;
+}
+
+/** 1250 → `"12.50"`, -5 → `"-0.05"`. */
+export function formatMinorUnits(amount: MinorUnits): string {
+  const sign = amount < 0 ? '-' : '';
+  const abs = Math.abs(amount);
+  return `${sign}${Math.floor(abs / 100)}.${String(abs % 100).padStart(2, '0')}`;
+}

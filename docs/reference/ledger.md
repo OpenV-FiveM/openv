@@ -5,9 +5,9 @@ description: Account kinds, transaction categories, failure reasons and the exac
 
 # Ledger Reference
 
-> **Status:** Phase 1, in progress. The types and the pure transfer/tax engine exist and are unit-tested
-> (`@openv/contracts` `ledger.ts`, `openv-core` `src/domain/ledger/`). The database commit path, exports and console
-> commands are not built yet. Design: [Core Kernel Specification §3](/02-core-kernel-spec/).
+> **Status:** Phase 1. Transfers, reversals, system accounts, reconciliation and the `ledger` console command are
+> built. Tax rules load from config records (not built yet), so no tax applies today. Other resources use the ledger
+> through the SDK in Phase 2. Design: [Core Kernel Specification §3](/02-core-kernel-spec/).
 
 ## Money
 
@@ -85,7 +85,39 @@ Example: a 999-cent retail purchase under an 8.25 % rule → tax 82, payee 917, 
 | `account_frozen` | an involved account is frozen |
 | `insufficient_funds` | payer would go below −`overdraftLimit` |
 | `invalid_direction` | a `system_sink` account tried to pay |
-| `invalid_reversal` | `reversal` without `reverses`, or `reverses` on another category |
-| `duplicate` | the idempotency key was already used *(database path, planned)* |
-| `db_unavailable` | the database circuit breaker is open *(planned)* |
-| `db_timeout_unknown` | the commit timed out; the ledger checks the idempotency key before any retry *(planned)* |
+| `invalid_reversal` | not a valid reversal: unknown or already reversed transaction, a reversal of a reversal, or `reverses` on another category |
+| `memo_required` | `mint.admin`, `sink.admin` or `reversal` without a memo |
+| `duplicate` | the idempotency key was already used by a different request (the same request returns its original receipt) |
+| `db_unavailable` | the database circuit breaker is open |
+| `db_timeout_unknown` | the commit timed out and may still land; retry with the same idempotency key |
+| `db_error` | the database refused the commit |
+
+## System accounts
+
+Created at boot when missing:
+
+| Owner | Kind | Purpose |
+| :--- | :--- | :--- |
+| `system:mint` | `system_mint` | where staff-created money comes from |
+| `system:sink` | `system_sink` | where removed money goes |
+| `government:state` | `treasury` | the state treasury that receives taxes |
+
+Each owner has at most one account of each kind.
+
+## How a transfer commits
+
+One database transaction: the involved accounts are locked in ascending id order, the pure engine plans the entries
+against the locked balances, then the transaction, its entries and the cached balances are written together. Only
+after the commit is `ledger:transferred` (and `ledger:taxed` when tax was taken) recorded in the `ledger` stream.
+Retrying with the same idempotency key never posts twice.
+
+## Reversals
+
+A reversal posts the exact opposite of every entry of the original (tax included) and names it in `reverses`. A
+transaction can be reversed once; reversals can't be reversed. It follows the normal rules, so it is refused if the
+payee no longer has the money (`insufficient_funds`). Entries are never edited or deleted.
+
+## Reconciliation
+
+`doctor` and `ledger verify` check that all balances sum to 0 and that every cached balance equals the sum of its
+entries.

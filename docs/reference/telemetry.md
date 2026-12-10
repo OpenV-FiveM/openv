@@ -26,6 +26,9 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 
 | Event | Stream | Recorded when | Data |
 | :--- | :--- | :--- | :--- |
+| `ledger:accountOpened` | `ledger` | an account is opened | `owner`, `kind`; `subject` is `account:<id>` |
+| `ledger:transferred` | `ledger` | a transfer or reversal commits | `transactionId`, `category`, `gross`, `net`, `tax`, `entries`, `memo` |
+| `ledger:taxed` | `ledger` | a transfer took tax | `taxRuleId`, `tax` |
 | `session:started` | `world_activity` | a player joins | `name` |
 | `session:ended` | `world_activity` | a player leaves or `openv-core` stops | `name`, `reason`, `minutes`, `dropMessage` |
 | `rpc:rejected` | `security_telemetry` | a call is refused ([RPC Reference](/reference/rpc/)) | `failure`, `suppressed`; `subject` is the call name |

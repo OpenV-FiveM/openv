@@ -69,3 +69,15 @@ describe('ulid', () => {
     expect(ulid()).toBe('00000000000123456789ABCDEF');
   });
 });
+
+describe('major units', async () => {
+  const { formatMinorUnits, parseMajorUnits } = await import('./money.ts');
+  it('parses and formats exactly', () => {
+    expect(parseMajorUnits('12.5')).toBe(1250);
+    expect(parseMajorUnits('0.07')).toBe(7);
+    expect(parseMajorUnits('100')).toBe(10_000);
+    for (const bad of ['', '-1', '1.234', '1e3', 'abc', '1.']) expect(parseMajorUnits(bad), bad).toBeNull();
+    expect(formatMinorUnits(minorUnits(1250))).toBe('12.50');
+    expect(formatMinorUnits(minorUnits(-5))).toBe('-0.05');
+  });
+});

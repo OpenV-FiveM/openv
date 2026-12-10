@@ -40,7 +40,7 @@ export interface LedgerAccount {
   owner: PrincipalId;
   kind: LedgerAccountKind;
   currency: CurrencyCode;
-  /** Cached balance; always equal to the sum of the account's entries (checked by `openv:ledger-verify`). */
+  /** Cached balance; always equal to the sum of the account's entries (checked by `ledger verify`). */
   balance: MinorUnits;
   /** How far below zero a non-system account may go. Default 0. */
   overdraftLimit: MinorUnits;
@@ -92,9 +92,12 @@ export type TransferFailure =
   /** A `system_sink` account can never pay: money that leaves the economy does not come back. */
   | 'invalid_direction'
   | 'invalid_reversal'
+  /** `mint.admin`, `sink.admin` and `reversal` need a memo saying why. */
+  | 'memo_required'
   | 'duplicate'
   | 'db_unavailable'
-  | 'db_timeout_unknown';
+  | 'db_timeout_unknown'
+  | 'db_error';
 
 /**
  * A boundary tax rule (docs/02-core-kernel-spec.md §3.4). Rules are config records; the ledger applies the most
@@ -112,3 +115,20 @@ export interface TaxRule {
   treasury: LedgerAccountId;
   enabled: boolean;
 }
+
+/** The one currency OpenV ships with. */
+export const DEFAULT_CURRENCY = 'USD';
+
+/** Created at boot when missing (seed defaults, docs/reference/ledger.md). */
+export const SYSTEM_LEDGER_ACCOUNTS = [
+  { owner: 'system:mint', kind: 'system_mint' },
+  { owner: 'system:sink', kind: 'system_sink' },
+  { owner: 'government:state', kind: 'treasury' },
+] as const satisfies readonly { owner: PrincipalId; kind: LedgerAccountKind }[];
+
+/** Categories that need a memo saying why (staff actions and corrections). */
+export const MEMO_REQUIRED_CATEGORIES: readonly TransactionCategory[] = [
+  'mint.admin',
+  'sink.admin',
+  'reversal',
+];

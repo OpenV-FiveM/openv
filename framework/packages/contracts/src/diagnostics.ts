@@ -25,4 +25,6 @@ export const KERNEL_COMMANDS = {
   ping: 'ping',
   /** `state <source> [key value]`: shows a player's guarded state, or sets a key for testing. */
   state: 'state',
+  /** `ledger <accounts|open|mint|sink|transfer|reverse|verify> …`: drives the ledger from the console. */
+  ledger: 'ledger',
 } as const;

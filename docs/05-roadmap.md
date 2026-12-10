@@ -40,7 +40,7 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
    - Spatial registry (geometry, server checks, client mirror without UI).
    - Config record engine (draft/publish/rollback) driven by console commands.
    - Telemetry (four streams, ring buffer, batched sink) and `/bug`.
-   - `doctor`, `support-bundle`, `openv:ledger-verify`.
+   - `doctor`, `support-bundle`, `ledger verify`.
 5. `openv-devtest`: console/F8 commands exercising each subsystem.
 6. `framework/apps/docs` building `docs/`; `docs:gen` and `docs:check`; reference pages for everything above;
    `docs/reference/fxserver-apis.md` covering every native used.

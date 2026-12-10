@@ -8,6 +8,9 @@ export type TelemetryStream = (typeof TELEMETRY_STREAMS)[number];
 
 /** Every telemetry event name, with its stream. Names are `<module>:<pastTenseVerb>` (docs/reference/telemetry.md). */
 export const TELEMETRY_EVENTS = {
+  'ledger:transferred': 'ledger',
+  'ledger:taxed': 'ledger',
+  'ledger:accountOpened': 'ledger',
   'session:started': 'world_activity',
   'session:ended': 'world_activity',
   'rpc:rejected': 'security_telemetry',

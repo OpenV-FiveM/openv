@@ -14,6 +14,14 @@ None.
 
 ## 2026-12-10
 
+- **Ledger runtime (accepted by owner after in-game test):** system accounts `system:mint`, `system:sink`, `government:state` (treasury)
+  seeded at boot; one account per owner and kind; `mint.admin`, `sink.admin` and `reversal` need a memo
+  (`memo_required`); a reversal negates every original entry and obeys balance rules; a reused idempotency key returns
+  the original receipt for the same request and `duplicate` otherwise; one `ledger` console command with subcommands.
+  New ids inside a transaction are read back by unique key (oxmysql documents only SELECT rows).
+- **Discord (owner):** new members get a **Member** role (shown separately) through a required onboarding question,
+  and join messages go to a read-only **#arrivals** channel instead of #general.
+
 - **Command names (owner):** "stop adding openv: ov: before commands". Console and F8 commands are plain verbs:
   `doctor`, `sessions`, `ping`, `state` (planned `support-bundle`). AGENTS.md §7 updated. State keys still carry
   their module (`jobs:current`) so each key has one owner; examples no longer use `ov:`.

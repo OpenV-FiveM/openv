@@ -96,3 +96,27 @@ the rules in the [Replicated State Reference](/reference/state/); a refused writ
 state 1 jobs:current police
 set jobs:current = "police"
 ```
+
+## `ledger`
+
+```text
+ledger accounts <owner>                          list an owner's accounts, e.g. ledger accounts account:1
+ledger open <owner> <kind>                       open an account (cash, bank, society, treasury, escrow)
+ledger mint <account> <amount> <reason…>         create money from system:mint (mint.admin)
+ledger sink <account> <amount> <reason…>         remove money to system:sink (sink.admin)
+ledger transfer <from> <to> <amount> [category]  move money; category defaults to transfer.p2p
+ledger reverse <transaction> <reason…>           post the exact opposite of a transaction
+ledger verify                                    check the books balance
+```
+
+**Who:** the server console only (recorded with actor `system:console`).
+
+Amounts are in major units with up to two decimals (`25.50`). A refused command prints the reason from the
+[Ledger Reference](/reference/ledger/).
+
+```text
+ledger transfer 4 5 25.50
+transaction 5 (transfer.p2p): 25.50
+  account 4: -25.50 → 149.00
+  account 5: +25.50 → 50.50
+```
