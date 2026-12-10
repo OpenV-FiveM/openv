@@ -48,18 +48,18 @@ Inventoried 2026-12-10 from `docs/05-roadmap.md`, Framework-V (`packages/core-se
 
 | System | Notes | Resource | Status |
 | :--- | :--- | :--- | :--- |
-| Kernel exports | one typed export surface on `openv-core` that every SDK call goes through; per-resource teardown | `openv-core` | In progress |
-| Server SDK | RPC and events, ledger, permissions, zones, config records, telemetry, state, routing buckets | `@openv/sdk-server` | In progress |
+| Kernel exports | one typed export surface on `openv-core` that every SDK call goes through; per-resource teardown | `openv-core` | Done |
+| Server SDK | RPC and events, ledger, permissions, zones, config records, telemetry, state, routing buckets | `@openv/sdk-server` | Done |
 | Client SDK | RPC and events, zones, state, keybinds, the local character | `@openv/sdk-client` | In progress |
-| Hooks | named hooks modules join with priorities (`characters:created`, `characters:spawnOverride`, …); a failing handler is logged and skipped | `openv-core` + SDK | In progress |
-| Scheduler | cron and interval jobs with pause, resume and skip, on the shared UTC cron | SDK | In progress |
-| Module template | `pnpm new <name> --group modules`: SDK only, no kernel imports (enforced by `pnpm check`) | tooling | In progress |
-| Sample module | built only on the SDK; proves the exit criterion in game | `[modules]` | In progress |
-| Characters: store | `ov_characters`: names, date of birth, gender, state id (never reused), position, health, armour, metadata; soft delete | `openv-core` | In progress |
-| Characters: rules | per-account limit (config, staff node for more), name and age validation, play/logout, periodic and drop saves | `openv-core` | In progress |
-| Characters: spawn | last location, default spawn points as config records, `characters:spawnPoints` / `spawnOverride` hooks (jail, ICU later) | `openv-core` | In progress |
-| Characters: staff commands | list, logout a player, logout all | `openv-core` | In progress |
-| Characters: AFK at selection | warn, then kick; staff exempt; on/off as config | `openv-core` | In progress |
+| Hooks | named hooks modules join with priorities (`characters:created`, `characters:spawnOverride`, …); a failing handler is logged and skipped | `openv-core` + SDK | Done |
+| Scheduler | cron and interval jobs with pause, resume and skip, on the shared UTC cron | SDK | Done |
+| Module template | `pnpm new <name> --group modules`: SDK only, no kernel imports (enforced by `pnpm check`) | tooling | Done |
+| Sample module | built only on the SDK; proves the exit criterion in game | `[modules]` | Done |
+| Characters: store | `ov_characters`: names, date of birth, gender, state id (never reused), position, health, armour, metadata; soft delete | `openv-core` | Done |
+| Characters: rules | per-account limit (config, staff node for more), name and age validation, play/logout, periodic and drop saves | `openv-core` | Done |
+| Characters: spawn | last location, default spawn points as config records, `characters:spawnPoints` / `spawnOverride` hooks (jail, ICU later) | `openv-core` | Done |
+| Characters: staff commands | list, logout a player, logout all | `openv-core` | Done |
+| Characters: AFK at selection | warn, then kick; staff exempt; on/off as config | `openv-core` | Done |
 | Connect queue | priority (crash grace, temporary, role priority, capped), saved position, live position text, held slots, close for restart | `openv-core` | Planned |
 | Whitelist | a permission node to join, on/off as config | `openv-core` | Planned |
 | Bans | by identifier and hardware token, temporary or permanent, revoke, checked on connect | `openv-core` | Planned |
