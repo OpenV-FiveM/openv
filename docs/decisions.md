@@ -14,6 +14,10 @@ None.
 
 ## 2026-12-10
 
+- **Direction (owner):** "remember Framework-V is somewhat the way we want to go forward". Framework-V stays the
+  primary pattern source for every Phase 1+ slice (re-implemented, cited in the Task Gate), with OpenV's documented
+  fixes on top (ledger, RBAC overrides, Draft → Publish, correlation ids).
+
 - **Why OpenV exists (owner):** "every framework out there has its benefits but there isn't a framework out there that's
   actually good as a whole. With nearly 10 years of FiveM experience we wanted to create the be-all and end-all
   framework. No more 'QBCore this and that', this is the next step for FiveM." Written up as "Why we started OpenV"
@@ -24,7 +28,7 @@ None.
   `server-data/config/resources.cfg` now starts FiveM's default `mapmanager`, `spawnmanager` and `basic-gamemode`
   until the Phase 2 character service takes over spawning.
 
-- **Proposed (Phase 1, sessions slice):** sessions run `connecting → joined → dropping → closed` in Phase 1
+- **Sessions slice (accepted by owner after in-game test: "all seems good"):** sessions run `connecting → joined → dropping → closed` in Phase 1
   (`selecting` / `active` arrive with characters in Phase 2). Players connecting while openv-core boots wait up to
   30 s, then are refused with "still starting up". No `license:` identifier means no account. A second connection
   on the same account drops the first (end reason `replaced`). Rows left open by a crash are closed as

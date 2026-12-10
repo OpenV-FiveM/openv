@@ -44,3 +44,20 @@ PASS migrations openv-core: 1 applied, none pending
 PASS convars    server-authoritative network convars set
 WARN: 6 pass, 1 warn, 0 fail
 ```
+
+## `openv:sessions`
+
+```text
+openv:sessions
+```
+
+**Who:** the server console only.
+
+Lists every live session: the player's current server id (`source`), account id, session state, minutes online,
+session id and name.
+
+```text
+source  account  state     minutes  session                     name
+1       1        joined    3        01KC0Q4M3V7X8Y9Z0A1B2C3D4E  Bob
+1 live session
+```

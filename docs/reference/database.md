@@ -5,7 +5,7 @@ description: How OpenV talks to MariaDB through oxmysql, its timeout and circuit
 
 # Database Reference
 
-> **Status:** Phase 1, in progress. The adapter, the migration runner and the ledger tables exist
+> **Status:** Phase 1, in progress. The adapter, the migration runner, the ledger tables and the account/session tables exist
 > (`openv-core` `src/runtime/db/`, `src/domain/db/`, `src/domain/migrations/`, `migrations/`). Other kernel tables
 > from [Core Kernel Specification §2.1](/02-core-kernel-spec/) are added by later migrations as their subsystems land.
 > Design: [Workspace & Tooling §6](/01-workspace-and-tooling/).
@@ -111,3 +111,41 @@ logged.** All tuning convars are listed in the [Convars Reference](/reference/co
 | `balance_after` | `BIGINT` | The account balance after this entry |
 
 Entries and transactions are never updated or deleted; corrections are `reversal` transactions.
+
+### `ov_accounts` (migration `0002_create_sessions.sql`)
+
+One row per human, keyed by their `license:` identifier.
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` auto-increment | `AccountId` |
+| `license` | `VARCHAR(160)` | **Unique** |
+| `name` | `VARCHAR(64)` | Last player name seen (display only, control characters removed) |
+| `created_at`, `last_seen_at` | `DATETIME(3)` | UTC |
+
+### `ov_account_identifiers`
+
+Every identifier and hardware token an account has connected with. **IP addresses are never stored.**
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `account_id` | `BIGINT UNSIGNED` | Primary key with `value`. Foreign key to `ov_accounts.id` |
+| `value` | `VARCHAR(160)` | e.g. `discord:123`, or a token. Indexed (find accounts by identifier) |
+| `kind` | `VARCHAR(10)` | `identifier` or `token` |
+| `first_seen_at`, `last_seen_at` | `DATETIME(3)` | UTC |
+
+### `ov_sessions`
+
+One row per connection, for forensics. FXServer's `source` is **not** stored: it is reused.
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `CHAR(26)` | `SessionId` (ULID) |
+| `account_id` | `BIGINT UNSIGNED` | Foreign key to `ov_accounts.id` |
+| `correlation_id` | `CHAR(26)` | Ties the connect, join and drop log lines together |
+| `name` | `VARCHAR(64)` | Player name at connect |
+| `started_at` | `DATETIME(3)` | UTC |
+| `ended_at` | `DATETIME(3)` NULL | UTC; `NULL` while the session is live. Indexed |
+| `end_reason` | `VARCHAR(16)` NULL | `dropped`, `replaced` (same account joined again), `kernel_stopped` (openv-core stopped), `not_closed` (left open by a crash; closed at the next boot) |
+| `drop_message` | `VARCHAR(255)` NULL | FXServer's drop reason text |
+| `last_x`, `last_y`, `last_z` | `DECIMAL(9,2)` NULL | Where the player was when they left, if known |

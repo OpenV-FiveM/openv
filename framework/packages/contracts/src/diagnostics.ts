@@ -20,4 +20,5 @@ export interface DoctorReport {
 /** Server console commands owned by openv-core. Documented in docs/reference/commands.md. */
 export const KERNEL_COMMANDS = {
   doctor: 'openv:doctor',
+  sessions: 'openv:sessions',
 } as const;

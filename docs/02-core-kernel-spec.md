@@ -76,6 +76,10 @@ interface RequestContext {
 A second connection on the same account drops the first. Sessions are persisted in `ov_sessions` (start, end,
 reason, last position) for forensics.
 
+**Built (Phase 1):** `connecting → joined → dropping → closed`, account and identifier storage, `ov_sessions`,
+and the teardown registry (§10). Tables: `docs/reference/database.md`; command `openv:sessions`:
+`docs/reference/commands.md`.
+
 ---
 
 ## 2. Persistence (`oxmysql` adapter and migrations)

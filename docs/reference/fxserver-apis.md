@@ -24,6 +24,9 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `GetPlayerRoutingBucket` | `resources/[core]/fv-core/src/server/characters/services/play.ts` |
 | `GetConvar` | `packages/core-server/src/logger.ts` |
 | `GetConvarInt` | `resources/[core]/fv-core/src/server/identity/managers/queue.ts` |
+| `getPlayerIdentifiers`, `getPlayerTokens` (also valid for a connecting player's temporary id) | `resources/[core]/fv-core/src/server/identity/services/accounts.ts` |
+| `getPlayers` | `resources/[core]/fv-core/src/server/players.ts` |
+| `on(eventName, handler)` with the `source` global read synchronously inside the handler | `packages/shared/src/bus.ts`, `packages/core-server/src/lifecycle.ts` |
 | `ExecuteCommand` | `resources/[core]/fv-core/src/server/permissions/managers/sessions.ts` |
 | `RegisterCommand` (server console commands; `source` is `0` for the console) | `resources/[core]/fv-core/src/server/permissions/controllers/commands.ts`, `resources/[core]/fv-core/src/server/identity/controllers/server.ts` |
 | `LoadResourceFile` | `resources/[core]/fv-core/src/server/db/services/migrations.ts` |
@@ -56,7 +59,7 @@ Real event names (what is passed to `on(...)`):
 
 | Event | Side | Verified by |
 | :--- | :--- | :--- |
-| `playerConnecting` (with deferrals) | server | `packages/core-server/src/lifecycle.ts`; used in `resources/[core]/fv-core/src/server/identity/controllers/connect.ts` |
+| `playerConnecting` (args `name, setKickReason, deferrals`; `deferrals.defer/update/done`, wait one tick after `defer()`) | server | `packages/core-server/src/lifecycle.ts`; used in `resources/[core]/fv-core/src/server/identity/controllers/connect.ts` |
 | `playerJoining` | server | `packages/core-server/src/lifecycle.ts` |
 | `playerDropped` | server | `packages/core-server/src/lifecycle.ts` |
 | `onResourceStart`, `onResourceStop` | server | `packages/core-server/src/lifecycle.ts` (bus aliases `resourceStart` / `resourceStop`) |
