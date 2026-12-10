@@ -42,6 +42,7 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 | `characters:deleted` | `world_activity` | a player deleted a character | none |
 | `characters:spawned` | `world_activity` | a character entered play | `stateId`, `spawn` |
 | `characters:loggedOut` | `world_activity` | a character left play; `actor` is the player, a staff account, the console or `system:characters` | `stateId`, `reason` |
+| `characters:afkKicked` | `world_activity` | a player idled on character selection too long and was kicked; `subject` is the account | `minutes` |
 | `example:greeted` | `world_activity` | `openv-example` answered `example:greet`; `actor` is `resource:openv-example` | `zones`, `note` |
 | `diagnostics:bugReported` | `world_activity` | a player files a bug report; `subject` is `bug:<number>` | `length` |
 | `session:started` | `world_activity` | a player joins | `name` |

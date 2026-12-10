@@ -134,6 +134,10 @@ export const CHARACTER_EVENTS = {
   /** Server → client: hide and freeze the player behind a black screen; selection is next. */
   selecting: defineEvent('characters:selecting', { payload: z.optional(z.null()) }),
   /** Server → client: load the model and appear at this point. */
+  /** Server → client: idle on character selection; kicked in `seconds` unless a character is picked. */
+  afkWarning: defineEvent('characters:afkWarning', {
+    payload: z.object({ seconds: z.int().check(z.nonnegative()) }),
+  }),
   spawnAt: defineEvent('characters:spawnAt', {
     payload: z.object({
       x: z.number(),
@@ -164,6 +168,10 @@ export const characterRulesSchema = z.object({
   lastLocation: z.boolean(),
   /** How often characters in play are saved (also on logout and drop). */
   saveIntervalMinutes: z.int().check(z.minimum(1), z.maximum(60)),
+  /** Kick players idle on character selection after this long; 0 turns it off. */
+  afkKickMinutes: z.int().check(z.minimum(0), z.maximum(120)),
+  /** Warn this long before the AFK kick. */
+  afkWarnMinutes: z.int().check(z.minimum(0), z.maximum(60)),
 });
 export type CharacterRules = z.output<typeof characterRulesSchema>;
 
@@ -174,6 +182,8 @@ export const CHARACTER_RULE_DEFAULTS: CharacterRules = {
   maxAge: 100,
   lastLocation: true,
   saveIntervalMinutes: 2,
+  afkKickMinutes: 10,
+  afkWarnMinutes: 5,
 };
 
 export const CHARACTER_LIMIT_BYPASS = 100;

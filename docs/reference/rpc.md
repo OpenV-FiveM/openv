@@ -67,6 +67,7 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `characters:logout` | client → server | save and leave play; back to selection |
 | `characters:selecting` | server → client | event: hide and freeze behind a black screen while a character is picked |
 | `characters:spawnAt` | server → client | event: load the model and appear at a point with saved health and armour |
+| `characters:afkWarning` | server → client | event: idle on character selection; `{ seconds }` until the kick |
 | `kernel:reportBug` | client → server | `bug <text>` in F8: stores a snapshot in `ov_bug_reports`, answers `{ id }`; 1 per minute, burst 3 |
 | `example:greet` | client → server | `openv-example`: answers the caller's principal, the zones the server sees them in and a greeting count ([SDK](/reference/sdk/)) |
 | `spatial:zones` | client → server | one page (100) of enabled zones; 20/s, burst 40 ([Zones](/reference/spatial/)) |

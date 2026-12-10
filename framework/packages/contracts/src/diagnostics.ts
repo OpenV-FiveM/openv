@@ -50,8 +50,10 @@ export const KERNEL_COMMANDS = {
   zones: 'zones',
   /** `buckets` lists managed routing buckets; `buckets move <server id> <bucket>` moves a player. */
   buckets: 'buckets',
-  /** Console: `characters <account id>` lists an account's characters, deleted ones included. */
+  /** Console: `characters <account id>` lists an account's characters (deleted ones too); `characters playing` who is in play. */
   characters: 'characters',
+  /** Console: `logout <server id>`, `logout state <state id>`, `logout all`: take characters out of play. */
+  logout: 'logout',
 } as const;
 
 /** Resources that must never run in production; `doctor` fails when one is started there. */

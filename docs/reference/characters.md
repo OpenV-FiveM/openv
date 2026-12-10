@@ -5,8 +5,8 @@ description: How OpenV stores characters, the rules for creating them, and the c
 
 # Characters Reference
 
-> **Status:** Phase 2. Storing, creating, deleting, selecting, spawning, saving and logging out are built. Staff
-> commands and the AFK kick on the selection screen follow. The character screen arrives in Phase 4; until then
+> **Status:** Phase 2. Storing, creating, deleting, selecting, spawning, saving, logging out, staff console
+> commands and the AFK kick on the selection screen are built. The character screen arrives in Phase 4; until then
 > `openv-devtest`'s F8 `char` command drives the RPCs.
 
 `openv-core` owns characters, as Framework-V's `fv-core` does. Modules never read `ov_characters`; they extend
@@ -38,6 +38,8 @@ One config record, key `default`. Change it with `config set characters.rules de
 | `maxAge` | 100 | 40–120 | Oldest age a new character may have |
 | `lastLocation` | true | | Offer "Last Location" when the character has one |
 | `saveIntervalMinutes` | 2 | 1–60 | How often characters in play are saved |
+| `afkKickMinutes` | 10 | 0–120 | Kick a player idle on character selection after this long; 0 turns it off |
+| `afkWarnMinutes` | 5 | 0–60 | Warn (`characters:afkWarning`) this long before the kick |
 
 ## RPCs
 
@@ -81,6 +83,11 @@ Creations are queued one at a time inside `openv-core`, so the limit check and t
 5. **`characters:logout`** saves, runs `characters:loggedOut`, records `characters:loggedOut` and returns the
    player to selection. A character in play can't be deleted (`in_use`).
 
+**AFK on selection.** Entering selection starts a timer; picking a character stops it. Holders of
+`players.characters.afk.exempt` are skipped (checked again at kick time). The warning prints in F8 until the
+character screen shows it; the kick records `characters:afkKicked` and drops the player with "You were kicked for
+being idle on character selection."
+
 | Reason | When |
 | :--- | :--- |
 | `already_playing` | selecting while a character is in play (log out first) |
@@ -98,4 +105,8 @@ Hooks (all run by `openv-core`; see the [SDK reference](/reference/sdk/#hooks)):
 - F8 (`openv-devtest`, development only): `char list`, `char create <first> <last> <YYYY-MM-DD> <male|female>`,
   `char delete <id>`, `char select <id>`, `char spawn <point>`, `char play <id>` (select, then the first point),
   `char logout`.
-- Console: `characters <account id>` lists every character on an account, deleted ones marked.
+- Console: `characters <account id>` lists every character on an account, deleted ones marked;
+  `characters playing` lists who is in play (server id, account, character, state id).
+- Console: `logout <server id>`, `logout state <state id>`, `logout all` save and take characters out of play
+  (reason `kicked`, actor `system:console`); the players go back to selection. In-game staff commands arrive with
+  the staff panel (Phase 4).

@@ -204,6 +204,15 @@ Buckets are created by modules through the [SDK](/reference/sdk/); see its routi
 
 ```text
 characters <account id>     every character on the account: id, state id, name, date of birth, gender, last played, deleted
+characters playing          who is in play: server id, account, character, state id
+```
+
+## `logout`
+
+```text
+logout <server id>          save and take that player's character out of play (back to selection)
+logout state <state id>     the same, by the character's state id
+logout all                  everyone in play
 ```
 
 ## `char` (F8, `openv-devtest`)

@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-10
 
+- **Characters part 2c:** staff tools are console commands until the Phase 4 staff panel (`characters playing`,
+  `logout <server id> | state <state id> | all`), from Framework-V `characters/controllers/commands.ts`. AFK on
+  selection: warn at 5, kick at 10 minutes (`afkWarnMinutes` / `afkKickMinutes`, 0 = off), node
+  `players.characters.afk.exempt`, from Framework-V `characters/services/afk.ts`.
+
 - **Characters part 2 (select and spawn):** `openv-core` now spawns players itself, as Framework-V does (its
   `server-data/config/resources.cfg` runs no `spawnmanager`): FiveM's `mapmanager`, `spawnmanager` and
   `basic-gamemode` are gone from `resources.cfg` and `pnpm server:deps` no longer downloads `cfx-server-data`.

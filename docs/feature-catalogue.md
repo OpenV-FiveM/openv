@@ -58,8 +58,8 @@ Inventoried 2026-12-10 from `docs/05-roadmap.md`, Framework-V (`packages/core-se
 | Characters: store | `ov_characters`: names, date of birth, gender, state id (never reused), position, health, armour, metadata; soft delete | `openv-core` | In progress |
 | Characters: rules | per-account limit (config, staff node for more), name and age validation, play/logout, periodic and drop saves | `openv-core` | In progress |
 | Characters: spawn | last location, default spawn points as config records, `characters:spawnPoints` / `spawnOverride` hooks (jail, ICU later) | `openv-core` | In progress |
-| Characters: staff commands | list, logout a player, logout all | `openv-core` | Planned |
-| Characters: AFK at selection | warn, then kick; staff exempt; on/off as config | `openv-core` | Planned |
+| Characters: staff commands | list, logout a player, logout all | `openv-core` | In progress |
+| Characters: AFK at selection | warn, then kick; staff exempt; on/off as config | `openv-core` | In progress |
 | Connect queue | priority (crash grace, temporary, role priority, capped), saved position, live position text, held slots, close for restart | `openv-core` | Planned |
 | Whitelist | a permission node to join, on/off as config | `openv-core` | Planned |
 | Bans | by identifier and hardware token, temporary or permanent, revoke, checked on connect | `openv-core` | Planned |

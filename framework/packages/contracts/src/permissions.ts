@@ -37,6 +37,11 @@ export const KERNEL_PERMISSIONS = {
       'Draft, publish, discard and roll back default spawn points (characters.spawnPoints config records).',
     riskTier: 'critical',
   },
+  characterAfkExempt: {
+    node: 'players.characters.afk.exempt',
+    description: 'Never be kicked for idling on character selection.',
+    riskTier: 'low',
+  },
   characterLimitBypass: {
     node: 'players.characters.limit.bypass',
     description: 'Have up to 100 characters instead of the characters.rules limit.',
