@@ -14,6 +14,12 @@ None.
 
 ## 2026-12-10
 
+- **Phase 2 choices (owner):** phone numbers belong to `openv-phone` (Phase 6), not the character table; character
+  gender is male / female; keybinds keep the old server's ids (`primary_action`, `secondary_action`,
+  `cancel_action`, …) so players' saved rebinds carry over; build order is SDK first (kernel exports,
+  `sdk-server` / `sdk-client`, hooks, scheduler, module template, sample module), then characters, queue and bans,
+  keybinds and `openv-gov`.
+
 - **Phase 1 signed off, Phase 2 unlocked (owner):** every Phase 1 exit criterion met and tested in game. Phase 2
   (SDKs, character service, headless `openv-gov`, module guides) is ACTIVE; still no NUI.
 

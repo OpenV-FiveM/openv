@@ -42,13 +42,36 @@ Status: **Done** · **In progress** · **Planned** · **Maybe** (owner undecided
 
 ## Phase 2: SDKs and foundations
 
-| System | Resource | Status |
-| :--- | :--- | :--- |
-| Server and client SDKs, module template | `@openv/sdk-server`, `@openv/sdk-client` | Planned |
-| Characters (create, select, delete, state ids) | `openv-core` | Planned |
-| Treasury, tax policy, societies | `openv-gov` | Planned |
-| Queue, priority, whitelist, bans | `openv-core` | Planned |
-| Keybinds registry | `openv-core` | Planned |
+Inventoried 2026-12-10 from `docs/05-roadmap.md`, Framework-V (`packages/core-server`, `packages/core-client`,
+`fv-core/src/server/{characters,identity}`) and its sandbox inventories (`docs/sandbox/sandbox-characters.md`,
+`sandbox-queue.md`, `sandbox-keybinds.md`). Framework-V is the checklist, not the code: OpenV writes its own.
+
+| System | Notes | Resource | Status |
+| :--- | :--- | :--- | :--- |
+| Kernel exports | one typed export surface on `openv-core` that every SDK call goes through; per-resource teardown | `openv-core` | Planned |
+| Server SDK | RPC and events, ledger, permissions, zones, config records, telemetry, state, routing buckets | `@openv/sdk-server` | Planned |
+| Client SDK | RPC and events, zones, state, keybinds, the local character | `@openv/sdk-client` | Planned |
+| Hooks | named hooks modules join with priorities (`characters:created`, `characters:spawnOverride`, …); a failing handler is logged and skipped | `openv-core` + SDK | Planned |
+| Scheduler | cron and interval jobs with pause, resume and skip, on the shared UTC cron | SDK | Planned |
+| Module template | `pnpm new <name> --group modules`: SDK only, no kernel imports (enforced by `pnpm check`) | tooling | Planned |
+| Sample module | built only on the SDK; proves the exit criterion in game | `[modules]` | Planned |
+| Characters: store | `ov_characters`: names, date of birth, gender, state id (never reused), position, health, armour, metadata; soft delete | `openv-core` | Planned |
+| Characters: rules | per-account limit (config, staff node for more), name and age validation, play/logout, periodic and drop saves | `openv-core` | Planned |
+| Characters: spawn | last location, default spawn points as config records, `characters:spawnPoints` / `spawnOverride` hooks (jail, ICU later) | `openv-core` | Planned |
+| Characters: staff commands | list, logout a player, logout all | `openv-core` | Planned |
+| Characters: AFK at selection | warn, then kick; staff exempt; on/off as config | `openv-core` | Planned |
+| Connect queue | priority (crash grace, temporary, role priority, capped), saved position, live position text, held slots, close for restart | `openv-core` | Planned |
+| Whitelist | a permission node to join, on/off as config | `openv-core` | Planned |
+| Bans | by identifier and hardware token, temporary or permanent, revoke, checked on connect | `openv-core` | Planned |
+| Keybinds registry | rebindable key mappings, only while a character is loaded, disable/enable, key name for prompts | `openv-core` client + SDK | Planned |
+| Government and treasury | government principal and treasury accounts | `openv-gov` | Planned |
+| Tax policy | rates and rules managed by `openv-gov`, published through the kernel's `economy.taxRules` | `openv-gov` | Planned |
+| Societies | principals with accounts, members, grades and permissions; payroll through the scheduler | `openv-gov` | Planned |
+| Guides | create a module, using the ledger, declaring permissions, config records, testing | `docs/guides/modules/` | Planned |
+| SDK reference | generated from the SDK packages and checked by `docs:check` | `docs/reference/generated/` | Planned |
+
+Not in Phase 2 (later rows): appearance and the selection scene (Phase 4), phone numbers (`openv-phone`, Phase 6),
+starter items (inventory, Phase 4), jail and ICU spawns (Phase 5), reputation (later).
 
 ## Phase 3: UI and Control Plane
 
