@@ -14,6 +14,19 @@ None.
 
 ## 2026-12-10
 
+- **Logging parity with Framework-V (owner):** telemetry also stores warn+ console lines in the database, collects
+  players' script errors, and posts to named Discord webhook channels with fallback, as Framework-V does
+  (docs/02 §8).
+
+- **Licence stays MIT (owner):** after considering a no-redistribution / no-selling licence, the owner chose to
+  "leave the licence". OpenV remains MIT.
+- **RPC slice (accepted by owner after in-game test):** net events are `openv:rpc`, `openv:rpc:reply` and `openv:evt`; token buckets
+  (10/s RPC, 20/s events, 100/s per session) with 32 KB payload cap; `no_session` added to the failure codes for
+  callers without a live session; rejections logged to the console once per 10 s until telemetry exists; kernel
+  diagnostics `kernel:ping` / `kernel:probe` behind `openv:ping`. Per-call RBAC, escalation and SDK registration wait
+  for their slices.
+- **Code comments (owner):** only where really needed; no comments on every bit of code.
+
 - **Direction (owner):** "remember Framework-V is somewhat the way we want to go forward". Framework-V stays the
   primary pattern source for every Phase 1+ slice (re-implemented, cited in the Task Gate), with OpenV's documented
   fixes on top (ledger, RBAC overrides, Draft → Publish, correlation ids).

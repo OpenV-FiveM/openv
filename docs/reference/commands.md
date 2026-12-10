@@ -61,3 +61,21 @@ source  account  state     minutes  session                     name
 1       1        joined    3        01KC0Q4M3V7X8Y9Z0A1B2C3D4E  Bob
 1 live session
 ```
+
+## `openv:ping`
+
+```text
+openv:ping <source>      (server console)
+openv:ping [count]       (F8 console in game)
+```
+
+**Who:** the server console, or any player from their own F8 console.
+
+From the server console it calls the player with that server id (`kernel:probe`) and prints how long the answer
+took, or why it failed (`timeout`, `dropped`). From F8 it sends `count` calls (1 to 50, default 1) to the server
+(`kernel:ping`) at once and prints how they ended. More than 10 at once shows `rate_limited` answers, which also
+appear once in the server console.
+
+```text
+ping x15 in 48 ms: ok 10, rate_limited 5 | session 01KC0Q4M3V7X8Y9Z0A1B2C3D4E, account 1
+```

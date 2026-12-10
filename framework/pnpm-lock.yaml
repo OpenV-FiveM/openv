@@ -220,6 +220,9 @@ importers:
       '@openv/shared':
         specifier: workspace:*
         version: link:../../../packages/shared
+      zod:
+        specifier: ^4.1.12
+        version: 4.6.7
     devDependencies:
       '@openv/tooling':
         specifier: workspace:*

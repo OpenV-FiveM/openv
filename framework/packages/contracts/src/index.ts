@@ -6,5 +6,6 @@ export * from './money.ts';
 export * from './permissions.ts';
 export * from './rbac.ts';
 export * from './result.ts';
+export * from './rpc.ts';
 export * from './session.ts';
 export * from './telemetry.ts';

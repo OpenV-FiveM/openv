@@ -269,7 +269,7 @@ Pattern: `E:\Framework-V\docs\ARCHITECTURE.md` §6 and `fv-core/src/server/event
 - **Pipeline per call:** size check → resolve session → rate limit → RBAC node → `zod/mini` parse in the owning
   resource → handler with `ctx` → validate output → reply. Each rejection returns a transport code
   (`rate_limited`, `forbidden`, `invalid_input`, `no_handler`, `handler_error`, `timeout`, `dropped`,
-  `invalid_output`, `payload_too_large`) and is recorded in `security_telemetry`.
+  `invalid_output`, `payload_too_large`, `no_session`, `invalid_request`) and is recorded in `security_telemetry`.
 - **Rate limits:** token bucket per `(sessionId, name)` (defaults: 10/s RPC, 20/s events) plus a global per-session
   bucket (100/s); handler overrides allowed. Repeated violations escalate per a config policy (warn → kick), never
   silently.
@@ -278,8 +278,14 @@ Pattern: `E:\Framework-V\docs\ARCHITECTURE.md` §6 and `fv-core/src/server/event
 - **Cleanup:** handlers are recorded with `GetInvokingResource` and removed when that resource stops; pending calls to
   a dropped player fail with `dropped`.
 - **Server → server** never uses events; it uses typed exports through the SDK.
+- **Built (Phase 1):** transport, envelopes, session resolution, size and token-bucket limits, schema checks, server
+  correlation ids, server → client calls with `timeout` / `dropped`, timed actions, `openv:ping` (see
+  `docs/reference/rpc.md`). Per-call RBAC, `security_telemetry` and escalation land with their slices.
 - **Server-checked clocks:** `ctx.startTimedAction(key, durationMs)` / `ctx.completeTimedAction(key)` returns
   `too_early` if the server-side duration has not elapsed.
+- **Built (Phase 1):** transport, envelopes, session resolution, size and token-bucket limits, schema checks, server
+  correlation ids, server → client calls with `timeout` / `dropped`, timed actions, `openv:ping` (see
+  `docs/reference/rpc.md`). Per-call RBAC, `security_telemetry` and escalation land with their slices.
 
 ---
 
@@ -295,6 +301,15 @@ Pattern: `E:\Framework-V\docs\ARCHITECTURE.md` §6 and `fv-core/src/server/event
   player's ring buffer (with `correlationId`s), resource versions, and the player's free-text description. Returns a
   short bug id to give to staff. Rate-limited.
 - **Privacy:** no IP addresses; identifiers in exports and bundles are hashed.
+- **Stored log lines** (Framework-V `fv-core/src/server/logger/services/sink.ts`): console lines at or above a
+  convar-set level (default `warn`) are batched into an `openv-core` table every few seconds, clipped and capped, so
+  they survive a restart. A failing sink reports to the console only and never feeds itself.
+- **Client error reports** (Framework-V `logger/controllers/client-errors.ts`): players' script errors arrive as a
+  kernel RPC event, rate-limited per session, and are stored as `error` log lines with the session id.
+- **Discord channels** (Framework-V `logger/services/discord.ts`): named channels (general log, errors, admin,
+  connections, security, plus channels modules add later), one webhook convar each in `server.cfg` (never
+  committed), falling back to the general log webhook. Posts are queued and paced to Discord's limit and sent in
+  production only. Exact convar and table names are added to contracts and `docs/reference/` when the slice is built.
 
 ---
 

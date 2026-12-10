@@ -46,7 +46,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `SetNuiFocus`, `SetNuiFocusKeepInput` | `resources/[core]/fv-ui/src/client/nui/services/focus.ts` (**`openv-ui` only**) |
 | `SendNUIMessage`, `RegisterNuiCallback` | `resources/[core]/fv-ui/src/client/nui/services/bridge.ts` (**`openv-ui` only**) |
 | `onNet` | `resources/[core]/fv-core/src/client/events/controllers/net.ts` (**`openv-core` RPC module only**) |
-| `emitNet` | `resources/[core]/fv-core/src/client/events/services/transport.ts` (**`openv-core` RPC module only**) |
+| `emitNet`, `TriggerLatentServerEvent` | `resources/[core]/fv-core/src/client/events/services/transport.ts` (**`openv-core` RPC module only**) |
 | `RegisterCommand` | `resources/[core]/fv-core/src/client/keybinds/managers/registry.ts` |
 | `GetConvar` | `resources/[core]/fv-core/src/client/presence/index.ts` |
 | `GetInvokingResource`, `GetCurrentResourceName` | `resources/[core]/fv-core/src/client/api/install.ts` |

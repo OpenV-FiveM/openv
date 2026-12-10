@@ -21,4 +21,6 @@ export interface DoctorReport {
 export const KERNEL_COMMANDS = {
   doctor: 'openv:doctor',
   sessions: 'openv:sessions',
+  /** Server console: `openv:ping <source>` calls that player. Client F8: `openv:ping [count]` calls the server. */
+  ping: 'openv:ping',
 } as const;
