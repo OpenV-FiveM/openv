@@ -55,4 +55,6 @@ export const configKeySchema = z.string().check(z.regex(CONFIG_KEY_PATTERN));
 export const KERNEL_CONFIG_NAMESPACES = {
   /** One record per boundary tax rule; the key is the rule id (docs/02-core-kernel-spec.md §3.4). */
   taxRules: 'economy.taxRules',
+  /** One record per zone; the key is the zone id (docs/reference/spatial.md). */
+  zones: 'spatial.zones',
 } as const;

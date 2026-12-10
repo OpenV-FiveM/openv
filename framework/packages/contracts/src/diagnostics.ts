@@ -33,4 +33,7 @@ export const KERNEL_COMMANDS = {
   perm: 'perm',
   /** `config <namespaces|list|show|history|set|diff|publish|discard|rollback> …`: config records. */
   config: 'config',
+  /** `zone <list|where|test> …` on the server console; `zones` in F8 lists the zones you are in. */
+  zone: 'zone',
+  zones: 'zones',
 } as const;

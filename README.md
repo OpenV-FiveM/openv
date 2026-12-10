@@ -4,8 +4,10 @@
 
 **OpenV** is an open-source, MIT-licensed, server-authoritative FiveM framework written in TypeScript.
 
-> **Status:** Phase 1 (core kernel) in progress: the database layer, migrations and `doctor` are built.
-> Nothing is released or playable yet.
+> **Status:** Phase 1 (core kernel) in progress. Built: database layer and migrations, sessions, RPC guardrails,
+> telemetry with Discord logs, the state-bag guard, the double-entry ledger, permissions, versioned config records
+> with live tax rules, zones, and `doctor`. Next: `support-bundle`, devtest commands and the docs website.
+> Nothing is released or playable yet. Console commands: [`docs/reference/commands.md`](docs/reference/commands.md).
 
 ## What OpenV is for
 
@@ -29,8 +31,8 @@ A framework a server owner can trust with a real economy and a real staff team:
 
 | Phase | Scope | Status |
 | :--- | :--- | :--- |
-| Gate S0 | Architecture sign-off (`docs/00`–`05`) | **In review** |
-| 1 | Core kernel and runtime: workspace and tooling, contracts, `openv-core` (database adapter, sessions, RPC, ledger and taxes, RBAC, spatial, state-bag guard, telemetry, diagnostics), docs site | Locked |
+| Gate S0 | Architecture sign-off (`docs/00`–`05`) | Signed off |
+| 1 | Core kernel and runtime: workspace and tooling, contracts, `openv-core` (database adapter, sessions, RPC, ledger and taxes, RBAC, spatial, state-bag guard, telemetry, diagnostics), docs site | **In progress** |
 | 2 | SDKs and foundational modules: `@openv/sdk-server` / `sdk-client`, characters, `openv-gov` (treasury, tax policy, societies) | Locked |
 | 3 | `openv-ui` and `openv-control-plane` | Locked |
 | 4 | Gameplay modules and polish | Locked |

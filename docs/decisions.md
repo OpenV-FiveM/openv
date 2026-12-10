@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-10
 
+- **Zones (accepted by owner after in-game test):** shapes box / sphere / cylinder / poly / combo with box `length` along the GTA
+  heading; zones are `spatial.zones` config records with `bucket` (`null` = every bucket) and `enabled`; node
+  `world.spatial.zones.publish` (critical); 128 m grid; clients load pages of 100 then get keyed deltas and ignore
+  buckets (hints only); runtime-registered zones wait for the SDK.
+- **Public surfaces stay current:** every slice also updates the Discord posts (`OpenV-discord`), the READMEs and
+  the docs site in the same task, so commands and the roadmap never go stale.
+
 - **Config records (accepted by owner after in-game test):** one open draft per key; editing merges the given fields over the draft (else the
   published value, else the default); payloads store only what differs from the seed default; publish and rollback
   need the namespace's node and a reason; records that no longer match their schema are skipped at boot (default

@@ -21,6 +21,11 @@ export const KERNEL_PERMISSIONS = {
       'Draft, publish, discard and roll back boundary tax rules (economy.taxRules config records).',
     riskTier: 'critical',
   },
+  spatialZonesPublish: {
+    node: 'world.spatial.zones.publish',
+    description: 'Draft, publish, discard and roll back zones (spatial.zones config records).',
+    riskTier: 'critical',
+  },
   rbacGrantsCritical: {
     node: 'system.rbac.grants.critical',
     description: 'Grant critical-tier overrides longer than the configured maximum duration, or permanently.',

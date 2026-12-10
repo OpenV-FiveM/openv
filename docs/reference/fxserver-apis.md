@@ -52,6 +52,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `RegisterCommand` | `resources/[core]/fv-core/src/client/keybinds/managers/registry.ts` |
 | `GetConvar` | `resources/[core]/fv-core/src/client/presence/index.ts` |
 | `GetInvokingResource`, `GetCurrentResourceName` | `resources/[core]/fv-core/src/client/api/install.ts` |
+| `PlayerPedId`, `GetEntityCoords(entity, alive)` | `packages/core-client/src/zones.ts` (`playerPosition`) |
 | `GetGameTimer` | `resources/[core]/fv-core/src/client/characters/services/view.ts` (UX timing only; never authoritative) |
 | `setTick`, `clearTick` | `resources/[core]/fv-core/src/client/zones/managers/registry.ts` (only inside managed threads) |
 

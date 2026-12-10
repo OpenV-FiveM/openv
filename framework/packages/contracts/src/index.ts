@@ -9,5 +9,6 @@ export * from './rbac.ts';
 export * from './result.ts';
 export * from './rpc.ts';
 export * from './session.ts';
+export * from './spatial.ts';
 export * from './state.ts';
 export * from './telemetry.ts';

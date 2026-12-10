@@ -245,6 +245,11 @@ Roles move to config records with the Control Plane.
 - **Ownership:** zones registered at runtime by a resource are released when it stops.
 - **Index:** a grid index makes lookups O(zones in cell).
 
+**Built (Phase 1):** shapes and the grid index in `@openv/shared` (written fresh; Framework-V's PolyZone port was the
+pattern), the `spatial.zones` namespace with node `world.spatial.zones.publish`, server checks from the ped and
+bucket, the paged client load plus `spatial:zoneChanged` deltas, and the `zone` / `zones` commands
+(`docs/reference/spatial.md`). Zones registered at runtime by other resources (released on stop) come with the SDK.
+
 ---
 
 ## 6. Server-owned state-bag guard

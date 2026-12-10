@@ -168,3 +168,23 @@ config set economy.taxRules p2p {"rateBps":500}
 draft v2 of economy.taxRules p2p (against published):
   rateBps: 1000 -> 500
 ```
+
+## `zone`
+
+```text
+zone list                              published zones with shape, bucket and label
+zone where <server id>                 where the server sees that player, and the zones they are in
+zone test <x> <y> <z> [bucket]         zones containing a point (bucket 0 when omitted)
+```
+
+**Who:** the server console only. Zones are edited with `config` in the namespace `spatial.zones`
+([Zones Reference](/reference/spatial/)).
+
+## `zones` (F8)
+
+```text
+zones          how many zones your game has loaded, and which you are in
+zones watch    toggle "[zones] entered …" / "[zones] left …" messages
+```
+
+These are your game's own hints; the server decides who is really inside a zone.

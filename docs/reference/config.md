@@ -5,7 +5,8 @@ description: Versioned config records in OpenV, from draft to publish and rollba
 
 # Config Records Reference
 
-> **Status:** Phase 1. The record engine (draft, diff, publish, discard, rollback), the `economy.taxRules` namespace
+> **Status:** Phase 1. The record engine (draft, diff, publish, discard, rollback), the `economy.taxRules` and
+> `spatial.zones` namespaces
 > and the `config` console command are built. Other resources register namespaces through the SDK in Phase 2;
 > the Control Plane forms, change sets and client delta pushes come in Phase 3. Design:
 > [Control Plane & UI §B.2–B.3](/03-control-plane-and-ui/).
@@ -67,6 +68,11 @@ skipped (its seed default applies instead), logged, and reported by `doctor`.
 channel in production ([Telemetry Reference](/reference/telemetry/)).
 
 ## Namespaces owned by `openv-core`
+
+### `spatial.zones`
+
+One record per zone; the key is the zone id. Permission: `world.spatial.zones.publish` (critical). Fields and
+shapes: [Zones Reference](/reference/spatial/).
 
 ### `economy.taxRules`
 

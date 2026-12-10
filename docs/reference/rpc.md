@@ -58,6 +58,8 @@ failure: it comes back as a successful reply carrying a `Result`.
 | :--- | :--- | :--- |
 | `kernel:ping` | client → server | returns the caller's session id, account id and server time |
 | `kernel:probe` | server → client | answers `null`; used by `ping <source>` |
+| `spatial:zones` | client → server | one page (100) of enabled zones; 20/s, burst 40 ([Zones](/reference/spatial/)) |
+| `spatial:zoneChanged` (event) | server → client | one zone published, changed or removed (`zone: null`) |
 
 ## Not built yet
 
