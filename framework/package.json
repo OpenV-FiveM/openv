@@ -17,7 +17,9 @@
     "check:invariants": "tsx tooling/src/cli.ts check-invariants",
     "docs:check": "tsx tooling/src/cli.ts docs-check",
     "check": "oxlint && oxfmt --check . && pnpm typecheck && pnpm check:invariants && pnpm docs:check",
-    "test": "vitest run"
+    "test": "vitest run",
+    "docs:dev": "pnpm --filter @openv/docs dev",
+    "docs:build": "pnpm --filter @openv/docs build"
   },
   "devDependencies": {
     "@citizenfx/client": "2.0.38784-1",

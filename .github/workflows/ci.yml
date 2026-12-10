@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -33,3 +36,4 @@ jobs:
           pnpm check
           pnpm test
           pnpm build
+          pnpm docs:build

@@ -14,13 +14,19 @@ None.
 
 ## 2026-12-10
 
+- **Docs site built (`framework/apps/docs`):** Astro 7 + Starlight 0.43 render `docs/` in place; Astro 7's default
+  Markdown processor needs `@astrojs/markdown-remark` for remark plugins, so it is a dependency. A remark plugin
+  drops each page's leading H1 and rewrites links, so pages stay readable on GitHub. Deployed to GitHub Pages by
+  `.github/workflows/docs.yml`; Astro's anonymous telemetry is off in CI. `docs:gen` (generated reference from
+  contracts) and the remaining `docs:check` rules are the next slice.
+
 - **Ledger under load (found by `ledger stress`):** 200 concurrent transfers on two accounts held a pooled
   connection each while waiting on row locks, timed out and opened the circuit breaker for the whole server (money
   stayed balanced). Fix: an in-process queue per ledger account (`src/domain/ledger/locks.ts`) before the database
-  transaction; 50 concurrent transfers then all succeed with a zero trial balance. **Open:** every oxmysql call
-  takes ~50 ms even for a trivial probe (doctor p50 50 ms), about 0.35 s per transfer on one account. Suspected
-  cause: cross-resource export results arriving on FXServer's idle tick; to investigate before the Phase 1 exit
-  (compare with players online, then cut round trips per transfer).
+  transaction; 50 concurrent transfers then all succeed with a zero trial balance. **Resolved the same day:** the ~50 ms per call is FXServer's 20 Hz server frame, not the
+  database (even `setTimeout(0)` takes 50 ms; 20 parallel queries finish in one frame). The ledger now batches its
+  writes in one frame and uses the `INSERT`'s `insertId`: ~150 ms per transfer on one account (was ~350 ms), 200
+  concurrent transfers all succeed with a zero trial balance. Rule for all code: minimise sequential awaits.
 
 - **openv-devtest (owner approved):** `resources/[dev]` may use raw net events and client state-bag writes, because
   devtest plays a cheating client on purpose (`pnpm check` and oxlint allow it there only; `SaveResourceFile` stays

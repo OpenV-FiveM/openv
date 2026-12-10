@@ -36,7 +36,7 @@ Status: **Done** · **In progress** · **Planned** · **Maybe** (owner undecided
 | `doctor` | setup diagnostics | Done |
 | `support-bundle` | redacted snapshot for maintainers | Done |
 | `openv-devtest` | console/F8 test commands | Done |
-| Docs website | built from `docs/` | Planned |
+| Docs website | built from `docs/` | Done |
 
 ## Phase 2: SDKs and foundations
 

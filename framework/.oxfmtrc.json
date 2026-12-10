@@ -12,5 +12,5 @@
   "bracketSpacing": true,
   "endOfLine": "lf",
   "insertFinalNewline": true,
-  "ignorePatterns": ["**/*.md", "pnpm-lock.yaml", "**/dist/**", "tooling/templates/**"]
+  "ignorePatterns": ["**/*.md", "pnpm-lock.yaml", "**/dist/**", "tooling/templates/**", "**/.astro/**"]
 }

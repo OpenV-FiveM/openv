@@ -9,7 +9,7 @@ Run it as shipped, or turn modules off and bring your own. Every planned system 
 
 > **Status:** Phase 1 (core kernel) in progress. Built: database layer and migrations, sessions, RPC guardrails,
 > telemetry with Discord logs, the state-bag guard, the double-entry ledger, permissions, versioned config records
-> with live tax rules, zones, `doctor`, `support-bundle` and the `openv-devtest` cheating-client checks. Next: the docs website.
+> with live tax rules, zones, `doctor`, `support-bundle` and the `openv-devtest` cheating-client checks. Docs site: <https://openv-fivem.github.io/openv/>. Next: generated reference pages (`docs:gen`).
 > Nothing is released or playable yet. Console commands: [`docs/reference/commands.md`](docs/reference/commands.md).
 
 ## What OpenV is for
@@ -65,7 +65,7 @@ pnpm check && pnpm test && pnpm build
 
 ## Documentation
 
-`docs/` is both the source of truth and the content of the future public docs site.
+`docs/` is both the source of truth and the content of the public docs site: <https://openv-fivem.github.io/openv/>.
 
 - [Vision & Architecture](docs/00-vision-and-architecture.md)
 - [Workspace & Tooling](docs/01-workspace-and-tooling.md)

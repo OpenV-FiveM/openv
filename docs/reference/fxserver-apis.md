@@ -91,7 +91,18 @@ Framework-V's lifecycle buses do.
 | `awaitConnection`, `query_async`, `single_async`, `scalar_async`, `insert_async`, `update_async`, `startTransaction` | `packages/core-server/src/db.ts` |
 
 `startTransaction(fn)`: returning `false` or throwing rolls back, anything else commits; resolves `true` when
-committed; transactions time out after 30 s (`db.ts` doc comment).
+committed; transactions time out after 30 s (`db.ts` doc comment). Measured on this server (2026-12-10): inside
+`startTransaction` the `query` callback returns rows for a `SELECT` and a result header such as
+`{ affectedRows, insertId, … }` for an `INSERT`; queries issued together (`Promise.all`) on the transaction's
+connection run in the order they were issued.
+
+### Timing: one await is one server frame
+
+FXServer's server thread runs at about 20 frames a second, and a JavaScript promise or timer resolves on the next
+frame: measured on an idle server, `setTimeout(0)`, `setImmediate` and an `oxmysql` `SELECT 1` each take about 50 ms,
+and 20 parallel `SELECT 1` calls also finish in about 50 ms. The database is not the bottleneck; the number of
+**sequential** awaits is. Batch independent statements with `Promise.all` (inside a transaction they still run in
+order), and avoid a follow-up read when the write already returns what you need (`insertId`).
 
 ## Not yet verified (do not use)
 

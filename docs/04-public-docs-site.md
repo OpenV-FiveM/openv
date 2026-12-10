@@ -13,8 +13,15 @@ sidebar:
 
 `docs/` is read by **AI agents** (as their source of truth) and by **people** (as the public website). There is no
 second copy. `framework/apps/docs` is an Astro Starlight app whose content collection loads `docs/**/*.{md,mdx}`
-directly (Astro `glob` loader with `base` pointing at the repo's `docs/` folder), so a merged doc change is a published
-doc change. (Loading a folder outside the app is `UNVERIFIED` until the first Phase 1 `docs:build` proves it.)
+directly (Astro `glob` loader with `base: '../../../docs'`, proven by the first `docs:build` on 2026-12-10), so a
+merged doc change is a published doc change.
+
+Pages are written to read well on GitHub too: each opens with a `# Title` and links to other pages as relative `.md`
+files (`ledger.md#reversals`) or site paths (`/reference/commands/`). A small remark plugin
+(`framework/apps/docs/src/remark-docs.ts`) drops the leading H1 (Starlight prints the title) and rewrites links:
+`.md` pages and site paths get the site's `base`, other repo files link to GitHub. Run the site locally with
+`pnpm docs:dev`; `pnpm docs:build` writes `framework/apps/docs/dist`.
+
 ## 2. Information architecture
 
 | Sidebar group | Folder / files | Audience | Contents |
@@ -60,11 +67,10 @@ Reference pages carry side badges (`server`, `client`, `shared`) and a risk-tier
 
 - Until 1.0 the site documents `main`, with per-page status banners.
 - From 1.0, tagged releases get versioned snapshots; `main` is labelled "next".
-- **Hosting: GitHub Pages** (owner decision, 2026-12-10). The hub repo `OpenV-FiveM/openv`'s CI builds
-  `framework/apps/docs` on pushes to `main` and deploys the static output to GitHub Pages (by default
-  `https://openv-fivem.github.io/openv/`). Resource repos have no docs of their own beyond a short README that links
-  here. The exact workflow and the Astro `site` / `base` settings for the Pages
-  URL are written and verified in Phase 1.
+- **Hosting: GitHub Pages** (owner decision, 2026-12-10). The hub's `.github/workflows/docs.yml` builds
+  `framework/apps/docs` on every push to `main` and deploys it to `https://openv-fivem.github.io/openv/`
+  (`site` and `base: '/openv'` in `astro.config.mjs`). The hub CI also runs `pnpm docs:build`. Resource repos have
+  no docs of their own beyond a short README that links here.
 
 ## 6. What does *not* go on the public site
 

@@ -10,7 +10,7 @@
     "es2022": true,
     "node": true
   },
-  "ignorePatterns": ["**/dist/**", "tooling/templates/**"],
+  "ignorePatterns": ["**/dist/**", "tooling/templates/**", "**/.astro/**"],
   "rules": {
     "eslint/no-var": "error",
     "eslint/no-unused-vars": [
@@ -23,9 +23,18 @@
     ],
     "eslint/no-restricted-globals": [
       "error",
-      { "name": "emitNet", "message": "Use the openv-core RPC API instead of raw emitNet." },
-      { "name": "onNet", "message": "Use the openv-core RPC API instead of raw onNet." },
-      { "name": "RegisterNetEvent", "message": "Use the openv-core RPC API instead of RegisterNetEvent." },
+      {
+        "name": "emitNet",
+        "message": "Use the openv-core RPC API instead of raw emitNet."
+      },
+      {
+        "name": "onNet",
+        "message": "Use the openv-core RPC API instead of raw onNet."
+      },
+      {
+        "name": "RegisterNetEvent",
+        "message": "Use the openv-core RPC API instead of RegisterNetEvent."
+      },
       {
         "name": "TriggerServerEvent",
         "message": "Use the openv-core RPC API instead of TriggerServerEvent."

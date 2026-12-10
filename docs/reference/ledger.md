@@ -112,7 +112,9 @@ against the locked balances, then the transaction, its entries and the cached ba
 after the commit is `ledger:transferred` (and `ledger:taxed` when tax was taken) recorded in the `ledger` stream.
 Retrying with the same idempotency key never posts twice.
 
-Transfers that share an account wait their turn inside the server before opening their database transaction, so
+Inside the transaction the header, entries and cached balances are sent as one batch (one server frame, see
+[FXServer timing](fxserver-apis.md#timing-one-await-is-one-server-frame)), so a transfer costs about three server
+frames (~150 ms) end to end. Transfers that share an account wait their turn inside the server before opening their database transaction, so
 the database never piles up transactions waiting on the same rows. Transfers on different accounts run in parallel.
 `ledger stress <count>` (development only) proves the trial balance stays zero under concurrent load.
 

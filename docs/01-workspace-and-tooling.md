@@ -146,7 +146,7 @@ Requirements: Node 22 or newer, and pnpm (the version pinned in `framework/packa
 | `pnpm test` | vitest |
 | `pnpm docs:gen` | Regenerate `docs/reference/generated/*` from `@openv/contracts` *(planned, Phase 1)* |
 | `pnpm docs:check` | Docs checks from `04-public-docs-site.md` §4. Implemented so far: frontmatter and internal links |
-| `pnpm docs:dev` / `pnpm docs:build` | Docs site dev server / static build *(planned, Phase 1)* |
+| `pnpm docs:dev` / `pnpm docs:build` | Docs site dev server / static build |
 
 ## 5. Resource configuration and the generated manifest
 
@@ -277,8 +277,6 @@ All SQL goes through `openv-core`'s `DbAdapter`, never through `exports.oxmysql`
 These are needed by the tooling or doctor but are **not yet verified**:
 
 - `UNVERIFIED: OneSync / Node-version detection` for the doctor's runtime checks.
-- `UNVERIFIED: Astro glob loader reading a folder outside the app` (`04-public-docs-site.md` §1), to be proven by the
-  first `docs:build`.
 - `UNVERIFIED: GetResourcePath` (detect `package.json` above resources; inspect build output).
 - `UNVERIFIED: oxmysql convars for slow-query logging`.
 - `UNVERIFIED: Node fs write permissions for an output folder under server-data` (support bundle file output).
