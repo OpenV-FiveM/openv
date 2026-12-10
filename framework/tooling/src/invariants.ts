@@ -24,6 +24,8 @@ const OPENV_UI = 'resources/[ui]/openv-ui/';
 const RPC_DIRS = [
   'resources/[core]/openv-core/src/runtime/rpc/',
   'resources/[core]/openv-core/src/client/rpc/',
+  // Dev resources play a cheating client on purpose (owner, 2026-12-10); they stop themselves in production.
+  'resources/[dev]/',
 ];
 const SQL_DIRS = [
   /^resources\/\[core\]\/openv-core\/src\/runtime\/db\//,
@@ -96,7 +98,7 @@ export function checkFile(file: RelPath, raw: string, owners: Map<string, string
         file,
         content,
         NET_PATTERN,
-        (n) => `${n} is only allowed in openv-core's RPC module`,
+        (n) => `${n} is only allowed in openv-core's RPC module (and resources/[dev])`,
       ),
     );
   }

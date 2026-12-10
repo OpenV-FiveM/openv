@@ -53,6 +53,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `GetConvar` | `resources/[core]/fv-core/src/client/presence/index.ts` |
 | `GetInvokingResource`, `GetCurrentResourceName` | `resources/[core]/fv-core/src/client/api/install.ts` |
 | `PlayerPedId`, `GetEntityCoords(entity, alive)` | `packages/core-client/src/zones.ts` (`playerPosition`) |
+| `LocalPlayer.state[key]`, `LocalPlayer.state.set(key, value, replicated)` (client) | `packages/core-client/src/state.ts`; `resources/[dev]/fv-devtest/src/client/state/controllers/commands.ts` (used by `openv-devtest` to forge writes) |
 | `GetGameTimer` | `resources/[core]/fv-core/src/client/characters/services/view.ts` (UX timing only; never authoritative) |
 | `setTick`, `clearTick` | `resources/[core]/fv-core/src/client/zones/managers/registry.ts` (only inside managed threads) |
 

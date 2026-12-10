@@ -35,7 +35,7 @@ Status: **Done** · **In progress** · **Planned** · **Maybe** (owner undecided
 | Zones | shapes, server checks, client mirror | Done |
 | `doctor` | setup diagnostics | Done |
 | `support-bundle` | redacted snapshot for maintainers | Done |
-| `openv-devtest` | console/F8 test commands | Planned |
+| `openv-devtest` | console/F8 test commands | Done |
 | Docs website | built from `docs/` | Planned |
 
 ## Phase 2: SDKs and foundations

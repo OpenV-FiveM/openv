@@ -14,6 +14,21 @@ None.
 
 ## 2026-12-10
 
+- **Ledger under load (found by `ledger stress`):** 200 concurrent transfers on two accounts held a pooled
+  connection each while waiting on row locks, timed out and opened the circuit breaker for the whole server (money
+  stayed balanced). Fix: an in-process queue per ledger account (`src/domain/ledger/locks.ts`) before the database
+  transaction; 50 concurrent transfers then all succeed with a zero trial balance. **Open:** every oxmysql call
+  takes ~50 ms even for a trivial probe (doctor p50 50 ms), about 0.35 s per transfer on one account. Suspected
+  cause: cross-resource export results arriving on FXServer's idle tick; to investigate before the Phase 1 exit
+  (compare with players online, then cut round trips per transfer).
+
+- **openv-devtest (owner approved):** `resources/[dev]` may use raw net events and client state-bag writes, because
+  devtest plays a cheating client on purpose (`pnpm check` and oxlint allow it there only; `SaveResourceFile` stays
+  banned). Devtest stops itself when `openv_environment=production` and `doctor` fails if a dev resource runs
+  there. New kernel RPC `kernel:permissionProbe` with node `system.kernel.diagnostics.probe` (low) proves
+  per-call permission checks; `ledger stress <n>` (development only) proves the trial balance under concurrency.
+  The repo `OpenV-FiveM/openv-devtest` is created when the slice is committed.
+
 - **Support bundle (accepted by owner after in-game test):** stored in `ov_support_bundles` and printed with `support-bundle show`, since
   file writes are unverified; every string is redacted (identifiers, IPs, connection strings, licence keys, webhooks,
   tokens) and secret-looking keys are dropped; last 50 errors and security events; config payloads only with

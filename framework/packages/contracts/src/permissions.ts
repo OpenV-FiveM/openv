@@ -26,6 +26,11 @@ export const KERNEL_PERMISSIONS = {
     description: 'Draft, publish, discard and roll back zones (spatial.zones config records).',
     riskTier: 'critical',
   },
+  kernelProbe: {
+    node: 'system.kernel.diagnostics.probe',
+    description: 'Call kernel:permissionProbe (used by openv-devtest to prove permission checks on RPCs).',
+    riskTier: 'low',
+  },
   rbacGrantsCritical: {
     node: 'system.rbac.grants.critical',
     description: 'Grant critical-tier overrides longer than the configured maximum duration, or permanently.',

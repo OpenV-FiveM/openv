@@ -112,6 +112,10 @@ against the locked balances, then the transaction, its entries and the cached ba
 after the commit is `ledger:transferred` (and `ledger:taxed` when tax was taken) recorded in the `ledger` stream.
 Retrying with the same idempotency key never posts twice.
 
+Transfers that share an account wait their turn inside the server before opening their database transaction, so
+the database never piles up transactions waiting on the same rows. Transfers on different accounts run in parallel.
+`ledger stress <count>` (development only) proves the trial balance stays zero under concurrent load.
+
 ## Reversals
 
 A reversal posts the exact opposite of every entry of the original (tax included) and names it in `reverses`. A

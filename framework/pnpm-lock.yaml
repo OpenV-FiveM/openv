@@ -228,6 +228,22 @@ importers:
         specifier: workspace:*
         version: link:../../../tooling
 
+  resources/[dev]/openv-devtest:
+    dependencies:
+      '@openv/contracts':
+        specifier: workspace:*
+        version: link:../../../packages/contracts
+      '@openv/shared':
+        specifier: workspace:*
+        version: link:../../../packages/shared
+      zod:
+        specifier: ^4.1.12
+        version: 4.6.7
+    devDependencies:
+      '@openv/tooling':
+        specifier: workspace:*
+        version: link:../../../tooling
+
   tooling: {}
 
 packages:

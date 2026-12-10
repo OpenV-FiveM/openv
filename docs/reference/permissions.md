@@ -61,6 +61,7 @@ OpenV starts with:
 | `moderator` | | none yet |
 | `admin` | `moderator` | `economy.ledger.taxes.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back boundary tax rules (economy.taxRules config records). |
 | `world.spatial.zones.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back zones (spatial.zones config records). |
+| `system.kernel.diagnostics.probe` | `low` | `openv-core` | Call kernel:permissionProbe (used by openv-devtest to prove permission checks on RPCs). |
 | `system.rbac.grants.manage` |
 | `owner` | `admin` | `*` (everything) |
 

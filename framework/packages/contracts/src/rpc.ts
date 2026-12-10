@@ -144,4 +144,10 @@ export const KERNEL_RPCS = {
   }),
   /** Server → client: proves the server can call a player and get an answer. */
   probe: defineRpc('kernel:probe', { input: z.null(), output: z.null() }),
+  /** Client → server: answers only callers holding `system.kernel.diagnostics.probe`, otherwise `forbidden`. */
+  permissionProbe: defineRpc('kernel:permissionProbe', {
+    input: z.optional(z.null()),
+    output: z.object({ allowed: z.literal(true) }),
+    permission: 'system.kernel.diagnostics.probe',
+  }),
 } as const;

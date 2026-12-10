@@ -217,3 +217,29 @@ database adapter health, telemetry status, session count, applied migrations, th
 identifiers, IP addresses, connection strings, licence keys, webhooks and tokens are replaced, and any key that
 looks like a secret is dropped. Bundles are kept in `ov_support_bundles` (writing files from the server is not
 verified yet). Creating one is recorded as `diagnostics:bundleCreated`.
+
+## `ledger stress` (development only)
+
+```text
+ledger stress <count>     up to 2000 concurrent transfers between two test accounts, then ledger verify
+```
+
+Opens (once) bank accounts for `system:stress-a` and `system:stress-b`, mints 1 000.00 into each, fires the
+transfers at once and prints how many succeeded and why the rest were refused. The trial balance must still be zero.
+Refused when `openv_environment` is `production`.
+
+## `devtest` (F8, `openv-devtest`)
+
+`openv-devtest` plays a cheating client on purpose, so each check proves `openv-core` refuses it. It stops itself
+when `openv_environment` is `production`, and `doctor` fails if it is running there.
+
+```text
+devtest ping              a normal round trip (expected: ok)
+devtest badpayload        wrong input, unknown name, oversized payload, garbage envelope
+devtest flood [count]     many calls at once (expected: some rate_limited)
+devtest forbidden         a call that needs system.kernel.diagnostics.probe (expected: forbidden)
+devtest forge [key]       writes a server-owned state key from the client (expected: reverted)
+```
+
+Run `state <your server id> devtest:flag 1` in the server console before `devtest forge`, so the key is
+server-owned. Every rejection shows on the server with `events security_telemetry`.

@@ -1,3 +1,6 @@
 [submodule "framework/resources/[core]/openv-core"]
 	path = framework/resources/[core]/openv-core
 	url = https://github.com/OpenV-FiveM/openv-core.git
+[submodule "framework/resources/[dev]/openv-devtest"]
+	path = framework/resources/[dev]/openv-devtest
+	url = https://github.com/OpenV-FiveM/openv-devtest.git

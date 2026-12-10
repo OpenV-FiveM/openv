@@ -74,6 +74,18 @@
       }
     },
     {
+      "files": ["resources/*/openv-devtest/**"],
+      "rules": {
+        "eslint/no-restricted-globals": [
+          "error",
+          {
+            "name": "SaveResourceFile",
+            "message": "Config is stored as config records, never written to resource files."
+          }
+        ]
+      }
+    },
+    {
       "files": ["tooling/**"],
       "rules": {
         "eslint/no-console": "off"

@@ -35,6 +35,7 @@ describe('invariants', () => {
     expect(rules('resources/[core]/openv-core/src/server/a.ts', "emitNet('x', 1);")).toEqual(['net-events']);
     expect(rules('resources/[core]/openv-core/src/runtime/rpc/transport.ts', "emitNet('x', 1);")).toEqual([]);
     expect(rules('resources/[core]/openv-core/src/client/rpc/transport.ts', "onNet('x', f);")).toEqual([]);
+    expect(rules('resources/[dev]/openv-devtest/src/client/attacks.ts', "emitNet('x', 1);")).toEqual([]);
   });
 
   it('bans SaveResourceFile and backdrop-filter', () => {

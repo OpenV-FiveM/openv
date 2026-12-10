@@ -9,7 +9,7 @@ Run it as shipped, or turn modules off and bring your own. Every planned system 
 
 > **Status:** Phase 1 (core kernel) in progress. Built: database layer and migrations, sessions, RPC guardrails,
 > telemetry with Discord logs, the state-bag guard, the double-entry ledger, permissions, versioned config records
-> with live tax rules, zones, and `doctor`. `support-bundle`. Next: devtest commands and the docs website.
+> with live tax rules, zones, `doctor`, `support-bundle` and the `openv-devtest` cheating-client checks. Next: the docs website.
 > Nothing is released or playable yet. Console commands: [`docs/reference/commands.md`](docs/reference/commands.md).
 
 ## What OpenV is for
@@ -53,6 +53,7 @@ This repo is the **hub**: documentation, build tooling, shared contracts, and ev
 | :--- | :--- |
 | `openv` (this repo) | Docs, tooling, `@openv/contracts`, `@openv/shared`, `server-data/` examples |
 | [`openv-core`](https://github.com/OpenV-FiveM/openv-core) | The kernel resource |
+| [`openv-devtest`](https://github.com/OpenV-FiveM/openv-devtest) | Development only: plays a cheating client to prove the kernel refuses it |
 
 ```sh
 git clone --recurse-submodules https://github.com/OpenV-FiveM/openv

@@ -39,5 +39,10 @@ export const KERNEL_COMMANDS = {
   events: 'events',
   /** `support-bundle [--with-config] | list | show <id>`: redacted snapshot for maintainers. */
   supportBundle: 'support-bundle',
+  /** F8 in `openv-devtest`: `devtest <ping|badpayload|flood|forbidden|forge>`. */
+  devtest: 'devtest',
   zones: 'zones',
 } as const;
+
+/** Resources that must never run in production; `doctor` fails when one is started there. */
+export const DEV_RESOURCES = ['openv-devtest'] as const;
