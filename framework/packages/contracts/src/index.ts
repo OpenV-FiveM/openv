@@ -1,3 +1,4 @@
+export * from './config.ts';
 export * from './db.ts';
 export * from './diagnostics.ts';
 export * from './ids.ts';

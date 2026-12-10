@@ -1,5 +1,12 @@
-import type { Brand, CorrelationId, PrincipalId, PrincipalType } from './ids.ts';
-import type { BasisPoints, CurrencyCode, MinorUnits } from './money.ts';
+import { z } from 'zod/mini';
+import {
+  PRINCIPAL_TYPES,
+  type Brand,
+  type CorrelationId,
+  type PrincipalId,
+  type PrincipalType,
+} from './ids.ts';
+import { basisPointsSchema, type BasisPoints, type CurrencyCode, type MinorUnits } from './money.ts';
 
 /** `ov_ledger_accounts.id`. */
 export type LedgerAccountId = Brand<number, 'LedgerAccountId'>;
@@ -132,3 +139,18 @@ export const MEMO_REQUIRED_CATEGORIES: readonly TransactionCategory[] = [
   'sink.admin',
   'reversal',
 ];
+
+const nonNegativeCents = z.number().check(z.int(), z.minimum(0), z.maximum(Number.MAX_SAFE_INTEGER));
+
+/** Payload of an `economy.taxRules` config record; the record key is the rule id. */
+export const taxRulePayloadSchema = z.strictObject({
+  category: z.enum(TRANSACTION_CATEGORIES),
+  payerType: z.optional(z.enum(PRINCIPAL_TYPES)),
+  payeeType: z.optional(z.enum(PRINCIPAL_TYPES)),
+  rateBps: basisPointsSchema,
+  minTax: z.optional(nonNegativeCents),
+  maxTax: z.optional(nonNegativeCents),
+  treasury: z.number().check(z.int(), z.minimum(1)),
+  enabled: z.boolean(),
+});
+export type TaxRulePayload = z.infer<typeof taxRulePayloadSchema>;

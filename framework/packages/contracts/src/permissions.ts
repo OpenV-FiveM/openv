@@ -15,6 +15,12 @@ export const KERNEL_PERMISSIONS = {
     description: 'Add people to roles and remove them (only roles whose nodes you hold yourself).',
     riskTier: 'critical',
   },
+  ledgerTaxesPublish: {
+    node: 'economy.ledger.taxes.publish',
+    description:
+      'Draft, publish, discard and roll back boundary tax rules (economy.taxRules config records).',
+    riskTier: 'critical',
+  },
   rbacGrantsCritical: {
     node: 'system.rbac.grants.critical',
     description: 'Grant critical-tier overrides longer than the configured maximum duration, or permanently.',

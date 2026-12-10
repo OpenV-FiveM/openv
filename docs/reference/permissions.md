@@ -59,7 +59,8 @@ OpenV starts with:
 | Role | Inherits | Patterns |
 | :--- | :--- | :--- |
 | `moderator` | | none yet |
-| `admin` | `moderator` | `system.rbac.grants.manage` |
+| `admin` | `moderator` | `economy.ledger.taxes.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back boundary tax rules (economy.taxRules config records). |
+| `system.rbac.grants.manage` |
 | `owner` | `admin` | `*` (everything) |
 
 Adding or removing someone needs `system.rbac.roles.assign` and every pattern the role (with its parents) gives.

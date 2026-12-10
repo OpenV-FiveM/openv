@@ -1,0 +1,92 @@
+---
+title: Config Records Reference
+description: Versioned config records in OpenV, from draft to publish and rollback, plus the namespaces openv-core owns.
+---
+
+# Config Records Reference
+
+> **Status:** Phase 1. The record engine (draft, diff, publish, discard, rollback), the `economy.taxRules` namespace
+> and the `config` console command are built. Other resources register namespaces through the SDK in Phase 2;
+> the Control Plane forms, change sets and client delta pushes come in Phase 3. Design:
+> [Control Plane & UI §B.2–B.3](/03-control-plane-and-ui/).
+
+Everything that would otherwise be hard-coded (prices, tax rates, toggles, zones, tunables) is a **config record**:
+a schema-checked value with a full version history. Nothing changes for players until someone publishes.
+
+## Records
+
+| Field | Meaning |
+| :--- | :--- |
+| `namespace` | `<domain>.<name>`, e.g. `economy.taxRules` |
+| `key` | Record id in the namespace: lowercase letters, digits, `_` and `-`, at most 64 characters |
+| `version` | Counts up per key and is never reused |
+| `status` | `draft`, `published`, `superseded` or `discarded` |
+| `payload` | Only what differs from the key's seed default (the whole value when there is no default) |
+| `schemaVersion` | Schema version the payload was written against |
+| `author`, `correlationId`, `reason`, `createdAt`, `publishedAt` | Audit fields |
+
+## Lifecycle
+
+1. **Draft.** Each key has at most one open draft. Editing it replaces the fields you give: objects merge field by
+   field, arrays and plain values replace. The draft starts from the published value, or from the seed default if
+   nothing is published yet. The result is checked against the namespace's schema on every edit.
+2. **Diff.** A field-by-field comparison of the draft against what is published now.
+3. **Publish.** Needs the namespace's permission node and a reason. The namespace's own checks run first (for tax
+   rules: the treasury must be a `treasury` account and no two enabled rules may tie). One database transaction
+   marks the old version `superseded` and the draft `published`, then the new value applies immediately.
+4. **Rollback.** Publishes a **new** version that copies an earlier one. History is never rewritten.
+5. **Discard.** Throws the open draft away; it stays in the history as `discarded`.
+
+Publishing a draft identical to what is already published is refused with `unchanged`. If the draft changed between
+the checks and the commit, the publish is refused with `conflict` and nothing changes.
+
+At boot every published record is read and checked against its current schema. A record that no longer matches is
+skipped (its seed default applies instead), logged, and reported by `doctor`.
+
+## Failure reasons
+
+| Reason | When |
+| :--- | :--- |
+| `unknown_namespace` | No resource registered that namespace |
+| `invalid_key` | The key doesn't match the key format |
+| `invalid_payload` | The value fails the schema; the message says which field and why |
+| `too_large` | The stored payload would be over 65 536 characters |
+| `rejected` | The namespace's own checks failed; the message lists the problems |
+| `no_draft` | Publish, diff or discard with no open draft |
+| `not_found` | Rollback to a version that doesn't exist, or was only ever a draft |
+| `unchanged` | The draft equals what is published |
+| `reason_required` | Publish or rollback without a reason |
+| `forbidden` | The caller lacks the namespace's permission node |
+| `conflict` | The draft changed while publishing |
+| `db_unavailable`, `db_timeout_unknown`, `db_error` | The database failed; nothing was published |
+
+## Audit
+
+`config:drafted`, `config:published` (with the field changes, and `rolledBackFrom` for a rollback) and
+`config:discarded` are recorded in the `config_audit` stream. Publishes and discards also go to the Discord `admin`
+channel in production ([Telemetry Reference](/reference/telemetry/)).
+
+## Namespaces owned by `openv-core`
+
+### `economy.taxRules`
+
+One record per boundary tax rule; the key is the rule id. No defaults ship: there is no tax until an operator
+publishes a rule. Permission: `economy.ledger.taxes.publish` (critical). Arithmetic and rule selection:
+[Ledger Reference](/reference/ledger/#tax-arithmetic).
+
+| Field | Type | Notes |
+| :--- | :--- | :--- |
+| `category` | `TransactionCategory` | Which transfers the rule taxes |
+| `payerType` | principal type, optional | e.g. `character`; omitted matches any payer |
+| `payeeType` | principal type, optional | omitted matches any payee |
+| `rateBps` | integer 0–10 000 | Basis points: 500 = 5 % |
+| `minTax`, `maxTax` | cents, optional | Clamp the computed tax |
+| `treasury` | ledger account id | Must be a `treasury` account (the state treasury is seeded at boot) |
+| `enabled` | boolean | Disabled rules never apply |
+
+Example (console):
+
+```text
+config set economy.taxRules p2p {"category":"transfer.p2p","rateBps":1000,"treasury":3,"enabled":true}
+config publish economy.taxRules p2p ten percent on player transfers
+```

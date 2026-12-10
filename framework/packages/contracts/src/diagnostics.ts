@@ -31,4 +31,6 @@ export const KERNEL_COMMANDS = {
   role: 'role',
   /** `perm <check|list|grant|revoke> …`: personal permission overrides. */
   perm: 'perm',
+  /** `config <namespaces|list|show|history|set|diff|publish|discard|rollback> …`: config records. */
+  config: 'config',
 } as const;

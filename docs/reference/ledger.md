@@ -6,7 +6,8 @@ description: Account kinds, transaction categories, failure reasons and the exac
 # Ledger Reference
 
 > **Status:** Phase 1. Transfers, reversals, system accounts, reconciliation and the `ledger` console command are
-> built. Tax rules load from config records (not built yet), so no tax applies today. Other resources use the ledger
+> built. Tax rules are `economy.taxRules` config records ([Config Records Reference](/reference/config/)); none ship,
+> so no tax applies until an operator publishes one. Other resources use the ledger
 > through the SDK in Phase 2. Design: [Core Kernel Specification §3](/02-core-kernel-spec/).
 
 ## Money

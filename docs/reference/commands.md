@@ -147,3 +147,24 @@ added account 1 to owner
 perm check 1 system.rbac.grants.manage
 ALLOW (role_allow: *)
 ```
+
+## `config`
+
+```text
+config namespaces                                         registered namespaces and their permission node
+config list <namespace>                                   published values (defaults included)
+config history <namespace> <key>                          every version with status, author and reason
+config set <namespace> <key> <json>                       edit the draft; the fields you give replace those fields
+config diff <namespace> <key>                             draft against published
+config publish <namespace> <key> <reason…>
+config discard <namespace> <key>
+config rollback <namespace> <key> <version> <reason…>     publish a copy of an earlier version
+```
+
+**Who:** the server console only. Rules, statuses and refusals: [Config Records Reference](/reference/config/).
+
+```text
+config set economy.taxRules p2p {"rateBps":500}
+draft v2 of economy.taxRules p2p (against published):
+  rateBps: 1000 -> 500
+```

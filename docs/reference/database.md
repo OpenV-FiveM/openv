@@ -214,3 +214,22 @@ One row per connection, for forensics. FXServer's `source` is **not** stored: it
 | `granted_by` | `VARCHAR(80)` | `PrincipalId` |
 | `reason` | `VARCHAR(255)` | |
 | `created_at` | `DATETIME(3)` | UTC |
+
+### `ov_config_records` (migration `0005_create_config_records.sql`)
+
+Append-only history of [config records](/reference/config/). A row's payload never changes after it leaves `draft`.
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` auto-increment | |
+| `namespace` | `VARCHAR(64)` | Indexed with `status` |
+| `record_key` | `VARCHAR(64)` | **Unique** with `namespace` and `version` |
+| `version` | `INT UNSIGNED` | Counts up per key |
+| `status` | `VARCHAR(10)` | `draft`, `published`, `superseded`, `discarded` |
+| `payload` | `LONGTEXT` | JSON: what differs from the seed default |
+| `schema_version` | `SMALLINT UNSIGNED` | |
+| `author` | `VARCHAR(80)` | `PrincipalId` |
+| `correlation_id` | `CHAR(26)` | Indexed |
+| `reason` | `VARCHAR(255)` NULL | Required to publish |
+| `created_at` | `DATETIME(3)` | UTC |
+| `published_at` | `DATETIME(3)` NULL | UTC |

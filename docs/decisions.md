@@ -14,6 +14,16 @@ None.
 
 ## 2026-12-10
 
+- **Config records (accepted by owner after in-game test):** one open draft per key; editing merges the given fields over the draft (else the
+  published value, else the default); payloads store only what differs from the seed default; publish and rollback
+  need the namespace's node and a reason; records that no longer match their schema are skipped at boot (default
+  applies) and flagged by `doctor`. Tax rules are namespace `economy.taxRules` with node
+  `economy.ledger.taxes.publish` (critical), held in memory once published, so the planned `ov_tax_rules` cache
+  table is dropped from the spec. zod's English messages are on in `openv-core` for readable validation errors.
+
+- **Attribution:** commits, pull requests and repository files are attributed to the repository owner only. No AI
+  co-author trailers, author/contributor entries or credits, and existing history is not rewritten for this.
+
 - **Socket service (owner chose option A):** the database stays inside FXServer (MariaDB through `openv-core`'s
   oxmysql adapter, invariant 6 unchanged); OpenV does not move SQL behind a socket service. A separate realtime
   sidecar (live UI pushes with single-use player tickets, Control Plane web side, Discord bot) is planned for

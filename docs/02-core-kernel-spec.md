@@ -107,7 +107,6 @@ Rules are in `01-workspace-and-tooling.md` §6. Kernel-specific behaviour:
 | `ov_ledger_accounts` | Accounts: owner principal, kind, currency, balance cache, overdraft limit, frozen flag |
 | `ov_ledger_transactions` | Header: id, category, idempotency key (unique), `correlation_id`, actor principal, memo, created_at |
 | `ov_ledger_entries` | Lines: transaction id, account id, delta (signed BIGINT), resulting balance |
-| `ov_tax_rules` | Versioned via config records; the table caches the published set |
 | `ov_rbac_roles`, `ov_rbac_role_nodes`, `ov_rbac_role_members` | Roles, their allow/deny nodes, membership |
 | `ov_rbac_overrides` | Personal allow/deny with `expires_at`, `granted_by`, reason |
 | `ov_config_records` | Versioned config (namespace, key, version, status, payload, schema version, author, correlation id) |
@@ -182,8 +181,8 @@ the sum of its entries (sampled on large databases, full on demand with `ledger 
 
 **Built (Phase 1):** transfers and reversals in one transaction with ordered row locks, idempotent retries, system
 accounts seeded at boot, `ledger:*` telemetry, the doctor trial balance and the `ledger` console command (see
-`docs/reference/ledger.md`). Tax rules wait for config records; the `critical` mint node waits for RBAC (console
-only until then).
+`docs/reference/ledger.md`). Tax rules are `economy.taxRules` config records, held in memory once published (no
+separate cache table). The `critical` mint node is still console-only until the SDK exposes mints in Phase 2.
 
 ---
 

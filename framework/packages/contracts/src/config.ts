@@ -1,0 +1,58 @@
+import { z } from 'zod/mini';
+import type { CorrelationId, PrincipalId } from './ids.ts';
+
+/** `<domain>.<name>`, e.g. `economy.taxRules`, `spatial.zones` (docs/03-control-plane-and-ui.md §B.2). */
+export const CONFIG_NAMESPACE_PATTERN = /^[a-z][a-zA-Z0-9]*\.[a-z][a-zA-Z0-9]*$/;
+/** Record id within a namespace. */
+export const CONFIG_KEY_PATTERN = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+export const CONFIG_MAX_PAYLOAD_CHARS = 65_536;
+
+export const CONFIG_STATUSES = ['draft', 'published', 'superseded', 'discarded'] as const;
+export type ConfigStatus = (typeof CONFIG_STATUSES)[number];
+
+export interface ConfigRecord {
+  namespace: string;
+  key: string;
+  version: number;
+  status: ConfigStatus;
+  /** What differs from the namespace's seed default for this key (the whole value when there is no default). */
+  payload: unknown;
+  schemaVersion: number;
+  author: PrincipalId;
+  correlationId: CorrelationId;
+  reason: string | null;
+  createdAt: number;
+  publishedAt: number | null;
+}
+
+/** One changed field between two versions; `path` is dotted (`a.b.0`). */
+export interface ConfigChange {
+  path: string;
+  before: unknown;
+  after: unknown;
+}
+
+export type ConfigFailure =
+  | 'unknown_namespace'
+  | 'invalid_key'
+  | 'invalid_payload'
+  | 'too_large'
+  | 'rejected'
+  | 'no_draft'
+  | 'not_found'
+  | 'unchanged'
+  | 'reason_required'
+  | 'forbidden'
+  | 'conflict'
+  | 'db_unavailable'
+  | 'db_timeout_unknown'
+  | 'db_error';
+
+export const configNamespaceSchema = z.string().check(z.regex(CONFIG_NAMESPACE_PATTERN));
+export const configKeySchema = z.string().check(z.regex(CONFIG_KEY_PATTERN));
+
+/** Namespaces owned by openv-core. */
+export const KERNEL_CONFIG_NAMESPACES = {
+  /** One record per boundary tax rule; the key is the rule id (docs/02-core-kernel-spec.md §3.4). */
+  taxRules: 'economy.taxRules',
+} as const;

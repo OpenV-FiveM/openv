@@ -29,6 +29,9 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 | `ledger:accountOpened` | `ledger` | an account is opened | `owner`, `kind`; `subject` is `account:<id>` |
 | `ledger:transferred` | `ledger` | a transfer or reversal commits | `transactionId`, `category`, `gross`, `net`, `tax`, `entries`, `memo` |
 | `ledger:taxed` | `ledger` | a transfer took tax | `taxRuleId`, `tax` |
+| `config:drafted` | `config_audit` | a config draft is created or edited | `namespace`, `key`, `version`, `changes` (count) |
+| `config:published` | `config_audit` | a record is published or rolled back | `namespace`, `key`, `version`, `reason`, `changes`, `rolledBackFrom?` |
+| `config:discarded` | `config_audit` | a draft is thrown away | `namespace`, `key` |
 | `rbac:granted` | `config_audit` | a personal override is granted | `pattern`, `effect`, `expiresAt`, `riskTier`, `reason` |
 | `rbac:revoked` | `config_audit` | an override is revoked | `pattern`, `reason` |
 | `rbac:roleAssigned` / `rbac:roleRemoved` | `config_audit` | someone joins or leaves a role | `role` |
@@ -63,7 +66,7 @@ up to 200 wait, then the oldest are dropped and the doctor warns.
 | :--- | :--- | :--- |
 | `log` | `openv_webhook_log` | fallback for every channel below |
 | `error` | `openv_webhook_error` | every `error` log line, including players' script errors |
-| `admin` | `openv_webhook_admin` | `rbac:*` events (and config publishes later) |
+| `admin` | `openv_webhook_admin` | `rbac:*` events, `config:published`, `config:discarded` |
 | `connection` | `openv_webhook_connection` | `session:started`, `session:ended` |
 | `security` | `openv_webhook_security` | `rpc:rejected`, `state:reverted`, `state:refused` |
 

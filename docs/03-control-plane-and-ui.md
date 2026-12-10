@@ -112,6 +112,9 @@ Rules:
 - **Diff-from-default:** modules ship seed defaults in code; a record stores only what differs, so improved defaults
   reach every untouched field.
 
+**Built (Phase 1):** the record engine and the `config` console command (`docs/reference/config.md`). Change sets,
+JSON Schema export for forms and keyed client deltas arrive with the Control Plane.
+
 ### B.3 Workflow: `Draft → Validate → Diff → Publish → (Rollback)`
 
 1. **Draft:** any edit (form or gizmo) creates or updates the operator's draft. Drafts are private to their author
