@@ -14,6 +14,25 @@ None.
 
 ## 2026-12-10
 
+- **Why OpenV exists (owner):** "every framework out there has its benefits but there isn't a framework out there that's
+  actually good as a whole. With nearly 10 years of FiveM experience we wanted to create the be-all and end-all
+  framework. No more 'QBCore this and that', this is the next step for FiveM." Written up as "Why we started OpenV"
+  on the org profile. Profile style (owner): no emojis, plain language for players and server owners, designed
+  graphics (feature cards, roadmap timeline, daily activity panel) instead of walls of text.
+
+- **Dev spawning (owner report):** joining hung on "Awaiting scripts" because nothing spawns the player yet.
+  `server-data/config/resources.cfg` now starts FiveM's default `mapmanager`, `spawnmanager` and `basic-gamemode`
+  until the Phase 2 character service takes over spawning.
+
+- **Proposed (Phase 1, sessions slice):** sessions run `connecting → joined → dropping → closed` in Phase 1
+  (`selecting` / `active` arrive with characters in Phase 2). Players connecting while openv-core boots wait up to
+  30 s, then are refused with "still starting up". No `license:` identifier means no account. A second connection
+  on the same account drops the first (end reason `replaced`). Rows left open by a crash are closed as
+  `not_closed` at the next boot, and players already online when openv-core restarts get fresh sessions. Player
+  names are cleaned (control characters removed, max 64). `openv:sessions` lists live sessions (console only).
+  Session events go to the console log with their `correlationId` and to `ov_sessions`; they join the
+  `world_activity` / `security_telemetry` streams when telemetry is built.
+
 - **UI moodboard folder (owner):** the owner wants a folder of UI images so Phase 3 work has a visual direction. It
   lives in the hub at `design/moodboard/` instead of `resources/[ui]/openv-ui/moodboard/`, because `openv-ui` is
   a Phase 3 resource that must not be created early. Images are gitignored (local only, never published); the
