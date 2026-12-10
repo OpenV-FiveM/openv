@@ -1,6 +1,7 @@
 # OpenV — AI Agent Operating Rules
 
-OpenV is a public, MIT-licensed, server-authoritative FiveM framework written in TypeScript. This file is the contract
+OpenV is a public, MIT-licensed, server-authoritative FiveM framework written in TypeScript, and the complete roleplay
+server built on it (every system in `docs/feature-catalogue.md`). This file is the contract
 every AI agent (Claude Code, Cursor, Codex, …) and every human contributor follows. **Read it in full at the start of
 every task, and obey it on every turn.** If anything here conflicts with a request, stop and ask the owner.
 
@@ -14,7 +15,9 @@ every task, and obey it on every turn.** If anything here conflicts with a reque
 | **Phase 1 — Core Kernel & Runtime Foundation** | **ACTIVE** | See below. |
 | **Phase 2 — SDKs & Foundational Modules** | LOCKED until Phase 1 exit criteria pass | See below. |
 | **Phase 3 — `openv-ui` & `openv-control-plane`** | LOCKED until Phase 2 exit criteria pass | See below. |
-| **Phase 4 — Gameplay Modules & Polish** | LOCKED until Phase 3 exit criteria pass | See below. |
+| **Phase 4 — Playable Base** | LOCKED until Phase 3 exit criteria pass | See below. |
+| **Phase 5 — Services & Jobs** | LOCKED until Phase 4 exit criteria pass | See below. |
+| **Phase 6 — The Living City** | LOCKED until Phase 5 exit criteria pass | See below. |
 
 **Phase 1 — Core Kernel & Runtime Foundation (ACTIVE once S0 is signed off).** Allowed:
 `framework/` workspace + tooling (build, manifest generator, `pnpm check`), `packages/contracts`, `packages/shared`,
@@ -34,7 +37,19 @@ primitives), `resources/[core]/openv-control-plane` (Draft → Publish, 3D gizmo
 rollback), screens for Phase 1–2 systems. The hub's `design/moodboard/` (images gitignored, local only) is **visual
 inspiration only — look, never copy**.
 
-**Phase 4 — Gameplay Modules & Polish.** Broader domain modules in `docs/05-roadmap.md` order.
+**Phase 4 — Playable Base.** Characters and appearance, HUD, chat, staff panel and anticheat, inventory and crafting,
+finance and shops, vehicles, garages and fuel, needs, medical, weapons, animations, interaction, doors, world sync,
+voice and the loading screen.
+
+**Phase 5 — Services & Jobs.** Jobs and duty, police, evidence, jail, MDT, licences, EMS, dispatch, mechanics and
+customs, businesses, restaurants and civilian jobs.
+
+**Phase 6 — The Living City.** Phone and laptop, housing, crime and heists, gangs, casino and the remaining rows of
+`docs/feature-catalogue.md`.
+
+**Feature Catalogue.** `docs/feature-catalogue.md` lists every system the complete server ships, its resource, phase
+and status. Nothing is removed from it without the owner. Before a phase starts, its rows are inventoried in detail;
+when a row is built and tested in game it is marked Done in the same task.
 
 A phase unlocks **only** when every exit criterion in `docs/05-roadmap.md` is met **and** the owner confirms it in the
 conversation. Agents never self-promote, never "get a head start" on a locked phase, and never write placeholder code
@@ -59,7 +74,9 @@ All code paths in this file (`packages/…`, `resources/…`, `apps/docs`) are r
 3. **`framework/packages/contracts`** (once it exists): the only place public types, event/RPC names, permission
    nodes, telemetry event names and config schemas are defined.
 4. **`E:\Framework-V`**: read-only reference for *proven* build, FXServer, `oxmysql`, events, state-bag, routing and
-   migration patterns. Cite the exact file. Never copy its gameplay (Sandbox parity is not an OpenV goal).
+   migration patterns, and (with its `docs/sandbox/` inventories) the checklist of what the owner's previous server
+   did. Cite the exact file. OpenV builds every catalogue system with its own design: never copy gameplay code, UI or
+   look from Framework-V or the previous server.
 5. **WHIPFX (`github.com/WHIPFX`, `whipfx.net/docs`)**: reference for *behaviour, workflows and UX only*. Never copy
    code, markup, CSS or assets (see §6).
 

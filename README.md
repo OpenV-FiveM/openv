@@ -2,7 +2,10 @@
 
 [![Join the OpenV Discord](https://img.shields.io/discord/1580597967742836748?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/59jFg4K2Kd)
 
-**OpenV** is an open-source, MIT-licensed, server-authoritative FiveM framework written in TypeScript.
+**OpenV** is an open-source, MIT-licensed, server-authoritative FiveM framework written in TypeScript, and the
+complete roleplay server built on it: characters, jobs, police and EMS, vehicles, housing, phone, crime and more.
+Run it as shipped, or turn modules off and bring your own. Every planned system is in the
+[Feature Catalogue](docs/feature-catalogue.md).
 
 > **Status:** Phase 1 (core kernel) in progress. Built: database layer and migrations, sessions, RPC guardrails,
 > telemetry with Discord logs, the state-bag guard, the double-entry ledger, permissions, versioned config records
@@ -35,7 +38,9 @@ A framework a server owner can trust with a real economy and a real staff team:
 | 1 | Core kernel and runtime: workspace and tooling, contracts, `openv-core` (database adapter, sessions, RPC, ledger and taxes, RBAC, spatial, state-bag guard, telemetry, diagnostics), docs site | **In progress** |
 | 2 | SDKs and foundational modules: `@openv/sdk-server` / `sdk-client`, characters, `openv-gov` (treasury, tax policy, societies) | Locked |
 | 3 | `openv-ui` and `openv-control-plane` | Locked |
-| 4 | Gameplay modules and polish | Locked |
+| 4 | Playable base: characters and appearance, HUD, chat, staff panel and anticheat, inventory, finance and shops, vehicles, garages, medical, world | Locked |
+| 5 | Services and jobs: police, EMS, dispatch, MDT, jail, mechanics, businesses, civilian jobs | Locked |
+| 6 | The living city: phone and laptop, housing, crime and heists, gangs, casino | Locked |
 
 Full plan and exit criteria: [`docs/05-roadmap.md`](docs/05-roadmap.md).
 

@@ -11,8 +11,11 @@ sidebar:
 
 ## 1. Vision
 
-OpenV is a **public, MIT-licensed, server-authoritative FiveM framework written in TypeScript**. It aims to be the
-framework a server owner can trust with real money-like economies and real staff teams:
+OpenV is a **public, MIT-licensed, server-authoritative FiveM framework written in TypeScript, and a complete,
+ready-to-run roleplay server built on it**. Owners can run the whole server as shipped (characters, jobs, police,
+EMS, vehicles, housing, phone, crime and the rest: see the [Feature Catalogue](/feature-catalogue/)), or turn
+modules off and bring their own. It aims to be the server an owner can trust with real money-like economies and real
+staff teams:
 
 - **Correct by construction.** Money is a balanced double-entry ledger, not a number on a row. Every change is
   traceable by one `correlationId` across every module.
@@ -35,7 +38,9 @@ framework a server owner can trust with real money-like economies and real staff
 
 ### Non-goals
 
-- Feature parity with any existing server or framework, or ESX/QBCore bridges.
+- Copying any existing server or framework: every system in the Feature Catalogue is designed and written for
+  OpenV. Other servers are a checklist of what a complete server needs, never a source of code, markup or look.
+- ESX/QBCore bridges.
 - Gameplay content before the kernel is proven (see `05-roadmap.md`).
 - Supporting databases other than MariaDB/MySQL through `oxmysql`.
 

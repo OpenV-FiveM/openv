@@ -96,14 +96,47 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
       click — all recorded in `config_audit`.
 - [ ] Owner guides for the Control Plane published.
 
-## Phase 4 — Gameplay Modules & Polish
+## Phase 4 — Playable Base
 
-Order (adjustable by the owner): `openv-finance` (banking, billing, payroll UI) → `openv-world` (time/weather,
-places) → `openv-player` (status, appearance) → `openv-inventory` (items only; cash stays in the ledger) →
-`openv-vehicles` → jobs and businesses. Plus: txAdmin recipes (Legacy / Enhanced), CDN-first media with
-`sync-media` scripts, `openv-loadscreen`, load testing, security review of every RPC, versioned docs.
+A server people can play on from start to finish: join, create a character, earn and spend money, own a car, get
+hurt and treated, be moderated. Systems and their resources: [Feature Catalogue](/feature-catalogue/) §Phase 4.
 
-**Exit criteria (per module)**
+**Deliverables**
+1. Inventory of every Phase 4 catalogue row (every feature, command, setting, screen), written before building.
+2. `openv-player` (character scene and spawn, appearance, needs, medical, weapons, animations, interaction, voice),
+   `openv-admin` (staff panel, anticheat, screenshots), `openv-inventory` (items, stashes, crafting; cash stays in
+   the ledger), `openv-finance` (wallet, banking, ATMs, billing, loans, shops), `openv-vehicles` (ownership, keys,
+   garages, impound, fuel, dealerships), `openv-world` (time/weather, doors, blips, interiors, NPCs, sounds),
+   `openv-loadscreen`, chat in `openv-core`.
+3. txAdmin recipe, CDN-first media with `sync-media` scripts, streamed asset packs.
+
+**Exit criteria**
+- [ ] Every Phase 4 catalogue row is Done or moved by the owner.
+- [ ] A new player joins, creates a character, gets paid, buys an item and a car, stores it, gets injured and
+      treated, and logs out with everything saved; every step traceable by `correlationId`.
+- [ ] Load test with a full server's worth of simulated players; trial balance stays zero.
+
+## Phase 5 — Services & Jobs
+
+Jobs and the services the city runs on: police (with evidence, jail, MDT, licences), EMS, dispatch, mechanics and
+customs, businesses, restaurants and civilian jobs. Resources `openv-jobs`, `openv-gov`, `openv-vehicles`
+([Feature Catalogue](/feature-catalogue/) §Phase 5).
+
+**Exit criteria**
+- [ ] Every Phase 5 catalogue row is Done or moved by the owner.
+- [ ] A full police and EMS shift works end to end: clock on, respond to a call, arrest or treat, file the report,
+      fine or bill through the ledger, get paid.
+
+## Phase 6 — The Living City
+
+Phone and laptop with apps, housing, crime and heists, gangs, casino and every remaining catalogue row. Resources
+`openv-phone`, `openv-housing`, `openv-crime`, `openv-world` ([Feature Catalogue](/feature-catalogue/) §Phase 6).
+
+**Exit criteria**
+- [ ] Every catalogue row is Done or Cut by the owner.
+- [ ] Security review of every RPC; versioned docs for the 1.0 release.
+
+**Every gameplay phase also requires, per module:**
 - [ ] Every tunable/location is a config record with seed defaults; zero hard-coded coordinates.
 - [ ] Every money movement goes through the ledger with a category; every node and command documented.
 - [ ] Module guide + reference pages published; owner test steps passed in game.

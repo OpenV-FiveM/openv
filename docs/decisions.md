@@ -14,6 +14,15 @@ None.
 
 ## 2026-12-10
 
+- **OpenV is a complete server, not only a framework (owner):** OpenV ships the full roleplay server built on the
+  framework, like the owner's previous server and Framework-V were heading. New `docs/feature-catalogue.md` lists
+  every system (checklist taken from Framework-V's `docs/sandbox/README.md` resource ledger and
+  `SANDBOX_PARITY.md`), with resource, phase and status; nothing leaves it without the owner. Phase 4 is split into
+  Phase 4 (playable base), 5 (services and jobs) and 6 (the living city), each with exit criteria. The old
+  non-goal "feature parity with any existing server" becomes "never copy": every system is designed for OpenV,
+  other servers are only the checklist. Framework-V's cuts of 2026-12-09 carry over. Open questions marked Ask in
+  the catalogue: crypto, VIP / loot boxes, the voice dependency, streamed asset packs.
+
 - **Command audit and `events` (matches Framework-V):** every server-console command is recorded as `command:used`
   (`world_activity`) before it runs, as Framework-V's `commands:used`; the `events` console command reads stored
   telemetry by stream, event name, correlation id or subject. Log lines keep Framework-V's default of `warn` and
