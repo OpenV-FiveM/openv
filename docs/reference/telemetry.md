@@ -36,6 +36,7 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 | `rbac:revoked` | `config_audit` | an override is revoked | `pattern`, `reason` |
 | `rbac:roleAssigned` / `rbac:roleRemoved` | `config_audit` | someone joins or leaves a role | `role` |
 | `rbac:overrideExpired` | `config_audit` | an override expired and was removed | `pattern`, `effect`, `grantedBy` |
+| `command:used` | `world_activity` | any server-console command is run (before it runs) | `command`, `args` |
 | `session:started` | `world_activity` | a player joins | `name` |
 | `session:ended` | `world_activity` | a player leaves or `openv-core` stops | `name`, `reason`, `minutes`, `dropMessage` |
 | `rpc:rejected` | `security_telemetry` | a call is refused ([RPC Reference](/reference/rpc/)) | `failure`, `suppressed`; `subject` is the call name |

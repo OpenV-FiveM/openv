@@ -35,5 +35,7 @@ export const KERNEL_COMMANDS = {
   config: 'config',
   /** `zone <list|where|test> …` on the server console; `zones` in F8 lists the zones you are in. */
   zone: 'zone',
+  /** `events [stream | event name | correlation id | subject] [count]`: stored telemetry, newest last. */
+  events: 'events',
   zones: 'zones',
 } as const;

@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-10
 
+- **Command audit and `events` (matches Framework-V):** every server-console command is recorded as `command:used`
+  (`world_activity`) before it runs, as Framework-V's `commands:used`; the `events` console command reads stored
+  telemetry by stream, event name, correlation id or subject. Log lines keep Framework-V's default of `warn` and
+  above in `ov_logs`.
+
 - **Zones (accepted by owner after in-game test):** shapes box / sphere / cylinder / poly / combo with box `length` along the GTA
   heading; zones are `spatial.zones` config records with `bucket` (`null` = every bucket) and `enabled`; node
   `world.spatial.zones.publish` (critical); 128 m grid; clients load pages of 100 then get keyed deltas and ignore

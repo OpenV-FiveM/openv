@@ -188,3 +188,16 @@ zones watch    toggle "[zones] entered …" / "[zones] left …" messages
 ```
 
 These are your game's own hints; the server decides who is really inside a zone.
+
+## `events`
+
+```text
+events [count]                       the newest stored events (20 by default, at most 200), newest last
+events <stream> [count]              ledger, config_audit, world_activity or security_telemetry
+events <event name> [count]          e.g. ledger:transferred, command:used
+events <correlation id>              everything caused by one action
+events <subject> [count]             e.g. transaction:12, spatial.zones:legion
+```
+
+**Who:** the server console only. It writes waiting events to the database first, so what you just did shows up.
+Every server-console command is itself recorded as `command:used` ([Telemetry Reference](/reference/telemetry/)).
