@@ -34,7 +34,7 @@ Status: **Done** · **In progress** · **Planned** · **Maybe** (owner undecided
 | Config records | draft, publish, rollback | Done |
 | Zones | shapes, server checks, client mirror | Done |
 | `doctor` | setup diagnostics | Done |
-| `support-bundle` | redacted snapshot for maintainers | Planned |
+| `support-bundle` | redacted snapshot for maintainers | Done |
 | `openv-devtest` | console/F8 test commands | Planned |
 | Docs website | built from `docs/` | Planned |
 
@@ -89,7 +89,7 @@ Status: **Done** · **In progress** · **Planned** · **Maybe** (owner undecided
 | Time and weather sync, island regions | `openv-world` | Planned |
 | Blips, interiors (IPLs), world objects, NPCs, locations | `openv-world` | Planned |
 | Sounds (3D audio) | `openv-world` | Planned |
-| Voice: proximity, radio, phone calls, megaphone, speakers | `openv-voice` + a LiveKit media server (see decisions) | Ask |
+| Voice: proximity, radio, phone calls, megaphone, speakers | `openv-voice` + a LiveKit media server (see decisions) | Planned |
 | Loading screen | `openv-loadscreen` | Planned |
 
 ## Phase 5: Services and jobs

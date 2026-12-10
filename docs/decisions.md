@@ -14,9 +14,14 @@ None.
 
 ## 2026-12-10
 
+- **Support bundle (accepted by owner after in-game test):** stored in `ov_support_bundles` and printed with `support-bundle show`, since
+  file writes are unverified; every string is redacted (identifiers, IPs, connection strings, licence keys, webhooks,
+  tokens) and secret-looking keys are dropped; last 50 errors and security events; config payloads only with
+  `--with-config`.
+
 - **Catalogue answers (owner):** crypto is in (Planned); VIP and loot boxes are a maybe; streamed asset packs are
   ignored completely; the voice system should look at how WHIP does theirs (behaviour only, §6).
-- **Voice research (proposed, awaiting owner):** WHIP's `whip_voice` (whipfx.net/docs/voice, /voice-setup,
+- **Voice (accepted by owner: WHIP-style is the way forward):** WHIP's `whip_voice` (whipfx.net/docs/voice, /voice-setup,
   /voice-speakers) runs its own LiveKit (Apache-2.0) media server beside FXServer instead of Mumble/pma-voice; the
   server decides who hears whom; audio is muffled through walls and bends around corners; radio (channels, static by
   distance), phone calls, megaphone and in-world speakers share one channel; `voicecheck` / `voicestatus` diagnose

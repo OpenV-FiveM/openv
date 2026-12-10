@@ -362,6 +362,10 @@ N errors and `security_telemetry` events, migration state, config record version
 identifiers. Output goes to a file under `server-data/` if writable (`UNVERIFIED`, see `01` §8), otherwise into
 `ov_support_bundles` with the console printing the bundle id.
 
+**Built (Phase 1):** `support-bundle` stores bundles in `ov_support_bundles` (file output waits on the Node `fs`
+verification) and prints them with `support-bundle show <id>`; redaction is pure and unit-tested
+(`src/domain/diagnostics/redact.ts`). The FXServer build is not included until a way to read it is verified.
+
 ---
 
 ## 10. Teardown

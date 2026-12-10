@@ -201,3 +201,19 @@ events <subject> [count]             e.g. transaction:12, spatial.zones:legion
 
 **Who:** the server console only. It writes waiting events to the database first, so what you just did shows up.
 Every server-console command is itself recorded as `command:used` ([Telemetry Reference](/reference/telemetry/)).
+
+## `support-bundle`
+
+```text
+support-bundle                   build a redacted snapshot and print its id
+support-bundle --with-config     the same, including published and draft config payloads
+support-bundle list              the 20 newest bundles
+support-bundle show <id>         print a bundle (JSON) to copy for a maintainer
+```
+
+**Who:** the server console only. A bundle holds: OpenV and resource versions and states, the `doctor` report,
+database adapter health, telemetry status, session count, applied migrations, the last 50 error log lines and
+`security_telemetry` events, and config record versions. Every string is redacted before it is stored: player
+identifiers, IP addresses, connection strings, licence keys, webhooks and tokens are replaced, and any key that
+looks like a secret is dropped. Bundles are kept in `ov_support_bundles` (writing files from the server is not
+verified yet). Creating one is recorded as `diagnostics:bundleCreated`.

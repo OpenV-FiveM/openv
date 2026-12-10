@@ -233,3 +233,14 @@ Append-only history of [config records](/reference/config/). A row's payload nev
 | `reason` | `VARCHAR(255)` NULL | Required to publish |
 | `created_at` | `DATETIME(3)` | UTC |
 | `published_at` | `DATETIME(3)` NULL | UTC |
+
+### `ov_support_bundles` (migration `0006_create_support_bundles.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `CHAR(26)` | ULID, primary key |
+| `created_by` | `VARCHAR(80)` | `PrincipalId` |
+| `with_config` | `TINYINT(1)` | Whether config payloads are included |
+| `size_bytes` | `INT UNSIGNED` | |
+| `content` | `LONGTEXT` | Redacted JSON |
+| `created_at` | `DATETIME(3)` | UTC, indexed |

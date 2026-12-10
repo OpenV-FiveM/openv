@@ -20,6 +20,7 @@ export const TELEMETRY_EVENTS = {
   'rbac:roleRemoved': 'config_audit',
   'rbac:overrideExpired': 'config_audit',
   'command:used': 'world_activity',
+  'diagnostics:bundleCreated': 'world_activity',
   'session:started': 'world_activity',
   'session:ended': 'world_activity',
   'rpc:rejected': 'security_telemetry',

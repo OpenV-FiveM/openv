@@ -37,5 +37,7 @@ export const KERNEL_COMMANDS = {
   zone: 'zone',
   /** `events [stream | event name | correlation id | subject] [count]`: stored telemetry, newest last. */
   events: 'events',
+  /** `support-bundle [--with-config] | list | show <id>`: redacted snapshot for maintainers. */
+  supportBundle: 'support-bundle',
   zones: 'zones',
 } as const;
