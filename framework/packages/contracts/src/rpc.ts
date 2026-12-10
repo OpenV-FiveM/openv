@@ -144,6 +144,12 @@ export const KERNEL_RPCS = {
   }),
   /** Server → client: proves the server can call a player and get an answer. */
   probe: defineRpc('kernel:probe', { input: z.null(), output: z.null() }),
+  /** Client → server: `bug <text>` in F8 stores a snapshot in `ov_bug_reports` and answers its number. */
+  reportBug: defineRpc('kernel:reportBug', {
+    input: z.object({ description: z.string().check(z.minLength(3), z.maxLength(1_000)) }),
+    output: z.object({ id: z.number() }),
+    rateLimit: { perSecond: 1 / 60, burst: 3 },
+  }),
   /** Client → server: answers only callers holding `system.kernel.diagnostics.probe`, otherwise `forbidden`. */
   permissionProbe: defineRpc('kernel:permissionProbe', {
     input: z.optional(z.null()),

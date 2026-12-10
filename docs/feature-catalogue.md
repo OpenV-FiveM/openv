@@ -35,6 +35,8 @@ Status: **Done** · **In progress** · **Planned** · **Maybe** (owner undecided
 | Zones | shapes, server checks, client mirror | Done |
 | `doctor` | setup diagnostics | Done |
 | `support-bundle` | redacted snapshot for maintainers | Done |
+| `/bug` | player bug reports with a snapshot; `bugs` for staff | Done |
+| Time helpers | durations and UTC cron in `@openv/shared` | Done |
 | `openv-devtest` | console/F8 test commands | Done |
 | Docs website | built from `docs/` | Done |
 

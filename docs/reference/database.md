@@ -244,3 +244,15 @@ Append-only history of [config records](/reference/config/). A row's payload nev
 | `size_bytes` | `INT UNSIGNED` | |
 | `content` | `LONGTEXT` | Redacted JSON |
 | `created_at` | `DATETIME(3)` | UTC, indexed |
+
+### `ov_bug_reports` (migration `0007_create_bug_reports.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` | Auto-increment primary key: the number the player gives to staff |
+| `session_id` | `CHAR(26)` | The reporter's session |
+| `account_id` | `BIGINT UNSIGNED` | The reporter's account; indexed with `created_at` |
+| `correlation_id` | `CHAR(26)` | The `kernel:reportBug` call; also on the `diagnostics:bugReported` event |
+| `description` | `VARCHAR(1000)` | The player's text |
+| `snapshot` | `LONGTEXT` | Redacted JSON: position, routing bucket, zones, the session's last 20 telemetry events, started resources and versions. No IP addresses |
+| `created_at` | `DATETIME(3)` | UTC, indexed |

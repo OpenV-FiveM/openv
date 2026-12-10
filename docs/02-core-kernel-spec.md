@@ -327,7 +327,8 @@ Pattern: `E:\Framework-V\docs\ARCHITECTURE.md` §6 and `fv-core/src/server/event
   committed), falling back to the general log webhook. Posts are queued and paced to Discord's limit and sent in
   production only.
 - **Built (Phase 1):** `ov_telemetry_events`, `ov_logs`, batched writes with put-back and counted drops, the stored
-  log sink, client error reports, Discord channels, doctor checks (see `docs/reference/telemetry.md`). Not yet: `/bug`,
+  log sink, client error reports, Discord channels, doctor checks (see `docs/reference/telemetry.md`), and `/bug`
+  (F8 `bug <text>` through the `kernel:reportBug` RPC; staff read reports with `bugs`). Not yet:
   per-stream retention, partitioning by day (indexed by stream and time until retention lands).
 
 ---

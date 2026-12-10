@@ -46,6 +46,20 @@ input: null
 output: null
 ```
 
+## `kernel:reportBug`
+
+- Rate limit (per session, when a client calls): 1/min, burst 3
+
+```ts
+input: {
+  description: string;
+}
+
+output: {
+  id: number;
+}
+```
+
 ## `spatial:zones`
 
 - Rate limit (per session, when a client calls): 20/s, burst 40

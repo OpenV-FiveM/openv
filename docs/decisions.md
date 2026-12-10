@@ -14,6 +14,22 @@ None.
 
 ## 2026-12-10
 
+- **Kernel vs module split confirmed (owner):** tax *application* stays in the kernel ledger (same transaction,
+  impossible to forget); tax *policy* belongs to `openv-gov` (Phase 2), publishing through config records;
+  `openv-finance` is player-facing money and never computes tax. `/bug` capture and storage stay in the kernel next
+  to `doctor` and `support-bundle`; the staff side (reports view, handling) belongs to `openv-admin` (Phase 4)
+  through a kernel export.
+
+- **Shared time helpers:** `parseDuration` moved from the RBAC domain to `@openv/shared` (now also `s` and `w`),
+  with `formatDuration`; `parseCron` / `nextCronTime` (five-field UTC cron, design from Framework-V
+  `packages/shared/src/cron.ts`) return a `Result` with `invalid_cron` instead of throwing, and refuse schedules
+  that never fire. The Phase 2 scheduler builds on them.
+
+- **`/bug` built:** players type `bug <text>` in F8 (no chat resource yet); the client calls the rate-limited
+  `kernel:reportBug` RPC (1 a minute, burst 3), so validation and session resolution come from the RPC pipeline.
+  Snapshot in `ov_bug_reports` (migration 0007); the report number is the table id. Staff use the console command
+  `bugs`. Character is `null` until Phase 2.
+
 - **`docs:gen` and the full `docs:check`:** generated reference pages for RPCs, events, permission nodes, telemetry
   and config namespaces come from `@openv/contracts` (shapes from the zod schemas via `z.toJSONSchema`). `docs:check`
   now also fails on stale generated pages, contract names missing from (or unknown to) their reference pages,

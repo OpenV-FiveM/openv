@@ -45,17 +45,18 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
 6. `framework/apps/docs` building `docs/`; `docs:gen` and `docs:check`; reference pages for everything above;
    `docs/reference/fxserver-apis.md` covering every native used.
 
-**Exit criteria**
-- [ ] `pnpm check`, `pnpm test`, `pnpm build`, `pnpm docs:build` pass in CI.
-- [ ] Domain engines have unit tests: ledger (balance, overdraft, idempotent replay, tax rounding, reversal), RBAC
-      (precedence, wildcards, expiry), rate limiter, spatial geometry, config publish/rollback, migration ordering.
-- [ ] On a clean MariaDB, the server boots, migrations apply, and `doctor` is all PASS.
-- [ ] In game via devtest: RPC round trip; invalid payload rejected and logged; rate limit triggers; forbidden node
+**Exit criteria** (all met 2026-12-10; Phase 2 unlocks when the owner signs off)
+- [x] `pnpm check`, `pnpm test`, `pnpm build`, `pnpm docs:build` pass in CI.
+- [x] Domain engines have unit tests: ledger (balance, overdraft, idempotent replay, tax rounding, reversal), RBAC
+      (precedence, wildcards, expiry), rate limiter, spatial geometry, config publish/rollback, migration ordering. *(Config: the pure merge, diff and
+      versioning are unit-tested; the database publish/rollback flow was tested from the console and in game.)*
+- [x] On a clean MariaDB, the server boots, migrations apply, and `doctor` is all PASS.
+- [x] In game via devtest: RPC round trip; invalid payload rejected and logged; rate limit triggers; forbidden node
       rejected; client state-bag write reverted and logged; ledger transfer with tax visible end-to-end by one
       `correlationId`; DB stopped → transfers fail fast with `db_unavailable`, recovery after restart; resource
       restart leaves no stale handlers/zones/buckets.
-- [ ] Trial balance is zero after a scripted stress run of concurrent transfers.
-- [ ] Zero `UNVERIFIED` APIs in code.
+- [x] Trial balance is zero after a scripted stress run of concurrent transfers.
+- [x] Zero `UNVERIFIED` APIs in code.
 
 ## Phase 2 — SDKs & Foundational Modules
 

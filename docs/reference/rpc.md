@@ -59,6 +59,7 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `kernel:ping` | client → server | returns the caller's session id, account id and server time |
 | `kernel:probe` | server → client | answers `null`; used by `ping <source>` |
 | `kernel:permissionProbe` | client → server | answers `{ allowed: true }` only to holders of `system.kernel.diagnostics.probe` |
+| `kernel:reportBug` | client → server | `bug <text>` in F8: stores a snapshot in `ov_bug_reports`, answers `{ id }`; 1 per minute, burst 3 |
 | `spatial:zones` | client → server | one page (100) of enabled zones; 20/s, burst 40 ([Zones](/reference/spatial/)) |
 | `spatial:zoneChanged` (event) | server → client | one zone published, changed or removed (`zone: null`) |
 | `kernel:clientError` (event) | client → server | a player's script error, logged at `error` (Discord `error` channel in production); 5 per minute, burst 5 |

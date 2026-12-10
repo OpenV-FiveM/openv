@@ -134,7 +134,7 @@ role remove <server id | account:id> <role>
 ```text
 perm list <server id | account:id>                                          roles and personal overrides
 perm check <server id | account:id> <node>                                  ALLOW or DENY, and why
-perm grant <server id | account:id> <pattern> <allow|deny> <30m|12h|7d|never> <reason…>
+perm grant <server id | account:id> <pattern> <allow|deny> <45s|30m|12h|7d|2w|never> <reason…>
 perm revoke <server id | account:id> <pattern> <reason…>
 ```
 
@@ -243,3 +243,22 @@ devtest forge [key]       writes a server-owned state key from the client (expec
 
 Run `state <your server id> devtest:flag 1` in the server console before `devtest forge`, so the key is
 server-owned. Every rejection shows on the server with `events security_telemetry`.
+
+## `bug` (F8, players)
+
+```text
+bug <what happened>       3 to 1000 characters
+```
+
+Stores what the server knows about you right now in `ov_bug_reports`: position, routing bucket, zones, your
+session's last 20 telemetry events and the running resources with their versions (no IP addresses). Answers
+`bug report #42 saved. Give this number to staff.` Three reports at once, then one a minute.
+
+## `bugs` (console)
+
+```text
+bugs [count]              newest reports first (default 20, at most 200)
+bugs <number>             one report with its full snapshot
+```
+
+Each report carries the `correlationId` of the call; `events <correlationId>` shows what was recorded with it.

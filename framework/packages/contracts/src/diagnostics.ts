@@ -39,6 +39,10 @@ export const KERNEL_COMMANDS = {
   events: 'events',
   /** `support-bundle [--with-config] | list | show <id>`: redacted snapshot for maintainers. */
   supportBundle: 'support-bundle',
+  /** F8 for players: `bug <what happened>`. */
+  bug: 'bug',
+  /** Console: `bugs [count]` lists reports, `bugs <number>` shows one. */
+  bugs: 'bugs',
   /** F8 in `openv-devtest`: `devtest <ping|badpayload|flood|forbidden|forge>`. */
   devtest: 'devtest',
   zones: 'zones',
