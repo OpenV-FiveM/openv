@@ -86,7 +86,7 @@ openv/                                  # hub git root (no package.json here)
 └── server-data/                        # FXServer data folder: SIBLING of framework/, never inside it
     ├── server.cfg.example              # copy to server.cfg (gitignored)
     ├── config/                         # resources.cfg, permissions.cfg
-    └── resources/                      # build output + third-party ([ox], [cfx-default])
+    └── resources/                      # build output + third-party ([ox])
 ```
 
 **Migrations live with the resource that owns the tables** (`resources/<group>/<name>/migrations/0001_*.sql`), as in
@@ -137,7 +137,7 @@ Requirements: Node 22 or newer, and pnpm (the version pinned in `framework/packa
 | `pnpm build:prod` | Minified build without source maps |
 | `pnpm dev [name…]` | Rebuild on change; `ensure <name>` in the server console to reload |
 | `pnpm new openv-<name> --group core\|dev\|modules` | Scaffold a resource from the template, then run `pnpm install`. `modules` get the SDK template (`tooling/templates/module`) and the `module-imports` check |
-| `pnpm server:deps [--force]` | Download `oxmysql` and cfx default resources (`ox_lib` only if ever adopted, see §3) |
+| `pnpm server:deps [--force]` | Download `oxmysql` (`ox_lib` only if ever adopted, see §3). OpenV spawns players itself, so no cfx default resources |
 | `pnpm server` | Start FXServer from `server-data` (`FXSERVER_DIR` in `framework/.env`), forwarding console input. Downloads missing `server:deps` first, so `pnpm build` then `pnpm server` is the whole local loop |
 | `pnpm check` | `lint`, `format:check`, `typecheck`, `check:invariants`, `docs:check` |
 | `pnpm lint` / `pnpm format` | oxlint / oxfmt (`format:check` only reports) |

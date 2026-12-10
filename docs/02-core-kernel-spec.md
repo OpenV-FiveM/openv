@@ -69,7 +69,7 @@ interface RequestContext {
 | `→ connecting` | `playerConnecting` with deferrals (temporary source) |
 | `→ joined` | `playerJoining` (final source; session row created; identifiers loaded with `GetPlayerIdentifierByType`) |
 | `→ selecting` | Character list sent; player in a private routing bucket |
-| `→ active` | Character bound (`characterId` set); `session:characterBound` hook |
+| `→ active` | Character bound (`characterId` set); `characters:loaded` hook |
 | `→ dropping` | `playerDropped`: dirty state flushed, owned buckets/zones/threads/views released |
 | `→ closed` | Flush acknowledged or timed out (logged) |
 

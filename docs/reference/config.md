@@ -79,6 +79,12 @@ shapes: [Zones Reference](/reference/spatial/).
 One record, key `default`: character limit, first state id and age range. Defaults ship in code. Permission:
 `players.characters.rules.publish` (critical). Fields: [Characters Reference](/reference/characters/#rules-charactersrules).
 
+### `characters.spawnPoints`
+
+One record per default spawn point; the key is its id (not `last`). Fields `label`, `x`, `y`, `z`, `heading`,
+`enabled`. Seed defaults: `lsia`, `alta`, `sandy`, `paleto`. Permission: `players.characters.spawns.publish`
+(critical).
+
 ### `economy.taxRules`
 
 One record per boundary tax rule; the key is the rule id. No defaults ship: there is no tax until an operator

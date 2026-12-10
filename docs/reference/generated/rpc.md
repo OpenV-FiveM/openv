@@ -34,7 +34,7 @@ output: {
   };
 } | {
   ok: false;
-  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable";
+  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable" | "already_playing" | "not_selected" | "unknown_spawn" | "not_playing";
 }
 ```
 
@@ -52,7 +52,7 @@ output: {
   value: null;
 } | {
   ok: false;
-  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable";
+  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable" | "already_playing" | "not_selected" | "unknown_spawn" | "not_playing";
 }
 ```
 
@@ -79,7 +79,66 @@ output: {
   };
 } | {
   ok: false;
-  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable";
+  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable" | "already_playing" | "not_selected" | "unknown_spawn" | "not_playing";
+}
+```
+
+## `characters:logout`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+
+```ts
+input: null
+
+output: {
+  ok: true;
+  value: null;
+} | {
+  ok: false;
+  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable" | "already_playing" | "not_selected" | "unknown_spawn" | "not_playing";
+}
+```
+
+## `characters:select`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+
+```ts
+input: {
+  id: number;
+}
+
+output: {
+  ok: true;
+  value: {
+    id: string;
+    label: string;
+    x: number;
+    y: number;
+    z: number;
+    heading: number;
+  }[];
+} | {
+  ok: false;
+  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable" | "already_playing" | "not_selected" | "unknown_spawn" | "not_playing";
+}
+```
+
+## `characters:spawn`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+
+```ts
+input: {
+  spawnPointId: string;
+}
+
+output: {
+  ok: true;
+  value: null;
+} | {
+  ok: false;
+  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable" | "already_playing" | "not_selected" | "unknown_spawn" | "not_playing";
 }
 ```
 

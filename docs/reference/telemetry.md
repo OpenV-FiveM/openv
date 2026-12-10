@@ -40,6 +40,8 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 | `diagnostics:bundleCreated` | `world_activity` | a support bundle is stored | `withConfig`, `bytes` |
 | `characters:created` | `world_activity` | a player created a character; `subject` is `character:<id>` | `stateId`, `name` |
 | `characters:deleted` | `world_activity` | a player deleted a character | none |
+| `characters:spawned` | `world_activity` | a character entered play | `stateId`, `spawn` |
+| `characters:loggedOut` | `world_activity` | a character left play; `actor` is the player, a staff account, the console or `system:characters` | `stateId`, `reason` |
 | `example:greeted` | `world_activity` | `openv-example` answered `example:greet`; `actor` is `resource:openv-example` | `zones`, `note` |
 | `diagnostics:bugReported` | `world_activity` | a player files a bug report; `subject` is `bug:<number>` | `length` |
 | `session:started` | `world_activity` | a player joins | `name` |

@@ -20,7 +20,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `GetPlayerIdentifierByType` | `resources/[core]/fv-core/src/server/permissions/controllers/commands.ts` |
 | `GetPlayerName` | `resources/[core]/fv-core/src/server/identity/controllers/lifecycle.ts` |
 | `DropPlayer` | `resources/[core]/fv-core/src/server/identity/controllers/lifecycle.ts` |
-| `GetPlayerPed`, `GetEntityCoords` | `resources/[core]/fv-core/src/server/characters/services/play.ts` |
+| `GetPlayerPed`, `GetEntityCoords`, `GetEntityHeading`, `GetEntityHealth`, `GetPedArmour` | `resources/[core]/fv-core/src/server/characters/services/play.ts` |
 | `GetPlayerRoutingBucket` | `resources/[core]/fv-core/src/server/characters/services/play.ts` |
 | `GetConvar` | `packages/core-server/src/logger.ts` |
 | `GetConvarInt` | `resources/[core]/fv-core/src/server/identity/managers/queue.ts` |
@@ -56,6 +56,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `PlayerPedId`, `GetEntityCoords(entity, alive)` | `packages/core-client/src/zones.ts` (`playerPosition`) |
 | `LocalPlayer.state[key]`, `LocalPlayer.state.set(key, value, replicated)`, `GlobalState[key]` (client, read) | `packages/core-client/src/state.ts` (incl. `GlobalState`, line 90); `resources/[dev]/fv-devtest/src/client/state/controllers/commands.ts` (used by `openv-devtest` to forge writes) |
 | `GetGameTimer` | `resources/[core]/fv-core/src/client/characters/services/view.ts` (UX timing only; never authoritative) |
+| `IsScreenFadedOut`, `DoScreenFadeOut`, `DoScreenFadeIn`, `ShutdownLoadingScreen`, `ShutdownLoadingScreenNui`, `PlayerId`, `FreezeEntityPosition`, `SetEntityVisible`, `SetPlayerInvincible`, `GetHashKey`, `IsModelInCdimage`, `RequestModel`, `HasModelLoaded`, `SetPlayerModel`, `SetModelAsNoLongerNeeded`, `SetPedDefaultComponentVariation`, `RequestCollisionAtCoord`, `NetworkResurrectLocalPlayer`, `SetEntityCoordsNoOffset`, `SetEntityHeading`, `ClearPedTasksImmediately`, `HasCollisionLoadedAroundEntity`, `SetEntityHealth`, `SetPedArmour` | `resources/[core]/fv-core/src/client/characters/services/view.ts` (spawn and the hidden selection screen; Framework-V ran without `spawnmanager`, see its `server-data/config/resources.cfg`) |
 | `setTick`, `clearTick` | `resources/[core]/fv-core/src/client/zones/managers/registry.ts` (only inside managed threads) |
 
 ## FXServer events

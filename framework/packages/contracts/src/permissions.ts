@@ -31,6 +31,12 @@ export const KERNEL_PERMISSIONS = {
     description: 'Draft, publish, discard and roll back character rules (characters.rules config records).',
     riskTier: 'critical',
   },
+  characterSpawnsPublish: {
+    node: 'players.characters.spawns.publish',
+    description:
+      'Draft, publish, discard and roll back default spawn points (characters.spawnPoints config records).',
+    riskTier: 'critical',
+  },
   characterLimitBypass: {
     node: 'players.characters.limit.bypass',
     description: 'Have up to 100 characters instead of the characters.rules limit.',

@@ -5,9 +5,9 @@ description: How OpenV stores characters, the rules for creating them, and the c
 
 # Characters Reference
 
-> **Status:** Phase 2, part 1: storing, creating, listing and deleting characters. Selecting, spawning, saving,
-> staff commands and the AFK kick on the selection screen follow. The character screen arrives in Phase 4; until
-> then `openv-devtest`'s F8 `char` command drives the RPCs.
+> **Status:** Phase 2. Storing, creating, deleting, selecting, spawning, saving and logging out are built. Staff
+> commands and the AFK kick on the selection screen follow. The character screen arrives in Phase 4; until then
+> `openv-devtest`'s F8 `char` command drives the RPCs.
 
 `openv-core` owns characters, as Framework-V's `fv-core` does. Modules never read `ov_characters`; they extend
 characters through `characters:*` hooks and their own tables.
@@ -36,6 +36,8 @@ One config record, key `default`. Change it with `config set characters.rules de
 | `stateIdStart` | 1 | 1–9 999 999 | The lowest state id handed out. Raising it affects new characters only |
 | `minAge` | 18 | 16–30 | Youngest age a new character may have |
 | `maxAge` | 100 | 40–120 | Oldest age a new character may have |
+| `lastLocation` | true | | Offer "Last Location" when the character has one |
+| `saveIntervalMinutes` | 2 | 1–60 | How often characters in play are saved |
 
 ## RPCs
 
@@ -59,8 +61,41 @@ A name that breaks the rules above is refused before the handler runs, as `inval
 Creations are queued one at a time inside `openv-core`, so the limit check and the next state id can't race.
 `characters:created` and `characters:deleted` are recorded in `world_activity` with the call's correlation id.
 
+## Playing
+
+1. **Joining.** The session becomes `selecting`: the player is moved to a private routing bucket (`select:<id>`) and
+   hidden, frozen and invincible behind a black screen. `openv-core` spawns players itself; FiveM's `spawnmanager`
+   is not used.
+2. **`characters:select`** offers spawn points, in this order:
+   - the first non-empty answer to the `characters:spawnOverride` hook (jail, hospital) and nothing else;
+   - only **Last Location** if the character logged out dead (health 100 or less);
+   - otherwise Last Location (when `lastLocation` is on), the enabled `characters.spawnPoints` records, and any
+     extras from the `characters:spawnPoints` hook. Duplicate ids are dropped.
+3. **`characters:spawn`** must name an offered point. The model is the first valid answer to
+   `characters:spawnModel`, otherwise `mp_m_freemode_01` / `mp_f_freemode_01`. Saved health is used if alive,
+   otherwise full health; saved armour. The session becomes `active` with the character bound (RPC handlers see
+   `characterId` and the principal `character:<id>`), player state `characters:active` holds
+   `{ id, stateId, firstName, lastName }`, `characters:spawned` is recorded and the `characters:loaded` hook runs.
+4. **Saving** happens every `saveIntervalMinutes`, on logout, on drop and when `openv-core` stops: position (only
+   in the shared world, bucket 0), health and armour, then the `characters:saving` hook.
+5. **`characters:logout`** saves, runs `characters:loggedOut`, records `characters:loggedOut` and returns the
+   player to selection. A character in play can't be deleted (`in_use`).
+
+| Reason | When |
+| :--- | :--- |
+| `already_playing` | selecting while a character is in play (log out first) |
+| `not_selected` | spawning without selecting first |
+| `unknown_spawn` | the spawn point was not offered |
+| `not_playing` | logging out with no character |
+| `in_use` | deleting the character in play |
+
+Hooks (all run by `openv-core`; see the [SDK reference](/reference/sdk/#hooks)): `characters:created`,
+`characters:spawnOverride`, `characters:spawnPoints`, `characters:spawnModel`, `characters:loaded`,
+`characters:saving`, `characters:loggedOut`.
+
 ## Commands
 
 - F8 (`openv-devtest`, development only): `char list`, `char create <first> <last> <YYYY-MM-DD> <male|female>`,
-  `char delete <id>`.
+  `char delete <id>`, `char select <id>`, `char spawn <point>`, `char play <id>` (select, then the first point),
+  `char logout`.
 - Console: `characters <account id>` lists every character on an account, deleted ones marked.

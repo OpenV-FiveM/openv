@@ -13,6 +13,8 @@ What each event records: [Telemetry Reference](/reference/telemetry/).
 | :--- | :--- |
 | `characters:created` | `world_activity` |
 | `characters:deleted` | `world_activity` |
+| `characters:loggedOut` | `world_activity` |
+| `characters:spawned` | `world_activity` |
 | `command:used` | `world_activity` |
 | `config:discarded` | `config_audit` |
 | `config:drafted` | `config_audit` |

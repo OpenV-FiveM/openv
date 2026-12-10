@@ -24,6 +24,8 @@ export const TELEMETRY_EVENTS = {
   'diagnostics:bugReported': 'world_activity',
   'characters:created': 'world_activity',
   'characters:deleted': 'world_activity',
+  'characters:spawned': 'world_activity',
+  'characters:loggedOut': 'world_activity',
   'example:greeted': 'world_activity',
   'routing:playerMoved': 'world_activity',
   'routing:bucketReleased': 'world_activity',

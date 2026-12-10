@@ -22,11 +22,6 @@ const DEPENDENCIES: Dependency[] = [
     url: 'https://github.com/overextended/oxmysql/releases/latest/download/oxmysql.zip',
     extract: [{ from: 'oxmysql/', to: path.join(OUTPUT_DIR, '[ox]', 'oxmysql') }],
   },
-  {
-    name: 'cfx-server-data',
-    url: 'https://github.com/citizenfx/cfx-server-data/archive/refs/heads/master.zip',
-    extract: [{ from: 'cfx-server-data-master/resources/', to: path.join(OUTPUT_DIR, '[cfx-default]') }],
-  },
 ];
 
 async function install(dep: Dependency, force: boolean): Promise<void> {

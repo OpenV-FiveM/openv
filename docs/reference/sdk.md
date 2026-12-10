@@ -75,6 +75,13 @@ Rules the kernel enforces on module calls:
   | Hook | Run by | Arguments | Result |
   | :--- | :--- | :--- | :--- |
   | `routing:playerMoved` | `openv-core` | `source`, `from`, `to` | none |
+  | `characters:created` | `openv-core` | `source`, `character` | none |
+  | `characters:spawnOverride` | `openv-core` | `source`, `character` | `SpawnPoint[]`: the first non-empty list wins |
+  | `characters:spawnPoints` | `openv-core` | `source`, `character` | `SpawnPoint[]` added to the offer |
+  | `characters:spawnModel` | `openv-core` | `source`, `character` | model name; the first valid one wins |
+  | `characters:loaded` | `openv-core` | `source`, `character` | none |
+  | `characters:saving` | `openv-core` | `source`, `character` | none |
+  | `characters:loggedOut` | `openv-core` | `source`, `character`, `reason` | none |
 
 - **Scheduler:** jobs run in the module's own process and stop with it. `cron` takes five-field UTC cron
   (`'0 4 * * *'` = 04:00 UTC daily) and returns `invalid_cron` for a bad or never-matching expression. Every job can

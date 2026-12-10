@@ -14,6 +14,15 @@ None.
 
 ## 2026-12-10
 
+- **Characters part 2 (select and spawn):** `openv-core` now spawns players itself, as Framework-V does (its
+  `server-data/config/resources.cfg` runs no `spawnmanager`): FiveM's `mapmanager`, `spawnmanager` and
+  `basic-gamemode` are gone from `resources.cfg` and `pnpm server:deps` no longer downloads `cfx-server-data`.
+  Joining puts the session in `selecting` in a private bucket behind a black screen; spawning binds the character
+  (`active`). Default spawn points are `characters.spawnPoints` config records (seeded from Framework-V's list:
+  LSIA, Alta St, Sandy Shores, Paleto Bay). The bound-character hook is `characters:loaded` (docs/02 named it
+  `session:characterBound`; one name is enough). Saves every `saveIntervalMinutes` (default 2), on logout, on drop
+  and when `openv-core` stops.
+
 - **Characters part 1:** `ov_characters` (migration 0008) and create / list / delete, following Framework-V
   (`migrations/0007_create_characters.sql`, `characters/services/{store,play}.ts`): names 2–20 letters with inner
   `'` and `-`, age 18–100, 3 per account, state ids never reused. Rules are the `characters.rules` config record

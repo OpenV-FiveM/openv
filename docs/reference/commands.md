@@ -212,6 +212,10 @@ characters <account id>     every character on the account: id, state id, name, 
 char list
 char create <first> <last> <YYYY-MM-DD> <male|female>
 char delete <id>
+char select <id>          lists the spawn points offered
+char spawn <point id>
+char play <id>            select, then spawn at the first point
+char logout
 ```
 
 Drives the [character RPCs](/reference/characters/) until the character screen exists.

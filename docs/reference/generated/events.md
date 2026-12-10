@@ -9,6 +9,30 @@ description: Every event in @openv/contracts with its exact payload shape and ra
 
 Every fire-and-forget event declared in `@openv/contracts`. Meaning: [RPC Reference](/reference/rpc/).
 
+## `characters:selecting`
+
+- Rate limit (per session, when a client calls): 20/s, burst 20 (default)
+
+```ts
+payload: null
+```
+
+## `characters:spawnAt`
+
+- Rate limit (per session, when a client calls): 20/s, burst 20 (default)
+
+```ts
+payload: {
+  x: number;
+  y: number;
+  z: number;
+  heading: number;
+  model: string;
+  health: number;
+  armour: number;
+}
+```
+
 ## `kernel:clientError`
 
 - Rate limit (per session, when a client calls): 5/min, burst 5

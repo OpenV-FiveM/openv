@@ -59,4 +59,6 @@ export const KERNEL_CONFIG_NAMESPACES = {
   zones: 'spatial.zones',
   /** One record, `default`: character limits and rules (docs/reference/characters.md). */
   characterRules: 'characters.rules',
+  /** One record per default spawn point; the key is its id. */
+  spawnPoints: 'characters.spawnPoints',
 } as const;

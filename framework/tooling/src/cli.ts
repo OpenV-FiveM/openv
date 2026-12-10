@@ -13,7 +13,7 @@ const USAGE = `Usage (run from framework/):
   pnpm build [resource...] [--prod]   Build all (or the named) resources into ../server-data/resources
   pnpm dev [resource...]              Build, then rebuild on change
   pnpm new <name> --group core|dev|modules  Create a resource from the template (modules use the SDK)
-  pnpm server:deps [--force]          Download oxmysql and FiveM's default resources
+  pnpm server:deps [--force]          Download oxmysql
   pnpm server                         Start FXServer from server-data (needs FXSERVER_DIR in .env; runs server:deps first if needed)
   pnpm check:invariants               Static architecture checks
   pnpm docs:gen                       Regenerate docs/reference/generated from @openv/contracts

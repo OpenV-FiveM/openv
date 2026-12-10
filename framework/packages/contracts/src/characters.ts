@@ -1,5 +1,5 @@
 import { z } from 'zod/mini';
-import { defineRpc } from './rpc.ts';
+import { defineEvent, defineRpc } from './rpc.ts';
 
 /** Characters (docs/reference/characters.md). Pattern: Framework-V `fv-core/src/shared/characters/`. */
 
@@ -32,6 +32,46 @@ export const newCharacterSchema = z.object({
 });
 export type NewCharacter = z.output<typeof newCharacterSchema>;
 
+/** What hooks receive about a character. */
+export interface Character extends CharacterSummary {
+  accountId: number;
+}
+
+export const LOGOUT_REASONS = ['logout', 'dropped', 'kicked', 'kernel_stopped'] as const;
+export type LogoutReason = (typeof LOGOUT_REASONS)[number];
+
+const spawnPointId = z.string().check(z.regex(/^[a-z0-9_]{1,32}$/));
+
+export const spawnPointSchema = z.object({
+  /** Unique in the list offered; `last` is the character's last location. */
+  id: spawnPointId,
+  label: z.string().check(z.minLength(1), z.maxLength(64)),
+  x: z.number(),
+  y: z.number(),
+  z: z.number(),
+  heading: z.number(),
+});
+export type SpawnPoint = z.output<typeof spawnPointSchema>;
+
+/** A `characters.spawnPoints` record; the key is the spawn point id. */
+export const spawnPointRecordSchema = z.object({
+  label: z.string().check(z.minLength(1), z.maxLength(64)),
+  x: z.number(),
+  y: z.number(),
+  z: z.number(),
+  heading: z.number(),
+  enabled: z.boolean(),
+});
+export type SpawnPointRecord = z.output<typeof spawnPointRecordSchema>;
+
+/** Seed defaults (Framework-V `characters/settings.ts`); operators publish their own. */
+export const SPAWN_POINT_DEFAULTS: Readonly<Record<string, SpawnPointRecord>> = {
+  lsia: { label: 'LSIA', x: -1044.84, y: -2749.85, z: 21.36, heading: 0, enabled: true },
+  alta: { label: 'Alta St', x: -206.57, y: -1015.18, z: 30.14, heading: 72.41, enabled: true },
+  sandy: { label: 'Sandy Shores', x: 1866.09, y: 3688.27, z: 34.26, heading: 257.95, enabled: true },
+  paleto: { label: 'Paleto Bay', x: -448.32, y: 6026.57, z: 31.48, heading: 0, enabled: true },
+};
+
 export const CHARACTER_FAILURES = [
   'no_session',
   'invalid_dob',
@@ -39,6 +79,10 @@ export const CHARACTER_FAILURES = [
   'not_found',
   'in_use',
   'unavailable',
+  'already_playing',
+  'not_selected',
+  'unknown_spawn',
+  'not_playing',
 ] as const;
 export type CharacterFailure = (typeof CHARACTER_FAILURES)[number];
 
@@ -66,7 +110,45 @@ export const CHARACTER_RPCS = {
     output: outcome(z.null()),
     rateLimit: SLOW,
   }),
+  /** Picks a character; answers the spawn points it may use. */
+  select: defineRpc('characters:select', {
+    input: z.object({ id: z.number().check(z.int(), z.positive()) }),
+    output: outcome(z.array(spawnPointSchema)),
+    rateLimit: SLOW,
+  }),
+  /** Spawns the selected character at one of the offered points. */
+  spawn: defineRpc('characters:spawn', {
+    input: z.object({ spawnPointId }),
+    output: outcome(z.null()),
+    rateLimit: SLOW,
+  }),
+  /** Saves and leaves play; back to selection. */
+  logout: defineRpc('characters:logout', {
+    input: z.optional(z.null()),
+    output: outcome(z.null()),
+    rateLimit: SLOW,
+  }),
 } as const;
+
+export const CHARACTER_EVENTS = {
+  /** Server → client: hide and freeze the player behind a black screen; selection is next. */
+  selecting: defineEvent('characters:selecting', { payload: z.optional(z.null()) }),
+  /** Server → client: load the model and appear at this point. */
+  spawnAt: defineEvent('characters:spawnAt', {
+    payload: z.object({
+      x: z.number(),
+      y: z.number(),
+      z: z.number(),
+      heading: z.number(),
+      model: z.string().check(z.regex(/^[a-z0-9_]{1,64}$/)),
+      health: z.int(),
+      armour: z.int(),
+    }),
+  }),
+} as const;
+
+/** Player state key the kernel writes while a character is in play: `{ id, stateId, firstName, lastName }`. */
+export const CHARACTER_STATE_KEY = 'characters:active';
 
 /** The one record in `characters.rules`. */
 export const CHARACTER_RULES_KEY = 'default';
@@ -78,6 +160,10 @@ export const characterRulesSchema = z.object({
   stateIdStart: z.int().check(z.minimum(1), z.maximum(9_999_999)),
   minAge: z.int().check(z.minimum(16), z.maximum(30)),
   maxAge: z.int().check(z.minimum(40), z.maximum(120)),
+  /** Offer "Last location" when the character has one. */
+  lastLocation: z.boolean(),
+  /** How often characters in play are saved (also on logout and drop). */
+  saveIntervalMinutes: z.int().check(z.minimum(1), z.maximum(60)),
 });
 export type CharacterRules = z.output<typeof characterRulesSchema>;
 
@@ -86,6 +172,8 @@ export const CHARACTER_RULE_DEFAULTS: CharacterRules = {
   stateIdStart: 1,
   minAge: 18,
   maxAge: 100,
+  lastLocation: true,
+  saveIntervalMinutes: 2,
 };
 
 export const CHARACTER_LIMIT_BYPASS = 100;
