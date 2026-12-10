@@ -1,0 +1,77 @@
+---
+title: Decisions Log
+description: Every owner decision, preference and idea for OpenV, dated, newest first.
+---
+
+# Decisions Log
+
+Every decision, preference or idea from the owner is recorded here **in the same turn**, dated, newest first.
+Entries marked **Proposed** are agent proposals awaiting the owner's sign-off.
+
+## Open questions
+
+None.
+
+## 2026-12-10
+
+- **GitHub layout (owner):** set up the `OpenV-FiveM` GitHub organisation like WHIPFX, with **one source repo per
+  resource** (chosen over a single monorepo after the trade-offs were explained). Repos are **public** from the
+  start. The local repo gets a fresh `OpenV-FiveM` repo (no existing GitHub repo to reuse). Design confirmed by the
+  owner: a hub repo `openv` (docs, tooling, contracts/shared, server-data examples) with every resource repo as a
+  submodule, plus a `.github` org repo; `txAdmin-recipe` in Phase 4. Written into `docs/01` §1.1 and AGENTS.md §7.
+  The GitHub CLI was installed (winget) to create the repos.
+
+- **Proposed (Phase 1, ledger engine):** `MinorUnits` is a safe-integer JS `number` (±90 trillion major units), not a
+  `bigint`, checked on every boundary; tax maths uses exact BigInt internally. A `system_sink` account can never
+  pay. A tax rule whose treasury is the payer or payee does not apply. Tax is capped at the gross. See
+  `docs/reference/ledger.md`.
+- **Proposed (Phase 1, RBAC engine):** wildcards are one to three segments plus `.*`; granting a wildcard requires
+  an allow covering it **and** no deny reaching into it. See `docs/reference/permissions.md`.
+- **Gate S0 signed off (owner):** "As long as we are ready then sure go ahead!" `docs/00`–`05` are accepted and
+  **Phase 1 — Core Kernel & Runtime Foundation is ACTIVE.** Phases 2–4 stay locked.
+
+- **Docs hosting (owner):** the public docs site is hosted on **GitHub Pages**, deployed by CI from `main`
+  (`docs/04-public-docs-site.md` §5).
+- **`backdrop-filter` (owner):** broken in FiveM's NUI; never use it. Enforced in `openv-ui` styles
+  (`docs/03-control-plane-and-ui.md` §A.5).
+
+- **Old doc drafts (owner: "do what you think is best"):** deleted `docs/architecture/`, `docs/adr/`, the old
+  `docs/guides/*.md` (control-plane, creating-a-module, quickstart), `docs/reference/contracts-and-sdk.md` and
+  `docs/reference/permissions-matrix.md`. Reason: they described code that was never committed, used unverified
+  names and APIs, contradicted `docs/00`–`05`, and would have been published by the docs site. The ADRs' content is
+  already covered by `docs/00` §3. Their content was not carried forward.
+- **README (owner):** rewrite `README.md` to match `docs/00`–`05` and the current status (nothing built yet).
+- **Workspace layout (owner, accepted):** same as Framework-V: the pnpm workspace in `framework/`, `server-data/` as
+  its sibling, no `package.json` at the git root.
+- **Characters (owner: "like Framework-V"):** `openv-core` owns `ov_characters` and the character service, as
+  `fv-core` does (`migrations/0007_create_characters.sql`, `src/server/characters/`). Modules extend characters
+  through `characters:*` hooks and their own tables. The table and service arrive in Phase 2.
+- **`ox_lib` (owner: "only if we need to"):** not a dependency. It is added only for a concrete need OpenV cannot
+  reasonably cover itself, logged here first.
+
+- **Docs pass continuation (owner):** no TypeScript, SQL, Lua or UI code until the owner signs off. Audit the
+  existing docs against the vision (Framework-V as the spine, fixing its gaps: cash-as-item, no double-entry or tax
+  accounting, no per-staff RBAC overrides/denies/expiry, live settings without `Draft → Publish` rollback, no
+  `correlationId` tracing; WHIPFX for in-world creators/gizmos, configurator workflows, boot diagnostics and
+  `support-bundle`, and admin UX, with no GPL/LGPL contamination and no over-complicated loops). Finish and fix
+  `AGENTS.md`, `CLAUDE.md` and `docs/00`–`05`, then pause for sign-off.
+- **Audit correction:** the FXServer API ledger listed Framework-V's **bus aliases** (`resourceStop`,
+  `txAdminScheduledRestart`) as event names. The real names are `onResourceStop` / `onClientResourceStop` /
+  `txAdmin:events:scheduledRestart` (`E:\Framework-V\framework\packages\core-server\src\lifecycle.ts`,
+  `core-client\src\lifecycle.ts`). The ledger and specs were corrected, and the ledger now warns about aliases.
+
+- **Phase structure (owner):** Gate S0 sign-off → Phase 1 Core Kernel & Runtime Foundation (contracts, MariaDB
+  schema/migrations, `openv-core` domain + runtime adapters, `oxmysql` timeout/fail-fast layer, session/RPC/spatial/
+  state-bag guardrails, diagnostics) → Phase 2 SDKs & foundational modules (government/taxes, societies) → Phase 3
+  `openv-ui` component kit (moodboard is "look, never copy") and `openv-control-plane` → Phase 4 gameplay modules and
+  polish. No UI or gameplay until unlocked.
+- **References (owner):** `E:\Framework-V` is the primary architectural and build spine; WHIPFX is the secondary
+  reference for features, UX, diagnostics and public-docs structure, ideas only (LGPL/GPL).
+- **Public docs (owner):** `docs/` is both the agent source of truth and the public website rendered by
+  `apps/docs`; every public change updates docs in the same turn.
+- **Proposed → accepted (see above):** pnpm workspace lives in `framework/`; `server-data/` is its sibling; the git root has no
+  `package.json` (Framework-V's proven fix for FXServer's Node permission model).
+- **Proposed:** upstream `overextended/oxmysql` only (not WHIP's fork); only the exports listed in
+  `docs/01-workspace-and-tooling.md` §6.1 until more are verified.
+- **Proposed:** all OpenV tables prefixed `ov_`; migrations live with the owning resource.
+- **Proposed:** the Control Plane is its own resource, `openv-control-plane`, whose screens render inside `openv-ui`.

@@ -1,2 +1,76 @@
 # OpenV
 
+**OpenV** is an open-source, MIT-licensed, server-authoritative FiveM framework written in TypeScript.
+
+> **Status: architecture review (Gate S0). No code has been written yet.** This repository currently contains the
+> architecture documents only. Nothing below is released or runnable.
+
+## What OpenV is for
+
+A framework a server owner can trust with a real economy and a real staff team:
+
+- **Server authority, zero client trust.** Clients send intents; the server validates, authorises, rate-limits,
+  times and records everything.
+- **Money in a double-entry ledger.** Integer cents, balanced transactions, cash as a ledger account (never an
+  item), and taxes applied by the ledger itself so no caller can forget them.
+- **Granular permissions.** Dotted permission nodes, roles, and per-staff allow/deny overrides that can expire, with
+  risk tiers for dangerous actions.
+- **Live, versioned configuration.** Locations, prices, toggles and tunables are config records edited in game with
+  `Draft → Publish` and one-click rollback (Control Plane, Phase 3).
+- **Forensic tracing.** Every state change carries a `correlationId` and lands in one of four telemetry streams
+  (`ledger`, `config_audit`, `world_activity`, `security_telemetry`).
+- **Diagnosable.** `openv:doctor` reports what is wrong with a setup and how to fix it; `openv:support-bundle`
+  produces a redacted snapshot for maintainers.
+- **One NUI host.** Only `openv-ui` owns the browser layer and input focus, so modules can't fight over the cursor.
+
+## Roadmap
+
+| Phase | Scope | Status |
+| :--- | :--- | :--- |
+| Gate S0 | Architecture sign-off (`docs/00`–`05`) | **In review** |
+| 1 | Core kernel and runtime: workspace and tooling, contracts, `openv-core` (database adapter, sessions, RPC, ledger and taxes, RBAC, spatial, state-bag guard, telemetry, diagnostics), docs site | Locked |
+| 2 | SDKs and foundational modules: `@openv/sdk-server` / `sdk-client`, characters, `openv-gov` (treasury, tax policy, societies) | Locked |
+| 3 | `openv-ui` and `openv-control-plane` | Locked |
+| 4 | Gameplay modules and polish | Locked |
+
+Full plan and exit criteria: [`docs/05-roadmap.md`](docs/05-roadmap.md).
+
+## Repositories
+
+Like the rest of the [OpenV-FiveM](https://github.com/OpenV-FiveM) organisation, every resource has its own repo.
+This repo is the **hub**: documentation, build tooling, shared contracts, and every resource as a git submodule.
+
+| Repo | What it is |
+| :--- | :--- |
+| `openv` (this repo) | Docs, tooling, `@openv/contracts`, `@openv/shared`, `server-data/` examples |
+| [`openv-core`](https://github.com/OpenV-FiveM/openv-core) | The kernel resource |
+
+```sh
+git clone --recurse-submodules https://github.com/OpenV-FiveM/openv
+cd openv/framework
+corepack enable   # once, if pnpm is not installed
+pnpm install
+pnpm check && pnpm test && pnpm build
+```
+
+## Documentation
+
+`docs/` is both the source of truth and the content of the future public docs site.
+
+- [Vision & Architecture](docs/00-vision-and-architecture.md)
+- [Workspace & Tooling](docs/01-workspace-and-tooling.md)
+- [Core Kernel Specification](docs/02-core-kernel-spec.md)
+- [Control Plane & UI](docs/03-control-plane-and-ui.md)
+- [Public Documentation Site](docs/04-public-docs-site.md)
+- [Roadmap](docs/05-roadmap.md)
+- [Decisions Log](docs/decisions.md)
+- [Verified FXServer & oxmysql API Ledger](docs/reference/fxserver-apis.md)
+
+## Contributing
+
+Read [`AGENTS.md`](AGENTS.md) first. It applies to human contributors and AI agents alike: phase locks,
+no-guessing rules for APIs and names, architecture invariants, and the rule that docs ship in the same change as code.
+
+## License
+
+[MIT](LICENSE).

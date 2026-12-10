@@ -1,0 +1,24 @@
+# Copy this file to server.cfg (gitignored) and fill in the secrets. Never commit server.cfg.
+
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
+
+sv_hostname "OpenV (dev)"
+sv_maxclients 48
+
+# Same game build as Framework-V's proven setup.
+sv_enforceGameBuild 3889
+
+# Server-authoritative network settings (docs/02-core-kernel-spec.md §6). openv:doctor warns if they differ.
+sv_stateBagStrictMode true
+sv_protectServerEntities true
+sv_filterRequestControl 2
+sv_enableNetworkedSounds false
+sv_enableNetworkedScriptEntityStates false
+
+# Secrets
+sv_licenseKey "changeme"
+set mysql_connection_string "mysql://openv:changeme@localhost/openv?charset=utf8mb4"
+
+exec config/permissions.cfg
+exec config/resources.cfg

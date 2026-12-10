@@ -1,0 +1,98 @@
+---
+title: Verified FXServer & oxmysql API Ledger
+description: Every FiveM native, FXServer event, convar and oxmysql export OpenV may use, with the source that verifies it.
+---
+
+# Verified FXServer & `oxmysql` API Ledger
+
+An API may be used in OpenV code **only** if it is listed here as verified. To add one, cite a working use in
+`E:\Framework-V` or an official doc link (`docs.fivem.net`, `overextended.dev`). WHIPFX docs are a behaviour
+reference only and **never** verify an API. Paths below are relative to `E:\Framework-V\framework\`.
+
+> **Watch out for aliases.** Framework-V wraps FXServer events in a typed bus (`Lifecycle.on('resourceStop', …)`).
+> Those bus keys are **not** FXServer event names. This ledger always lists the real event name that is passed to
+> `on(...)`, and cites the file where the alias is mapped to it.
+
+## Natives — server
+
+| API | Verified by |
+| :--- | :--- |
+| `GetPlayerIdentifierByType` | `resources/[core]/fv-core/src/server/permissions/controllers/commands.ts` |
+| `GetPlayerName` | `resources/[core]/fv-core/src/server/identity/controllers/lifecycle.ts` |
+| `DropPlayer` | `resources/[core]/fv-core/src/server/identity/controllers/lifecycle.ts` |
+| `GetPlayerPed`, `GetEntityCoords` | `resources/[core]/fv-core/src/server/characters/services/play.ts` |
+| `GetPlayerRoutingBucket` | `resources/[core]/fv-core/src/server/characters/services/play.ts` |
+| `GetConvar` | `packages/core-server/src/logger.ts` |
+| `GetConvarInt` | `resources/[core]/fv-core/src/server/identity/managers/queue.ts` |
+| `ExecuteCommand` | `resources/[core]/fv-core/src/server/permissions/managers/sessions.ts` |
+| `LoadResourceFile` | `resources/[core]/fv-core/src/server/db/services/migrations.ts` |
+| `GetCurrentResourceName` | `packages/core-server/src/lifecycle.ts` (`onThisResourceStop`) |
+| `GetInvokingResource` | `resources/[core]/fv-core/src/server/api/install.ts` |
+| `GetResourceMetadata`, `GetNumResources`, `GetResourceByFindIndex` | `resources/[domains]/fv-admin/src/server/admin/controllers/developer.ts` |
+| `GetResourceState` | `resources/[dev]/fv-devtest/src/server/inventory/index.ts` |
+| `onNet` | `resources/[core]/fv-core/src/server/events/controllers/net.ts` (**`openv-core` RPC module only**) |
+| `emitNet`, `TriggerLatentClientEvent` | `resources/[core]/fv-core/src/server/events/services/transport.ts` (**`openv-core` RPC module only**) |
+| `SetPlayerRoutingBucket`, `SetRoutingBucketEntityLockdownMode`, `SetRoutingBucketPopulationEnabled` | `resources/[core]/fv-core/src/server/routing/managers/buckets.ts` |
+| `AddStateBagChangeHandler`, `GetPlayerFromStateBagName`, `Player(id).state`, `Entity(id).state`, `DoesEntityExist`, `NetworkGetNetworkIdFromEntity` | `resources/[core]/fv-core/src/server/state/managers/guard.ts` |
+
+## Natives — client
+
+| API | Verified by |
+| :--- | :--- |
+| `SetNuiFocus`, `SetNuiFocusKeepInput` | `resources/[core]/fv-ui/src/client/nui/services/focus.ts` (**`openv-ui` only**) |
+| `SendNUIMessage`, `RegisterNuiCallback` | `resources/[core]/fv-ui/src/client/nui/services/bridge.ts` (**`openv-ui` only**) |
+| `onNet` | `resources/[core]/fv-core/src/client/events/controllers/net.ts` (**`openv-core` RPC module only**) |
+| `emitNet` | `resources/[core]/fv-core/src/client/events/services/transport.ts` (**`openv-core` RPC module only**) |
+| `RegisterCommand` | `resources/[core]/fv-core/src/client/keybinds/managers/registry.ts` |
+| `GetConvar` | `resources/[core]/fv-core/src/client/presence/index.ts` |
+| `GetInvokingResource`, `GetCurrentResourceName` | `resources/[core]/fv-core/src/client/api/install.ts` |
+| `GetGameTimer` | `resources/[core]/fv-core/src/client/characters/services/view.ts` (UX timing only; never authoritative) |
+| `setTick`, `clearTick` | `resources/[core]/fv-core/src/client/zones/managers/registry.ts` (only inside managed threads) |
+
+## FXServer events
+
+Real event names (what is passed to `on(...)`):
+
+| Event | Side | Verified by |
+| :--- | :--- | :--- |
+| `playerConnecting` (with deferrals) | server | `packages/core-server/src/lifecycle.ts`; used in `resources/[core]/fv-core/src/server/identity/controllers/connect.ts` |
+| `playerJoining` | server | `packages/core-server/src/lifecycle.ts` |
+| `playerDropped` | server | `packages/core-server/src/lifecycle.ts` |
+| `onResourceStart`, `onResourceStop` | server | `packages/core-server/src/lifecycle.ts` (bus aliases `resourceStart` / `resourceStop`) |
+| `entityRemoved` | server | `packages/core-server/src/lifecycle.ts` |
+| `txAdmin:events:scheduledRestart` (payload `{ secondsRemaining }`) | server | `packages/core-server/src/lifecycle.ts` (bus alias `txAdminScheduledRestart`) |
+| `onClientResourceStart`, `onClientResourceStop` | client | `packages/core-client/src/lifecycle.ts` (bus aliases `resourceStart` / `resourceStop`) |
+| `onResourceStop` | client | `resources/[domains]/fv-inventory/src/client/inventory/open.ts` |
+
+OpenV's teardown registry uses `onResourceStop` on the server and `onClientResourceStop` on the client, as
+Framework-V's lifecycle buses do.
+
+## Convars (`server.cfg`)
+
+| Convar | Verified by |
+| :--- | :--- |
+| `sv_enforceGameBuild`, `sv_stateBagStrictMode`, `sv_protectServerEntities`, `sv_filterRequestControl`, `sv_enableNetworkedSounds`, `sv_enableNetworkedScriptEntityStates` | `E:\Framework-V\server-data\server.cfg.example` |
+| `mysql_connection_string`, `sv_licenseKey` | `E:\Framework-V\server-data\server.cfg.example`, `E:\Framework-V\README.md` (Running a local server) |
+| `endpoint_add_tcp`, `endpoint_add_udp`, `sv_hostname`, `sv_maxclients`, `exec` | `E:\Framework-V\server-data\server.cfg.example` |
+| `sv_maxclients` (read with `GetConvarInt`) | `resources/[core]/fv-core/src/server/identity/managers/queue.ts` |
+
+## `oxmysql` exports
+
+| Export | Verified by |
+| :--- | :--- |
+| `awaitConnection`, `query_async`, `single_async`, `scalar_async`, `insert_async`, `update_async`, `startTransaction` | `packages/core-server/src/db.ts` |
+
+`startTransaction(fn)`: returning `false` or throwing rolls back, anything else commits; resolves `true` when
+committed; transactions time out after 30 s (`db.ts` doc comment).
+
+## Not yet verified (do not use)
+
+- `GetResourcePath`
+- `GetResourceMetadata(…, 'ui_page', …)` as a runtime NUI check
+- Runtime detection for the doctor's "OneSync on" and "Node 22" checks (which convar or native reports them)
+- `sv_resourceFileDownloadTimeout` (mentioned in `whipfx.net/docs/running-whip`, but WHIP is not a verification source)
+- `oxmysql` `prepare`, `transaction`, `rawExecute`, slow-query convars
+- `RegisterNetEvent`, `TriggerClientEvent`, `TriggerServerEvent` (not needed: the transport uses `onNet` / `emitNet`)
+- Any native for 3D gizmo rendering (Phase 3)
+- Node `fs` writes outside a resource folder under FXServer
+- NUI Chromium version (Phase 3, before relying on newer CSS)

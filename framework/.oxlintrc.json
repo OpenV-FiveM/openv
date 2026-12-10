@@ -1,0 +1,83 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "env": {
+    "es2022": true,
+    "node": true
+  },
+  "ignorePatterns": ["**/dist/**", "tooling/templates/**"],
+  "rules": {
+    "eslint/no-var": "error",
+    "eslint/no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "eslint/no-restricted-globals": [
+      "error",
+      { "name": "emitNet", "message": "Use the openv-core RPC API instead of raw emitNet." },
+      { "name": "onNet", "message": "Use the openv-core RPC API instead of raw onNet." },
+      { "name": "RegisterNetEvent", "message": "Use the openv-core RPC API instead of RegisterNetEvent." },
+      {
+        "name": "TriggerServerEvent",
+        "message": "Use the openv-core RPC API instead of TriggerServerEvent."
+      },
+      {
+        "name": "TriggerClientEvent",
+        "message": "Use the openv-core RPC API instead of TriggerClientEvent."
+      },
+      {
+        "name": "TriggerLatentServerEvent",
+        "message": "Use the openv-core RPC API instead of raw latent events."
+      },
+      {
+        "name": "TriggerLatentClientEvent",
+        "message": "Use the openv-core RPC API instead of raw latent events."
+      },
+      {
+        "name": "SaveResourceFile",
+        "message": "Config is stored as config records, never written to resource files."
+      }
+    ],
+    "unicorn/no-useless-spread": "off",
+    "import/no-unassigned-import": "off",
+    "eslint/no-await-in-loop": "off",
+    "unicorn/consistent-function-scoping": "off",
+    "unicorn/no-array-sort": "off",
+    "unicorn/no-array-reverse": "off",
+    "eslint/no-unmodified-loop-condition": "off",
+    "eslint/no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "zod",
+            "message": "Import from 'zod/mini': classic zod is banned (bundle size)."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["resources/**/openv-core/src/runtime/rpc/**", "resources/**/openv-core/src/client/rpc/**"],
+      "rules": {
+        "eslint/no-restricted-globals": "off"
+      }
+    },
+    {
+      "files": ["tooling/**"],
+      "rules": {
+        "eslint/no-console": "off"
+      }
+    }
+  ]
+}

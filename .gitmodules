@@ -1,0 +1,3 @@
+[submodule "framework/resources/[core]/openv-core"]
+	path = framework/resources/[core]/openv-core
+	url = https://github.com/OpenV-FiveM/openv-core.git
