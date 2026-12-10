@@ -205,8 +205,11 @@ async function runContractChecks(): Promise<DocIssue[]> {
     for (const m of sql.matchAll(/CREATE TABLE (?:IF NOT EXISTS )?`?(ov_[a-z0-9_]+)`?/gi))
       created.push(m[1]!);
   }
-  if (created.length > 0) created.push('ov_schema_migrations');
-  issues.push(...checkTables(created, await read('reference/database.md')));
+  // A resource repo's CI checks out the hub without openv-core's submodule: no migrations, nothing to compare.
+  if (created.length > 0) {
+    created.push('ov_schema_migrations');
+    issues.push(...checkTables(created, await read('reference/database.md')));
+  }
 
   const sources: string[] = [];
   for (const file of await glob(['resources/*/*/src/**/*.ts', 'packages/sdk-*/src/**/*.ts'], {
