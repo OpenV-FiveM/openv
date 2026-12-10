@@ -28,6 +28,9 @@ function bundleOptions(resource: Resource, side: Side, { prod }: BuildOptions): 
     minify: prod,
     sourcemap: prod ? false : 'inline',
     legalComments: 'none',
+    // FXServer runs every server script in one global scope: wrap the bundle so its top-level names (e.g. a helper
+    // called `emit`) can never replace FiveM globals. The client bundle is an iife already.
+    ...(side === 'server' ? { banner: { js: '(() => {' }, footer: { js: '})();' } } : {}),
     define: { 'process.env.NODE_ENV': JSON.stringify(prod ? 'production' : 'development') },
     logLevel: 'silent',
   };

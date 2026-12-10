@@ -25,6 +25,14 @@ See the [Database Reference](/reference/database/) for what each one does.
 
 They are read when `openv-core` starts; restart it after changing one.
 
+## Telemetry and logging (`openv-core`)
+
+| Convar | Default | Notes |
+| :--- | :--- | :--- |
+| `openv_environment` | `development` | `production` turns on Discord posts |
+| `openv_log_db_level` | `warn` | Lowest console level also stored in `ov_logs` |
+| `openv_webhook_<channel>` | unset | Discord webhook per channel ([Telemetry Reference](/reference/telemetry/)). Secret |
+
 ## Required by OpenV
 
 | Convar | Notes |

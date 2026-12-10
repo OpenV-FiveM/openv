@@ -149,3 +149,29 @@ One row per connection, for forensics. FXServer's `source` is **not** stored: it
 | `end_reason` | `VARCHAR(16)` NULL | `dropped`, `replaced` (same account joined again), `kernel_stopped` (openv-core stopped), `not_closed` (left open by a crash; closed at the next boot) |
 | `drop_message` | `VARCHAR(255)` NULL | FXServer's drop reason text |
 | `last_x`, `last_y`, `last_z` | `DECIMAL(9,2)` NULL | Where the player was when they left, if known |
+
+### `ov_telemetry_events` (migration `0003_create_telemetry.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` auto-increment | |
+| `stream` | `VARCHAR(32)` | One of the four streams. Indexed with `created_at` |
+| `name` | `VARCHAR(64)` | e.g. `session:started` ([Telemetry Reference](/reference/telemetry/)) |
+| `correlation_id` | `CHAR(26)` | ULID. Indexed |
+| `actor` | `VARCHAR(80)` NULL | `PrincipalId` |
+| `subject` | `VARCHAR(80)` NULL | What it happened to, e.g. a call name |
+| `session_id` | `CHAR(26)` NULL | Indexed with `created_at` |
+| `data` | `LONGTEXT` NULL | JSON, at most 16 000 characters |
+| `created_at` | `DATETIME(3)` | UTC |
+
+### `ov_logs`
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` auto-increment | |
+| `level` | `VARCHAR(8)` | `debug`, `info`, `warn` or `error`. Indexed with `created_at` |
+| `scope` | `VARCHAR(64)` | e.g. `db`, `session`, `client:rpc` |
+| `message` | `VARCHAR(1024)` | |
+| `fields` | `LONGTEXT` NULL | JSON |
+| `session_id` | `CHAR(26)` NULL | Set for players' script errors. Indexed with `created_at` |
+| `created_at` | `DATETIME(3)` | UTC |

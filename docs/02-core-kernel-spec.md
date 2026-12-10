@@ -309,7 +309,10 @@ Pattern: `E:\Framework-V\docs\ARCHITECTURE.md` §6 and `fv-core/src/server/event
 - **Discord channels** (Framework-V `logger/services/discord.ts`): named channels (general log, errors, admin,
   connections, security, plus channels modules add later), one webhook convar each in `server.cfg` (never
   committed), falling back to the general log webhook. Posts are queued and paced to Discord's limit and sent in
-  production only. Exact convar and table names are added to contracts and `docs/reference/` when the slice is built.
+  production only.
+- **Built (Phase 1):** `ov_telemetry_events`, `ov_logs`, batched writes with put-back and counted drops, the stored
+  log sink, client error reports, Discord channels, doctor checks (see `docs/reference/telemetry.md`). Not yet: `/bug`,
+  per-stream retention, partitioning by day (indexed by stream and time until retention lands).
 
 ---
 

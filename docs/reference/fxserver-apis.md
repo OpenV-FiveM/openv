@@ -32,6 +32,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `LoadResourceFile` | `resources/[core]/fv-core/src/server/db/services/migrations.ts` |
 | `GetCurrentResourceName` | `packages/core-server/src/lifecycle.ts` (`onThisResourceStop`) |
 | `GetInvokingResource` | `resources/[core]/fv-core/src/server/api/install.ts` |
+| `fetch` (Node 22 global, Discord webhooks only) | `resources/[core]/fv-core/src/server/logger/services/discord.ts` |
 | `GetResourceMetadata`, `GetNumResources`, `GetResourceByFindIndex` | `resources/[domains]/fv-admin/src/server/admin/controllers/developer.ts` |
 | `GetResourceState` | `resources/[dev]/fv-devtest/src/server/inventory/index.ts` |
 | `onNet` | `resources/[core]/fv-core/src/server/events/controllers/net.ts` (**`openv-core` RPC module only**) |

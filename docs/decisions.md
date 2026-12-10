@@ -14,6 +14,15 @@ None.
 
 ## 2026-12-10
 
+- **Commits (owner):** once a slice passes the owner's in-game test, agents commit and push it without asking again.
+
+- **Telemetry slice (accepted by owner after in-game test):** convars `openv_environment` (default `development`, Discord only in
+  `production`, like Framework-V's `sv_environment`), `openv_log_db_level` (default `warn`), `openv_webhook_<channel>`
+  for `log`, `error`, `admin`, `connection`, `security`; tables `ov_telemetry_events` and `ov_logs` indexed by
+  stream/time instead of day partitions until retention exists; first events `session:started`, `session:ended`,
+  `rpc:rejected`; client errors capped at 5 a minute per player. Build fix: server bundles are wrapped in their own
+  scope after a top-level helper named `emit` overwrote FiveM's global `emit` and broke every export lookup.
+
 - **Logging parity with Framework-V (owner):** telemetry also stores warn+ console lines in the database, collects
   players' script errors, and posts to named Discord webhook channels with fallback, as Framework-V does
   (docs/02 §8).

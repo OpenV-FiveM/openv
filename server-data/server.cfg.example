@@ -20,5 +20,11 @@ sv_enableNetworkedScriptEntityStates false
 sv_licenseKey "changeme"
 set mysql_connection_string "mysql://openv:changeme@localhost/openv?charset=utf8mb4"
 
+# Logging (docs/reference/telemetry.md). Discord posts need production and at least openv_webhook_log.
+set openv_environment "development"
+set openv_log_db_level "warn"
+# set openv_webhook_log "https://discord.com/api/webhooks/..."
+# set openv_webhook_error "https://discord.com/api/webhooks/..."
+
 exec config/permissions.cfg
 exec config/resources.cfg

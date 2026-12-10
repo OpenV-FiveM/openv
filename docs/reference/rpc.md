@@ -39,7 +39,8 @@ Server → client calls fail with `timeout` (default 10 s) or `dropped` when the
 is parsed with the output schema like any other client input.
 
 Every rejection is logged to the server console, at most once per 10 seconds per player, failure and call name, with
-a count of the ones suppressed in between. A domain failure (for example "not enough money") is **not** a transport
+a count of the ones suppressed in between, and recorded as `rpc:rejected` in the `security_telemetry` stream
+([Telemetry Reference](/reference/telemetry/)). A domain failure (for example "not enough money") is **not** a transport
 failure: it comes back as a successful reply carrying a `Result`.
 
 ## Handler context
@@ -60,6 +61,5 @@ failure: it comes back as a successful reply carrying a `Result`.
 ## Not built yet
 
 - Permission checks per call arrive with the RBAC slice.
-- Rejections move into the `security_telemetry` stream with the telemetry slice.
 - Escalation for repeat offenders (warn, then kick) needs config records.
 - Other resources register handlers through the SDK in Phase 2.

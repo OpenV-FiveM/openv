@@ -1,0 +1,71 @@
+---
+title: Telemetry and Logging Reference
+description: What OpenV records, where it is stored, which Discord channels it posts to and how to set them up.
+---
+
+# Telemetry and Logging Reference
+
+OpenV keeps two records, both written by `openv-core` in batches every 2 seconds:
+
+- **Telemetry events** (`ov_telemetry_events`): every state change, in one of four streams, with the
+  `correlationId` that ties it to whatever caused it.
+- **Log lines** (`ov_logs`): server console lines at or above `openv_log_db_level`, plus players' script errors.
+
+Names and shapes live in `@openv/contracts` (`telemetry.ts`).
+
+## Streams
+
+| Stream | Holds |
+| :--- | :--- |
+| `ledger` | money movements (with the ledger slice) |
+| `config_audit` | config and permission changes (with their slices) |
+| `world_activity` | sessions and world changes |
+| `security_telemetry` | rejected calls, forged state, timing violations |
+
+## Events
+
+| Event | Stream | Recorded when | Data |
+| :--- | :--- | :--- | :--- |
+| `session:started` | `world_activity` | a player joins | `name` |
+| `session:ended` | `world_activity` | a player leaves or `openv-core` stops | `name`, `reason`, `minutes`, `dropMessage` |
+| `rpc:rejected` | `security_telemetry` | a call is refused ([RPC Reference](/reference/rpc/)) | `failure`, `suppressed`; `subject` is the call name |
+
+Rejections are recorded at most once per 10 seconds per player, failure and call name; `suppressed` counts the ones in
+between.
+
+## If the database is down
+
+Events and log lines wait in memory and are written once the database is back. A failed batch is put back in order.
+Only beyond 50 000 waiting events (5 000 log lines) are the oldest dropped, and `openv:doctor` reports how many
+(`telemetry.storage` FAIL). Entries still waiting when `openv-core` stops are flushed once, best effort.
+
+## Players' script errors
+
+Error lines from `openv-core`'s client are sent to the server (event `kernel:clientError`), at most 5 a minute per
+player, and stored as `error` log lines with scope `client:<scope>` and the player's session id.
+
+## Discord
+
+Posts go out only when `openv_environment` is `production`. Each channel has its own webhook convar; a channel
+without one falls back to `openv_webhook_log`. Each webhook gets at most one message every 2 seconds (Discord's limit);
+up to 200 wait, then the oldest are dropped and the doctor warns.
+
+| Channel | Convar | Receives |
+| :--- | :--- | :--- |
+| `log` | `openv_webhook_log` | fallback for every channel below |
+| `error` | `openv_webhook_error` | every `error` log line, including players' script errors |
+| `admin` | `openv_webhook_admin` | `config_audit` events (with their slices) |
+| `connection` | `openv_webhook_connection` | `session:started`, `session:ended` |
+| `security` | `openv_webhook_security` | `rpc:rejected` |
+
+Webhook URLs are secrets: put them in `server.cfg` only, never in a committed file or a bug report.
+
+```cfg
+set openv_environment "production"
+set openv_webhook_log "https://discord.com/api/webhooks/…"
+set openv_webhook_error "https://discord.com/api/webhooks/…"
+```
+
+## Not built yet
+
+`/bug` snapshots, per-stream retention and partitioning by day arrive in later steps (docs/02 §8).
