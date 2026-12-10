@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { checkFile, checkPureTsconfig, resourceOf, stripComments, tableOwners } from './invariants.ts';
+import {
+  checkFile,
+  checkPureTsconfig,
+  resourceOf,
+  stripComments,
+  tableOwners,
+  checkMoodboard,
+} from './invariants.ts';
 
 const none = new Map<string, string>();
 const rules = (file: string, content: string, owners = none) =>
@@ -105,5 +112,14 @@ describe('invariants', () => {
   it('finds the owning resource of a path', () => {
     expect(resourceOf('resources/[core]/openv-core/src/a.ts')).toBe('openv-core');
     expect(resourceOf('packages/shared/src/a.ts')).toBeUndefined();
+  });
+});
+
+describe('moodboard-private', () => {
+  it('allows only the README and notes to be tracked', () => {
+    expect(
+      checkMoodboard(['design/moodboard/README.md', 'design/moodboard/notes.md', 'docs/index.md']),
+    ).toEqual([]);
+    expect(checkMoodboard(['design/moodboard/hud.png']).map((v) => v.rule)).toEqual(['moodboard-private']);
   });
 });

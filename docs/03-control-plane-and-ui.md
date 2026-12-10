@@ -74,7 +74,9 @@ FiveM renders NUI in an embedded Chromium; the exact Chromium version must be re
 
 ### A.6 `moodboard/` rule
 
-`resources/[ui]/openv-ui/moodboard/` holds reference images for **mood and feel only**. Look, never copy: no tracing,
+The hub's `design/moodboard/` holds reference images for **mood and feel only**. The images are gitignored: they
+stay on the owner's machine and are never published, since they are usually other people's work (only its
+`README.md` and an optional `notes.md` are committed). Look, never copy: no tracing,
 no slicing, no extracting assets, colours sampled only as inspiration for our own tokens, and nothing in `moodboard/`
 is ever bundled or shipped. Third-party UIs (including WHIP's `/whip` panel and `ox_inventory`'s GPL web UI) are
 never a source of markup or CSS.

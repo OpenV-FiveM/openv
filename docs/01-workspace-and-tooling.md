@@ -56,6 +56,9 @@ openv/                                  # hub git root (no package.json here)
 │   ├── guides/                         # task-oriented pages for owners and module developers
 │   └── reference/                      # exact facts: APIs, permissions, commands, tables, config schemas
 │
+├── design/
+│   └── moodboard/                      # UI inspiration images for Phase 3; images gitignored (local only)
+│
 ├── framework/                          # the pnpm workspace; run every pnpm command here
 │   ├── package.json, pnpm-workspace.yaml, tsconfig.base.json, vitest.config.ts
 │   ├── .oxlintrc.json, .oxfmtrc.json, .env(.example)   # FXSERVER_DIR, never committed
@@ -69,7 +72,7 @@ openv/                                  # hub git root (no package.json here)
 │   ├── resources/                      # every resource is a git submodule (its own repo, §1.1)
 │   │   ├── [core]/openv-core/          # kernel (Phase 1)
 │   │   ├── [core]/openv-control-plane/ # Phase 3
-│   │   ├── [ui]/openv-ui/              # the only NUI host (Phase 3); moodboard/ is inspiration only
+│   │   ├── [ui]/openv-ui/              # the only NUI host (Phase 3)
 │   │   ├── [modules]/openv-*/          # domain modules (Phase 2 foundational, Phase 4 gameplay)
 │   │   └── [dev]/openv-devtest/        # console/F8 test commands, never shipped to production
 │   ├── database/
@@ -198,6 +201,9 @@ documentation may mention a banned API.
    `server-data/resources/`.
 8. **`no-backdrop-filter`:** no `backdrop-filter` in any stylesheet or inline style (broken in FiveM's NUI; owner
    decision 2026-12-10).
+9. **`moodboard-private`:** nothing under the hub's `design/moodboard/` is tracked by git except `README.md` and
+   `notes.md`. Moodboard images must never be pushed (owner decision 2026-12-10). The folder is also gitignored, and
+   a local pre-commit hook refuses staged images.
 
 ## 6. `oxmysql` integration rules
 

@@ -39,3 +39,8 @@ server-data/cache/
 server-data/txData/
 server-data/.replxx_history
 txData/
+
+# UI moodboard: reference images stay local (never published); README.md and notes.md are tracked
+design/moodboard/*
+!design/moodboard/README.md
+!design/moodboard/notes.md

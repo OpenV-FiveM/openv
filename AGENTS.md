@@ -31,8 +31,8 @@ console and `openv-devtest` commands. Still no NUI.
 
 **Phase 3 — `openv-ui` & `openv-control-plane`.** `resources/[ui]/openv-ui` (component kit, focus stack, HUD
 primitives), `resources/[core]/openv-control-plane` (Draft → Publish, 3D gizmos, versioned config records, 1-click
-rollback), screens for Phase 1–2 systems. `resources/[ui]/openv-ui/moodboard/` is **visual inspiration only — look,
-never copy**.
+rollback), screens for Phase 1–2 systems. The hub's `design/moodboard/` (images gitignored, local only) is **visual
+inspiration only — look, never copy**.
 
 **Phase 4 — Gameplay Modules & Polish.** Broader domain modules in `docs/05-roadmap.md` order.
 

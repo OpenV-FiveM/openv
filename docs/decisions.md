@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-10
 
+- **UI moodboard folder (owner):** the owner wants a folder of UI images so Phase 3 work has a visual direction. It
+  lives in the hub at `design/moodboard/` instead of `resources/[ui]/openv-ui/moodboard/`, because `openv-ui` is
+  a Phase 3 resource that must not be created early. Images are gitignored (local only, never published); the
+  README with the "look, never copy" rules and an optional `notes.md` are committed. AGENTS.md, `docs/01` and
+  `docs/03` §A.6 updated. Owner: "these images should never get pushed". Enforced three ways: `.gitignore`, a
+  local pre-commit hook, and the `moodboard-private` invariant in `pnpm check` (fails CI if one is ever tracked).
+
 - **Community Discord (owner):** OpenV gets its own Discord server. The agent drafted the channel, role and rules
   layout; the owner asked the agent to manage Discord. Built by a re-runnable script kept outside the repos
   (`D:\FiveM\OpenV-discord`). Invite: https://discord.gg/59jFg4K2Kd (README and org profile). Security reports

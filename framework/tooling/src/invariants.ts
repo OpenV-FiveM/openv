@@ -3,6 +3,7 @@
  * docs/01-workspace-and-tooling.md §5). The rules are pure functions over (path, content) so they are unit-tested;
  * `runInvariantChecks` feeds them the real files.
  */
+import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -229,9 +230,37 @@ export function checkPureTsconfig(file: RelPath, content: string): Violation[] {
 const SCANNED = ['packages/**/*', 'resources/**/*'];
 const IGNORED = ['**/node_modules/**', '**/dist/**'];
 
+/** Moodboard images are other people's work and must never be published: only these files may be tracked. */
+export const MOODBOARD_DIR = 'design/moodboard/';
+const MOODBOARD_TRACKED = new Set(['design/moodboard/README.md', 'design/moodboard/notes.md']);
+
+export function checkMoodboard(trackedFiles: readonly string[]): Violation[] {
+  return trackedFiles
+    .filter((f) => f.startsWith(MOODBOARD_DIR) && !MOODBOARD_TRACKED.has(f))
+    .map((file) => ({
+      rule: 'moodboard-private',
+      file,
+      line: 1,
+      message: 'moodboard images must never be committed; run git rm --cached on it (it stays on disk)',
+    }));
+}
+
+/** Files git tracks or has staged under the moodboard; empty when git is unavailable (e.g. a source tarball). */
+function trackedMoodboardFiles(): string[] {
+  try {
+    const out = execFileSync('git', ['ls-files', '--cached', '--', MOODBOARD_DIR], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+    });
+    return out.split('\n').filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
 export async function runInvariantChecks(): Promise<Violation[]> {
   const files = (await glob(SCANNED, { cwd: ROOT, ignore: IGNORED, dot: false })).sort();
-  const violations: Violation[] = [];
+  const violations: Violation[] = [...checkMoodboard(trackedMoodboardFiles())];
 
   for (const file of files.filter((f) => path.posix.basename(f) === 'fxmanifest.lua')) {
     violations.push({
