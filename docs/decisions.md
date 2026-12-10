@@ -14,6 +14,12 @@ None.
 
 ## 2026-12-10
 
+- **Hooks and scheduler (slice 1b):** hooks are declared in `@openv/contracts` `HOOKS`, each with the one resource
+  allowed to run it (Framework-V let any resource run any hook); handlers have a 5 s timeout and are removed when
+  their resource stops (pattern: Framework-V `fv-core/src/server/hooks/managers/hooks.ts`). The scheduler lives in
+  `@openv/sdk-server` and runs in the module's own process on the shared UTC cron (pattern: Framework-V
+  `packages/core-server/src/scheduler.ts`); `cron` returns `invalid_cron` instead of throwing.
+
 - **Routing buckets (slice 1b):** kernel-managed buckets from 1000 up, owned by the creating resource and
   released when it stops (players back to 0, leftover entities deleted), following Framework-V
   `fv-core/src/server/routing/managers/buckets.ts`. Moves are recorded as `routing:playerMoved`. Console command

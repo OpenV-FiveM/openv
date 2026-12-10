@@ -2,3 +2,5 @@
 export { createLogger, type Logger } from './logger.ts';
 export { Rpc, type Context } from './rpc.ts';
 export { Config, Ledger, Permissions, Routing, State, Telemetry, Zones } from './services.ts';
+export { Hooks } from './hooks.ts';
+export { Scheduler, type Job } from './scheduler.ts';

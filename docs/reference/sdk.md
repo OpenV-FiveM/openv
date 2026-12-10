@@ -50,6 +50,8 @@ Pattern: Framework-V `fv-core/src/server/api/install.ts` and `packages/core-serv
 | Zones | `Zones.ofPlayer(source)`, `Zones.contains(source, id)`, `Zones.at(point, bucket)` | `zonesOfPlayer`, `zonesContain`, `zonesAt` |
 | Routing | `Routing.create(options)`, `Routing.named(name, options)`, `Routing.find(name)`, `Routing.bucketOf(source)`, `Routing.movePlayer(source, bucket)`, `Routing.moveEntity(entity, bucket)`, `Routing.release(bucket)` | `routingCreate`, `routingNamed`, `routingFind`, `routingBucketOf`, `routingMovePlayer`, `routingMoveEntity`, `routingRelease` |
 | State | `State.player(source, key, value)`, `State.entity(entity, key, value)`, `State.global(key, value)` | `stateSet` |
+| Hooks | `Hooks.on(name, handler, priority)`, `Hooks.off(id)`, `Hooks.run(name, …args)`, `Hooks.collect(name, …args)` | `hookAdd`, `hookRemove`, `hookRun`, `hookCollect` |
+| Scheduler | `Scheduler.cron(name, expression, fn)`, `Scheduler.every(name, ms, fn)`, `Scheduler.after(name, ms, fn)` | none: runs in the module |
 | Telemetry | `Telemetry.record(name, input)` | `telemetryRecord` |
 | Logs | `createLogger(scope)` | `logWrite` |
 
@@ -65,6 +67,19 @@ Rules the kernel enforces on module calls:
   resource that created it: only it may release it, and it is released when that resource stops. Releasing sends
   the players inside back to bucket 0 (attached objects go with them) and deletes the entities left behind. Every
   player move records `routing:playerMoved`; a release records `routing:bucketReleased`.
+- **Hooks:** every hook is named in `HOOKS` in `@openv/contracts` with the one resource that runs it; any
+  resource may join it, others running it get `not_owner`. Handlers run one at a time, lower priority first. A
+  handler that throws, or takes longer than 5 seconds (`HOOK_TIMEOUT_MS`), is logged and skipped. `collect`
+  returns every non-null result. Handlers leave when their resource stops. Hooks today:
+
+  | Hook | Run by | Arguments | Result |
+  | :--- | :--- | :--- | :--- |
+  | `routing:playerMoved` | `openv-core` | `source`, `from`, `to` | none |
+
+- **Scheduler:** jobs run in the module's own process and stop with it. `cron` takes five-field UTC cron
+  (`'0 4 * * *'` = 04:00 UTC daily) and returns `invalid_cron` for a bad or never-matching expression. Every job can
+  `pause`, `resume`, `skip` (the next run) and `cancel`; a run never starts while the previous one is still going,
+  and a failure is logged. A job that must run once per server belongs in exactly one resource.
 - **Telemetry:** the name must be in `TELEMETRY_EVENTS`; the stream comes from the contract, not the caller.
 
 ## Client SDK (`@openv/sdk-client`)

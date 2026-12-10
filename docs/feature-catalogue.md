@@ -51,8 +51,8 @@ Inventoried 2026-12-10 from `docs/05-roadmap.md`, Framework-V (`packages/core-se
 | Kernel exports | one typed export surface on `openv-core` that every SDK call goes through; per-resource teardown | `openv-core` | In progress |
 | Server SDK | RPC and events, ledger, permissions, zones, config records, telemetry, state, routing buckets | `@openv/sdk-server` | In progress |
 | Client SDK | RPC and events, zones, state, keybinds, the local character | `@openv/sdk-client` | In progress |
-| Hooks | named hooks modules join with priorities (`characters:created`, `characters:spawnOverride`, …); a failing handler is logged and skipped | `openv-core` + SDK | Planned |
-| Scheduler | cron and interval jobs with pause, resume and skip, on the shared UTC cron | SDK | Planned |
+| Hooks | named hooks modules join with priorities (`characters:created`, `characters:spawnOverride`, …); a failing handler is logged and skipped | `openv-core` + SDK | In progress |
+| Scheduler | cron and interval jobs with pause, resume and skip, on the shared UTC cron | SDK | In progress |
 | Module template | `pnpm new <name> --group modules`: SDK only, no kernel imports (enforced by `pnpm check`) | tooling | In progress |
 | Sample module | built only on the SDK; proves the exit criterion in game | `[modules]` | In progress |
 | Characters: store | `ov_characters`: names, date of birth, gender, state id (never reused), position, health, armour, metadata; soft delete | `openv-core` | Planned |

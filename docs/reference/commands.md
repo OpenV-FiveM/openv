@@ -280,6 +280,7 @@ Each report carries the `correlationId` of the call; `events <correlationId>` sh
 example [note]                            F8: calls example:greet through @openv/sdk-client
 example pay <from> <to> <amount>          console: a ledger transfer through @openv/sdk-server
 example room <server id>                  console: moves a player into the module's auto-release bucket
+example tick                              console: pauses or resumes a once-a-minute cron job (Scheduler)
 ```
 
 `example pay` moves money as `resource:openv-example` (tax applies as for anyone). Paying from the mint or sink

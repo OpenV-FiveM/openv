@@ -10,6 +10,7 @@ import type {
 import type { MinorUnits } from './money.ts';
 import type { Result } from './result.ts';
 import type { CallResult } from './rpc.ts';
+import type { HookFailure } from './hooks.ts';
 import type { BucketOptions, RoutingFailure } from './routing.ts';
 import type { Vec3 } from './spatial.ts';
 import type { StateFailure, StateTarget } from './state.ts';
@@ -92,6 +93,14 @@ export interface KernelServerExports {
   zonesOfPlayer(source: number): string[];
   zonesContain(source: number, id: string): boolean;
   zonesAt(point: Vec3, bucket: number): string[];
+  hookAdd(
+    name: string,
+    handler: (...args: unknown[]) => Promise<HandlerOutcome>,
+    priority: number,
+  ): Result<number, 'unknown_name'>;
+  hookRemove(id: number): boolean;
+  hookRun(name: string, args: unknown[]): Promise<Result<true, HookFailure>>;
+  hookCollect(name: string, args: unknown[]): Promise<Result<unknown[], HookFailure>>;
   routingCreate(options: BucketOptions): number;
   routingNamed(name: string, options: BucketOptions): number;
   routingFind(name: string): number | null;
@@ -137,6 +146,10 @@ export const KERNEL_SERVER_EXPORTS = [
   'zonesOfPlayer',
   'zonesContain',
   'zonesAt',
+  'hookAdd',
+  'hookRemove',
+  'hookRun',
+  'hookCollect',
   'routingCreate',
   'routingNamed',
   'routingFind',
