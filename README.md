@@ -4,7 +4,7 @@
 
 **OpenV** is an open-source, MIT-licensed, server-authoritative FiveM framework written in TypeScript.
 
-> **Status:** Phase 1 (core kernel) in progress: the database layer, migrations and `openv:doctor` are built.
+> **Status:** Phase 1 (core kernel) in progress: the database layer, migrations and `doctor` are built.
 > Nothing is released or playable yet.
 
 ## What OpenV is for
@@ -21,7 +21,7 @@ A framework a server owner can trust with a real economy and a real staff team:
   `Draft → Publish` and one-click rollback (Control Plane, Phase 3).
 - **Forensic tracing.** Every state change carries a `correlationId` and lands in one of four telemetry streams
   (`ledger`, `config_audit`, `world_activity`, `security_telemetry`).
-- **Diagnosable.** `openv:doctor` reports what is wrong with a setup and how to fix it; `openv:support-bundle`
+- **Diagnosable.** `doctor` reports what is wrong with a setup and how to fix it; `support-bundle`
   produces a redacted snapshot for maintainers.
 - **One NUI host.** Only `openv-ui` owns the browser layer and input focus, so modules can't fight over the cursor.
 

@@ -7,11 +7,11 @@ description: Server console commands provided by OpenV, what they print and who 
 
 Command names are defined in `@openv/contracts` (`KERNEL_COMMANDS`).
 
-## `openv:doctor`
+## `doctor`
 
 ```text
-openv:doctor
-openv:doctor --json
+doctor
+doctor --json
 ```
 
 **Who:** the server console only (txAdmin's live console counts). Players get no output in Phase 1. Staff access
@@ -45,10 +45,10 @@ PASS convars    server-authoritative network convars set
 WARN: 6 pass, 1 warn, 0 fail
 ```
 
-## `openv:sessions`
+## `sessions`
 
 ```text
-openv:sessions
+sessions
 ```
 
 **Who:** the server console only.
@@ -62,11 +62,11 @@ source  account  state     minutes  session                     name
 1 live session
 ```
 
-## `openv:ping`
+## `ping`
 
 ```text
-openv:ping <source>      (server console)
-openv:ping [count]       (F8 console in game)
+ping <source>      (server console)
+ping [count]       (F8 console in game)
 ```
 
 **Who:** the server console, or any player from their own F8 console.
@@ -80,11 +80,11 @@ appear once in the server console.
 ping x15 in 48 ms: ok 10, rate_limited 5 | session 01KC0Q4M3V7X8Y9Z0A1B2C3D4E, account 1
 ```
 
-## `openv:state`
+## `state`
 
 ```text
-openv:state <source>               show a player's guarded state
-openv:state <source> <key> <value> set a key on that player (for testing)
+state <source>               show a player's guarded state
+state <source> <key> <value> set a key on that player (for testing)
 ```
 
 **Who:** the server console only.
@@ -93,6 +93,6 @@ The value is read as JSON when it parses (`5`, `true`, `"text"`, `{"a":1}`), oth
 the rules in the [Replicated State Reference](/reference/state/); a refused write prints the reason.
 
 ```text
-openv:state 1 ov:job police
-set ov:job = "police"
+state 1 jobs:current police
+set jobs:current = "police"
 ```

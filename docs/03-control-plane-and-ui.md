@@ -141,7 +141,7 @@ Rules:
 
 | Section | Backed by | Node prefix (proposed) |
 | :--- | :--- | :--- |
-| Overview / Doctor | `openv:doctor` JSON | `system.diagnostics.doctor.*` |
+| Overview / Doctor | `doctor` JSON | `system.diagnostics.doctor.*` |
 | Live monitor | `security_telemetry` stream (calls, refusals, reverts) | `system.telemetry.monitor.*` |
 | Players & sessions | sessions, accounts | `system.players.sessions.*` |
 | Ledger explorer | ledger tables, read-only + reversal | `economy.ledger.*` |

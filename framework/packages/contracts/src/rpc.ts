@@ -132,7 +132,7 @@ export type TimedActionFailure = 'not_started' | 'too_early';
 
 // ---------------------------------------------------------------- kernel calls
 
-/** Kernel diagnostics calls used by `openv:ping` (docs/reference/rpc.md). */
+/** Kernel diagnostics calls used by `ping` (docs/reference/rpc.md). */
 export const KERNEL_RPCS = {
   /** Client → server: proves the round trip and that the caller resolves to a live session. */
   ping: defineRpc('kernel:ping', {

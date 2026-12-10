@@ -12,7 +12,7 @@ export type DbFailure =
 
 export type BreakerState = 'closed' | 'open' | 'half_open';
 
-/** What `openv:doctor` and the support bundle report about the adapter. */
+/** What `doctor` and the support bundle report about the adapter. */
 export interface DbHealth {
   breaker: BreakerState;
   /** Latency percentiles over the recent window, in ms (`null` before any query). */

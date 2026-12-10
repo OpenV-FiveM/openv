@@ -20,8 +20,8 @@ every task, and obey it on every turn.** If anything here conflicts with a reque
 `framework/` workspace + tooling (build, manifest generator, `pnpm check`), `packages/contracts`, `packages/shared`,
 MariaDB schema and migrations owned by `openv-core`, `resources/[core]/openv-core` (pure `src/domain/` engines and
 FXServer runtime adapters), the `oxmysql` timeout / fail-fast adapter, session / RPC / spatial / state-bag guardrails,
-the double-entry ledger engine and tax rules, RBAC engine, 4-stream telemetry, diagnostics (`openv:doctor`,
-`openv:support-bundle`), `resources/[dev]/openv-devtest` (console/F8 test commands only), and `apps/docs`.
+the double-entry ledger engine and tax rules, RBAC engine, 4-stream telemetry, diagnostics (`doctor`,
+`support-bundle`), `resources/[dev]/openv-devtest` (console/F8 test commands only), and `apps/docs`.
 **Forbidden in Phase 1: any NUI page, React, CSS, `ui_page`, `SetNuiFocus`, any `openv-ui` screen, any gameplay module.**
 
 **Phase 2 — SDKs & Foundational Modules.** `packages/sdk-server`, `packages/sdk-client`, the module template, and
@@ -129,7 +129,7 @@ Any change that adds, removes or alters **any** of the following must update `do
 - a public SDK function, export, event or RPC;
 - a permission node or its risk tier;
 - a config schema, setting, price key or content toggle;
-- a console or chat command (`openv:*`, `/…`);
+- a console or chat command (`doctor`, `/…`);
 - a SQL table owned by a public resource;
 - a telemetry event name;
 - a Control Plane or operator workflow;
@@ -171,7 +171,7 @@ Every decision, preference or idea the owner gives goes into `docs/decisions.md`
 | Event / RPC names | `<module>:<action>` camelCase, e.g. `ledger:transfer` |
 | Telemetry event names | `<module>:<pastTenseVerb>`, e.g. `ledger:transferred` |
 | Permission nodes | `domain.category.module.action`, wildcard `.*` |
-| Console commands | `openv:<verb>` (server console), e.g. `openv:doctor` |
+| Console commands | plain `<verb>`, no `openv:` or other prefix, e.g. `doctor`, `sessions` |
 | Module folders | `src/{client,server,shared}/<module>/{controllers,services,managers,exports}`; pure logic in `src/domain/` |
 | Entry files | `index.ts` only imports; named exports only (except `resource.config.ts`) |
 | Money | Integer minor units, never floats |

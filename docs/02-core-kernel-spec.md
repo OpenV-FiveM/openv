@@ -30,7 +30,7 @@ implement them. This is what keeps `src/domain/` testable in CI.
 
 **Boot order** (each step is a doctor check): config convars parsed → `oxmysql` connection
 (`awaitConnection`) → kernel migrations → module migrations as modules start → caches warmed (RBAC roles, published
-config, spatial registry, tax rules) → RPC transport opens → `openv:doctor` summary printed. A FAIL in a critical step
+config, spatial registry, tax rules) → RPC transport opens → `doctor` summary printed. A FAIL in a critical step
 stops the kernel and every dependent resource refuses to start (dependencies in the manifest).
 
 ---
@@ -77,7 +77,7 @@ A second connection on the same account drops the first. Sessions are persisted 
 reason, last position) for forensics.
 
 **Built (Phase 1):** `connecting → joined → dropping → closed`, account and identifier storage, `ov_sessions`,
-and the teardown registry (§10). Tables: `docs/reference/database.md`; command `openv:sessions`:
+and the teardown registry (§10). Tables: `docs/reference/database.md`; command `sessions`:
 `docs/reference/commands.md`.
 
 ---
@@ -177,7 +177,7 @@ original; entries are never updated or deleted.
 
 ### 3.5 Reconciliation
 
-`openv:doctor` runs a **trial balance**: the sum of all account balances must be 0 and every cached balance must equal
+`doctor` runs a **trial balance**: the sum of all account balances must be 0 and every cached balance must equal
 the sum of its entries (sampled on large databases, full on demand with `openv:ledger-verify`).
 
 ---
@@ -248,13 +248,13 @@ Pattern from `E:\Framework-V\framework\resources\[core]\fv-core\src\server\state
   write is put back on the next tick (the handler runs before the value is stored) and recorded in
   `security_telemetry` (`state:reverted`, rate-limited per bag) with the offending player from
   `GetPlayerFromStateBagName`.
-- Keys are granular (`ov:cash`, `ov:job`), never large JSON blobs. State bags are a replicated **copy**: server
+- Keys are granular (`bank:cash`, `jobs:current`), never large JSON blobs. State bags are a replicated **copy**: server
   decisions always use the owning resource's in-memory data.
 - Recommended convars (`server.cfg.example`, from `E:\Framework-V\server-data\server.cfg.example`):
   `sv_stateBagStrictMode true`, `sv_protectServerEntities true`, `sv_filterRequestControl 2`,
   `sv_enableNetworkedSounds false`, `sv_enableNetworkedScriptEntityStates false`. The doctor WARNs if they differ.
 - **Built (Phase 1):** key and size rules, one writer per key (refused + `state:refused`), revert with
-  `state:reverted`, cleanup on session end and `entityRemoved`, `openv:state` (see `docs/reference/state.md`).
+  `state:reverted`, cleanup on session end and `entityRemoved`, `state` (see `docs/reference/state.md`).
 
 ---
 
@@ -281,12 +281,12 @@ Pattern: `E:\Framework-V\docs\ARCHITECTURE.md` §6 and `fv-core/src/server/event
   a dropped player fail with `dropped`.
 - **Server → server** never uses events; it uses typed exports through the SDK.
 - **Built (Phase 1):** transport, envelopes, session resolution, size and token-bucket limits, schema checks, server
-  correlation ids, server → client calls with `timeout` / `dropped`, timed actions, `openv:ping` (see
+  correlation ids, server → client calls with `timeout` / `dropped`, timed actions, `ping` (see
   `docs/reference/rpc.md`). Per-call RBAC, `security_telemetry` and escalation land with their slices.
 - **Server-checked clocks:** `ctx.startTimedAction(key, durationMs)` / `ctx.completeTimedAction(key)` returns
   `too_early` if the server-side duration has not elapsed.
 - **Built (Phase 1):** transport, envelopes, session resolution, size and token-bucket limits, schema checks, server
-  correlation ids, server → client calls with `timeout` / `dropped`, timed actions, `openv:ping` (see
+  correlation ids, server → client calls with `timeout` / `dropped`, timed actions, `ping` (see
   `docs/reference/rpc.md`). Per-call RBAC, `security_telemetry` and escalation land with their slices.
 
 ---
@@ -320,7 +320,7 @@ Pattern: `E:\Framework-V\docs\ARCHITECTURE.md` §6 and `fv-core/src/server/event
 
 ## 9. Diagnostics
 
-### 9.1 `openv:doctor` (server console; also runs at boot)
+### 9.1 `doctor` (server console; also runs at boot)
 
 Prints one line per check as `PASS` / `WARN` / `FAIL`, each non-PASS followed by a `FIX:` line. Initial checks:
 
@@ -338,9 +338,9 @@ Prints one line per check as `PASS` / `WARN` / `FAIL`, each non-PASS followed by
 | RBAC | at least one owner role member; no orphaned overrides |
 | Telemetry | buffer healthy; dropped-event count |
 
-`openv:doctor --json` prints the same report as JSON for tools. Phase 1 runs it from the server console only; usage and current checks: `docs/reference/commands.md`.
+`doctor --json` prints the same report as JSON for tools. Phase 1 runs it from the server console only; usage and current checks: `docs/reference/commands.md`.
 
-### 9.2 `openv:support-bundle`
+### 9.2 `support-bundle`
 
 Produces one redacted JSON document: OpenV and resource versions, FXServer build, doctor report, adapter health, last
 N errors and `security_telemetry` events, migration state, config record versions (not payloads unless

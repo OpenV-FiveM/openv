@@ -8,7 +8,7 @@ sidebar:
 # Roadmap
 
 A phase unlocks only when **every** exit criterion of the previous phase is met **and** the owner confirms it.
-Each phase ends with a server that boots cleanly and passes `openv:doctor`.
+Each phase ends with a server that boots cleanly and passes `doctor`.
 
 ## Gate S0 — Architecture sign-off (signed off 2026-12-10)
 
@@ -40,7 +40,7 @@ Each phase ends with a server that boots cleanly and passes `openv:doctor`.
    - Spatial registry (geometry, server checks, client mirror without UI).
    - Config record engine (draft/publish/rollback) driven by console commands.
    - Telemetry (four streams, ring buffer, batched sink) and `/bug`.
-   - `openv:doctor`, `openv:support-bundle`, `openv:ledger-verify`.
+   - `doctor`, `support-bundle`, `openv:ledger-verify`.
 5. `openv-devtest`: console/F8 commands exercising each subsystem.
 6. `framework/apps/docs` building `docs/`; `docs:gen` and `docs:check`; reference pages for everything above;
    `docs/reference/fxserver-apis.md` covering every native used.
@@ -49,7 +49,7 @@ Each phase ends with a server that boots cleanly and passes `openv:doctor`.
 - [ ] `pnpm check`, `pnpm test`, `pnpm build`, `pnpm docs:build` pass in CI.
 - [ ] Domain engines have unit tests: ledger (balance, overdraft, idempotent replay, tax rounding, reversal), RBAC
       (precedence, wildcards, expiry), rate limiter, spatial geometry, config publish/rollback, migration ordering.
-- [ ] On a clean MariaDB, the server boots, migrations apply, and `openv:doctor` is all PASS.
+- [ ] On a clean MariaDB, the server boots, migrations apply, and `doctor` is all PASS.
 - [ ] In game via devtest: RPC round trip; invalid payload rejected and logged; rate limit triggers; forbidden node
       rejected; client state-bag write reverted and logged; ledger transfer with tax visible end-to-end by one
       `correlationId`; DB stopped → transfers fail fast with `db_unavailable`, recovery after restart; resource

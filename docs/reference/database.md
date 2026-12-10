@@ -52,7 +52,7 @@ logged.** All tuning convars are listed in the [Convars Reference](/reference/co
 - On start, `openv-core` creates `ov_schema_migrations`, then applies the files that are not yet recorded, in order,
   one statement at a time. Each file is recorded with the SHA-256 of its contents (line endings normalised to LF).
   Resources migrate one at a time.
-- **Forward only.** The runner stops the resource and `openv:doctor` reports FAIL when:
+- **Forward only.** The runner stops the resource and `doctor` reports FAIL when:
   - an applied file's checksum changed (`checksum_drift`): add a new migration instead of editing one;
   - an applied file is no longer shipped (`unknown_applied`);
   - a new file sorts before one that is already applied (`out_of_order`): renumber it.

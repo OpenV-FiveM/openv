@@ -107,7 +107,7 @@ Rules:
    runtime.
 3. `pnpm server` removes `NODE_OPTIONS`, `NODE_PATH`, `TSX_*`, `npm_*` and `PNPM_*` from FXServer's environment
    (source: `E:\Framework-V\framework\tooling\src\server.ts`, `serverEnv()`).
-4. `openv:doctor` reports a FAIL if it detects a `package.json` above the resources folder (exact detection API to be
+4. `doctor` reports a FAIL if it detects a `package.json` above the resources folder (exact detection API to be
    verified in Phase 1, see §8).
 
 ## 3. Toolchain
@@ -268,7 +268,7 @@ All SQL goes through `openv-core`'s `DbAdapter`, never through `exports.oxmysql`
 - **Contract tests (CI):** every contract schema round-trips sample payloads; names are unique; every permission node
   has a risk tier and a docs entry.
 - **Integration (local, Phase 1):** `pnpm server` with a local MariaDB; `openv-devtest` console commands drive each
-  subsystem; `openv:doctor` must be all PASS.
+  subsystem; `doctor` must be all PASS.
 - **In-game (owner):** short numbered steps in each Task Gate.
 
 ## 8. Open items to verify in Phase 1

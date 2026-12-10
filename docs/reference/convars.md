@@ -1,6 +1,6 @@
 ---
 title: Convars Reference
-description: Every server.cfg setting OpenV reads, its default, and the network-security convars openv:doctor expects.
+description: Every server.cfg setting OpenV reads, its default, and the network-security convars doctor expects.
 ---
 
 # Convars Reference
@@ -39,7 +39,7 @@ They are read when `openv-core` starts; restart it after changing one.
 | :--- | :--- |
 | `mysql_connection_string` | Read by `oxmysql`. Never share it or paste it into a bug report. |
 
-## Network security (checked by `openv:doctor`)
+## Network security (checked by `doctor`)
 
 The doctor WARNs if any of these differ (`1`/`true` and `0`/`false` are treated alike). They make the server, not
 clients, the authority over state bags, entities and sounds.

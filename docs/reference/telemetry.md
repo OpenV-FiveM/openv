@@ -38,7 +38,7 @@ between.
 ## If the database is down
 
 Events and log lines wait in memory and are written once the database is back. A failed batch is put back in order.
-Only beyond 50 000 waiting events (5 000 log lines) are the oldest dropped, and `openv:doctor` reports how many
+Only beyond 50 000 waiting events (5 000 log lines) are the oldest dropped, and `doctor` reports how many
 (`telemetry.storage` FAIL). Entries still waiting when `openv-core` stops are flushed once, best effort.
 
 ## Players' script errors

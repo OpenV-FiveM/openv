@@ -56,7 +56,7 @@ failure: it comes back as a successful reply carrying a `Result`.
 | Name | Direction | Purpose |
 | :--- | :--- | :--- |
 | `kernel:ping` | client → server | returns the caller's session id, account id and server time |
-| `kernel:probe` | server → client | answers `null`; used by `openv:ping <source>` |
+| `kernel:probe` | server → client | answers `null`; used by `ping <source>` |
 
 ## Not built yet
 

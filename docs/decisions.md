@@ -14,6 +14,10 @@ None.
 
 ## 2026-12-10
 
+- **Command names (owner):** "stop adding openv: ov: before commands". Console and F8 commands are plain verbs:
+  `doctor`, `sessions`, `ping`, `state` (planned `support-bundle`). AGENTS.md §7 updated. State keys still carry
+  their module (`jobs:current`) so each key has one owner; examples no longer use `ov:`.
+
 - **State guard (accepted by owner after in-game test):** keys `<module>:<name>` camelCase, values at most 4 096 JSON characters; a
   second writer is refused (Framework-V only warned); global state is not watched because only the server can write
   it; events `state:reverted` and `state:refused` go to `security_telemetry` and the Discord security channel;

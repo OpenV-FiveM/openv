@@ -1,4 +1,4 @@
-/** One line of `openv:doctor` (docs/02-core-kernel-spec.md §9.1). Every non-PASS check carries a `fix`. */
+/** One line of `doctor` (docs/02-core-kernel-spec.md §9.1). Every non-PASS check carries a `fix`. */
 export type DoctorStatus = 'PASS' | 'WARN' | 'FAIL';
 
 export interface DoctorCheck {
@@ -19,10 +19,10 @@ export interface DoctorReport {
 
 /** Server console commands owned by openv-core. Documented in docs/reference/commands.md. */
 export const KERNEL_COMMANDS = {
-  doctor: 'openv:doctor',
-  sessions: 'openv:sessions',
-  /** Server console: `openv:ping <source>` calls that player. Client F8: `openv:ping [count]` calls the server. */
-  ping: 'openv:ping',
-  /** `openv:state <source> [key value]`: shows a player's guarded state, or sets a key for testing. */
-  state: 'openv:state',
+  doctor: 'doctor',
+  sessions: 'sessions',
+  /** Server console: `ping <source>` calls that player. Client F8: `ping [count]` calls the server. */
+  ping: 'ping',
+  /** `state <source> [key value]`: shows a player's guarded state, or sets a key for testing. */
+  state: 'state',
 } as const;

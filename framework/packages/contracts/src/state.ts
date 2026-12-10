@@ -1,4 +1,4 @@
-/** `<module>:<name>` camelCase, e.g. `ov:job`, `police:onDuty`. Granular values only, never big JSON blobs. */
+/** `<module>:<name>` camelCase, e.g. `jobs:current`, `police:onDuty`. Granular values only, never big JSON blobs. */
 export const STATE_KEY_PATTERN = /^[a-z][a-zA-Z0-9]*:[a-z][a-zA-Z0-9]*$/;
 
 /** Largest value (as JSON) a state key may hold. */

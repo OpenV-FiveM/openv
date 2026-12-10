@@ -20,8 +20,8 @@ framework a server owner can trust with real money-like economies and real staff
   a Control Plane with `Draft → Publish` and one-click rollback.
 - **Safe by default.** The client is a display and an input device. The server validates, authorises, rate-limits,
   times and records everything.
-- **Diagnosable.** `openv:doctor` tells an owner exactly what is wrong with their setup and how to fix it;
-  `openv:support-bundle` gives maintainers a redacted snapshot instead of guesswork.
+- **Diagnosable.** `doctor` tells an owner exactly what is wrong with their setup and how to fix it;
+  `support-bundle` gives maintainers a redacted snapshot instead of guesswork.
 - **Documented in public.** The `docs/` folder is the website. A change that alters public behaviour ships its docs
   in the same commit.
 
@@ -68,7 +68,7 @@ framework a server owner can trust with real money-like economies and real staff
 
 ## 3. Core invariants
 
-These are enforced by code review, lint, the manifest generator, `pnpm check` and `openv:doctor`.
+These are enforced by code review, lint, the manifest generator, `pnpm check` and `doctor`.
 
 ### 3.1 Server authority, zero client trust
 Clients send **intents** (`"I want to buy item X at shop Y"`), never outcomes. At the boundary the server:
@@ -86,7 +86,7 @@ completion before the authoritative duration has elapsed.
   principal type)` and splits the gross into net + tax entries to the treasury in the same transaction. Callers
   never compute tax.
 - Money enters and leaves the economy only through explicit `system:mint` / `system:sink` accounts, so the whole
-  economy always reconciles (`openv:doctor` runs a trial balance).
+  economy always reconciles (`doctor` runs a trial balance).
 
 ### 3.3 Memory-first state, batched fail-fast persistence
 Hot state (sessions, characters, zones, config snapshots) lives in server memory. Dirty records flush in batches on
@@ -159,7 +159,7 @@ causes, so one id reconstructs an incident end to end. A per-player ring buffer 
 | Audit trail without causality; no request ids | `correlationId` generated at every boundary, propagated through every call, across four streams |
 | `oxmysql` calls without a per-query timeout or circuit breaker | Timeout-enforced adapter, circuit breaker, fail-fast `db_unavailable` |
 | Large NUI pages allowed in other resources (phone, MDT) | Exactly one NUI host, enforced by the build |
-| No boot diagnostics or support tooling | `openv:doctor`, `openv:support-bundle`, `/bug` snapshots |
+| No boot diagnostics or support tooling | `doctor`, `support-bundle`, `/bug` snapshots |
 | Docs are internal agent notes | `docs/` is a public website with a docs-in-the-same-commit rule |
 
 ### 4.2 From WHIPFX (operator UX and tooling ideas, re-implemented, never copied)
@@ -168,7 +168,7 @@ causes, so one id reconstructs an incident end to end. A per-player ring buffer 
 | :--- | :--- | :--- |
 | In-world creators (zone editor, door editor, garage wizard, room scan) | `whipfx.net/docs/building-in-game`, `/docs/guide-zones` | Control Plane gizmos that produce **drafts**, validated server-side |
 | In-game configurator overriding file defaults, checked as you type | `/docs/configuration` | Schema-driven config records; forms generated from `zod/mini` → JSON Schema |
-| Boot "WHIP setup" report with `FIX` lines, `whipsetup`, `whipsupport`, `whiperrors` | `/docs/running-whip`, `/docs/quickstart` | `openv:doctor` (PASS/WARN/FAIL + FIX), `openv:support-bundle` (redacted, structured) |
+| Boot "WHIP setup" report with `FIX` lines, `whipsetup`, `whipsupport`, `whiperrors` | `/docs/running-whip`, `/docs/quickstart` | `doctor` (PASS/WARN/FAIL + FIX), `support-bundle` (redacted, structured) |
 | CDN-first media with `get-whip-media.ps1/.sh` local sync | `/docs/guide-devtools#media-packs` | Configurable media base URL + `scripts/sync-media.*`, checksummed manifest |
 | txAdmin recipes split Legacy / Enhanced | `github.com/WHIPFX/txAdmin-recipe` | `recipes/openv-legacy.yaml`, `recipes/openv-enhanced.yaml` (Phase 4) |
 | `/whip` panel with live monitor of secure calls and refusals | `/docs/guide-devtools` | Control Plane live view over `security_telemetry` |

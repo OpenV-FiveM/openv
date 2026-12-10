@@ -11,7 +11,7 @@ owning resource's own data.
 
 ## Rules
 
-- **Keys** look like `<module>:<name>` in camelCase, e.g. `ov:job`, `police:onDuty` (`invalid_key` otherwise).
+- **Keys** look like `<module>:<name>` in camelCase, e.g. `jobs:current`, `police:onDuty` (`invalid_key` otherwise).
 - **Values** are small: at most 4 096 characters as JSON (`too_large`). Never store big JSON blobs.
 - **One writer per key.** The first resource to write a key owns it. Another resource writing it is refused
   (`not_owner`), logged, and recorded as `state:refused`. When the owner stops, the key can be claimed again.
@@ -25,7 +25,7 @@ every key it has written: a value the server didn't write is put back on the nex
 session ([Telemetry Reference](/reference/telemetry/)). Global state can only be written by the server, so it needs no
 watcher.
 
-Set `sv_stateBagStrictMode true` as well (`openv:doctor` checks it): it blocks most client writes before they reach
+Set `sv_stateBagStrictMode true` as well (`doctor` checks it): it blocks most client writes before they reach
 the guard.
 
 ## Cleanup
