@@ -262,3 +262,13 @@ bugs <number>             one report with its full snapshot
 ```
 
 Each report carries the `correlationId` of the call; `events <correlationId>` shows what was recorded with it.
+
+## `example` (`openv-example`, the sample module)
+
+```text
+example [note]                            F8: calls example:greet through @openv/sdk-client
+example pay <from> <to> <amount>          console: a ledger transfer through @openv/sdk-server
+```
+
+`example pay` moves money as `resource:openv-example` (tax applies as for anyone). Paying from the mint or sink
+account is refused with `forbidden_category`: modules cannot create or destroy money.

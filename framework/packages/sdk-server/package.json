@@ -1,0 +1,16 @@
+{
+  "name": "@openv/sdk-server",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@openv/contracts": "workspace:*",
+    "@openv/shared": "workspace:*",
+    "zod": "^4.1.12"
+  }
+}

@@ -55,6 +55,7 @@ This repo is the **hub**: documentation, build tooling, shared contracts, and ev
 | :--- | :--- |
 | `openv` (this repo) | Docs, tooling, `@openv/contracts`, `@openv/shared`, `server-data/` examples |
 | [`openv-core`](https://github.com/OpenV-FiveM/openv-core) | The kernel resource |
+| [`openv-example`](https://github.com/OpenV-FiveM/openv-example) | The sample module, built only on the SDK |
 | [`openv-devtest`](https://github.com/OpenV-FiveM/openv-devtest) | Development only: plays a cheating client to prove the kernel refuses it |
 
 ```sh

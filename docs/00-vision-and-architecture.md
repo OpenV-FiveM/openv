@@ -102,7 +102,7 @@ timeout-enforced adapter with a circuit breaker; when the database is unhealthy,
 
 ### 3.4 Unified principals and a central spatial graph
 Every owner or actor is a `PrincipalId` string `<type>:<id>` (`character:42`, `society:12`, `government:state`,
-`vehicle:7`, `property:3`, `system:mint`). Ownership, accounts, permissions and telemetry all reference principals,
+`vehicle:7`, `property:3`, `system:mint`, and `resource:openv-gov` for a module acting through the SDK). Ownership, accounts, permissions and telemetry all reference principals,
 so one vocabulary covers players, companies, the state and the world. All zones (box, sphere, polygon) are config
 records in one **spatial registry** in `openv-core`; the server is authoritative for "is X inside Y", clients mirror
 zones only for UX.

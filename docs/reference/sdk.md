@@ -1,0 +1,77 @@
+---
+title: SDK Reference
+description: How modules talk to openv-core through @openv/sdk-server and @openv/sdk-client, and every kernel export behind them.
+---
+
+# SDK Reference
+
+> **Status:** Phase 2, in progress. Slice 1 (below) is the first part; hooks, the scheduler, routing buckets and
+> module migrations follow in slice 1b.
+
+Modules never import `openv-core` and never call its exports by hand. They use two packages:
+
+- `@openv/sdk-server` in a resource's `src/server/`,
+- `@openv/sdk-client` in a resource's `src/client/`.
+
+Both are thin typed wrappers over **kernel exports**: functions `openv-core` registers with FXServer's `exports`
+(`src/server/api/` and `src/client/api/`). `openv-core`'s own code uses its runtime directly.
+
+The sample module `openv-example` (`resources/[modules]/openv-example`) is built only on the SDK: an RPC with
+server-resolved identity, zones, a guarded state key, telemetry and ledger transfers. Its commands are in the
+[Console Commands Reference](/reference/commands/).
+
+## How a call crosses resources
+
+Pattern: Framework-V `fv-core/src/server/api/install.ts` and `packages/core-server/src/core.ts`.
+
+- `openv-core` registers every function in the export surface with `exports(name, fn)`. Each call is tagged with
+  the calling resource (`GetInvokingResource()`), so everything a module registers (RPC handlers, event
+  handlers, state keys) is released when that module stops.
+- Export arguments are serialised between resources, so only plain data and functions cross. Zod schemas don't, and
+  they don't need to: every RPC, event, permission node and telemetry name lives in `@openv/contracts`, which
+  `openv-core` bundles too. A module passes a **name**; the kernel finds the definition, checks the rate limit and
+  permission, and validates input and output with its own copy of the schema.
+- An error thrown in a module's handler loses its message on the way back to `openv-core`, so the SDK catches it,
+  logs it in the module (with the module's name) and returns a failure the kernel turns into `handler_error`.
+- A module whose names are not in `@openv/contracts` cannot register them: the call returns `unknown_name`.
+- Restarting `openv-core` makes FXServer stop every resource that depends on it, and it does not start them again
+  (seen on this server, 2026-12-10). Start them again with `ensure <name>` (or `ensure [modules]`). While the kernel
+  is down, SDK log lines go to the module's console.
+
+## Server SDK (`@openv/sdk-server`)
+
+| Area | Functions | Kernel exports |
+| :--- | :--- | :--- |
+| RPC | `Rpc.register(def, handler)`, `Rpc.on(def, handler)`, `Rpc.call(def, source, input)`, `Rpc.emit(def, source, payload)` | `rpcRegister`, `rpcOn`, `rpcCall`, `rpcEmit` |
+| Timed actions | `ctx.startTimedAction(key, ms)`, `ctx.completeTimedAction(key)` inside a handler | `rpcStartTimedAction`, `rpcCompleteTimedAction` |
+| Permissions | `Permissions.has(source, node)` | `permHas` |
+| Ledger | `Ledger.transfer(request)`, `Ledger.reverse(request)`, `Ledger.openAccount(owner, kind)`, `Ledger.accounts(owner)` | `ledgerTransfer`, `ledgerReverse`, `ledgerOpenAccount`, `ledgerAccounts` |
+| Config | `Config.published(namespace)` | `configPublished` |
+| Zones | `Zones.ofPlayer(source)`, `Zones.contains(source, id)`, `Zones.at(point, bucket)` | `zonesOfPlayer`, `zonesContain`, `zonesAt` |
+| State | `State.player(source, key, value)`, `State.entity(entity, key, value)`, `State.global(key, value)` | `stateSet` |
+| Telemetry | `Telemetry.record(name, input)` | `telemetryRecord` |
+| Logs | `createLogger(scope)` | `logWrite` |
+
+Rules the kernel enforces on module calls:
+
+- **Ledger:** the module is the `actor` (`resource:<name>`); the kernel generates the `correlationId` and the
+  idempotency key unless the module passes its own idempotency key (for retries). `mint` and `sink` categories are
+  refused from modules (`forbidden_category`).
+- **State:** a key is owned by the first resource that writes it; another resource writing it gets `not_owner`.
+- **Telemetry:** the name must be in `TELEMETRY_EVENTS`; the stream comes from the contract, not the caller.
+
+## Client SDK (`@openv/sdk-client`)
+
+| Area | Functions | Kernel exports |
+| :--- | :--- | :--- |
+| RPC | `Rpc.call(def, input)`, `Rpc.emit(def, payload)`, `Rpc.register(def, handler)` (server → client), `Rpc.on(def, handler)` | `rpcCall`, `rpcEmit`, `rpcRegister`, `rpcOn` |
+| Zones | `Zones.inside()`, `Zones.contains(id)` | `zonesInside`, `zonesContain` |
+| State | `State.player(key)`, `State.global(key)` (read only: only the server writes) | none (FXServer state bags) |
+
+## Module rules
+
+- A module imports `@openv/sdk-server` / `@openv/sdk-client`, `@openv/contracts` and `@openv/shared` only.
+  `pnpm check` fails on any import that reaches into another resource (`invariants: module-imports`).
+- A module's names (RPCs, events, permission nodes, telemetry events, config namespaces) are added to
+  `@openv/contracts` in the same change, and documented like the kernel's.
+- `pnpm new <name> --group modules` scaffolds a module with the SDK already wired.

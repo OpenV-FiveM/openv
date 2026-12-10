@@ -22,6 +22,7 @@ export const TELEMETRY_EVENTS = {
   'command:used': 'world_activity',
   'diagnostics:bundleCreated': 'world_activity',
   'diagnostics:bugReported': 'world_activity',
+  'example:greeted': 'world_activity',
   'session:started': 'world_activity',
   'session:ended': 'world_activity',
   'rpc:rejected': 'security_telemetry',

@@ -136,7 +136,7 @@ Requirements: Node 22 or newer, and pnpm (the version pinned in `framework/packa
 | `pnpm build [name…]` | Bundle resources into `../server-data/resources/<group>/<name>` and generate manifests |
 | `pnpm build:prod` | Minified build without source maps |
 | `pnpm dev [name…]` | Rebuild on change; `ensure <name>` in the server console to reload |
-| `pnpm new openv-<name> --group core\|dev` | Scaffold a resource from the template, then run `pnpm install`. (`modules` arrive with the SDK in Phase 2; `ui` is `openv-ui`'s alone) |
+| `pnpm new openv-<name> --group core\|dev\|modules` | Scaffold a resource from the template, then run `pnpm install`. `modules` get the SDK template (`tooling/templates/module`) and the `module-imports` check |
 | `pnpm server:deps [--force]` | Download `oxmysql` and cfx default resources (`ox_lib` only if ever adopted, see §3) |
 | `pnpm server` | Start FXServer from `server-data` (`FXSERVER_DIR` in `framework/.env`), forwarding console input. Downloads missing `server:deps` first, so `pnpm build` then `pnpm server` is the whole local loop |
 | `pnpm check` | `lint`, `format:check`, `typecheck`, `check:invariants`, `docs:check` |

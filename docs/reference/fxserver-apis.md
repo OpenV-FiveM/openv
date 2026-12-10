@@ -32,6 +32,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `LoadResourceFile` | `resources/[core]/fv-core/src/server/db/services/migrations.ts` |
 | `GetCurrentResourceName` | `packages/core-server/src/lifecycle.ts` (`onThisResourceStop`) |
 | `GetInvokingResource` | `resources/[core]/fv-core/src/server/api/install.ts` |
+| `exports(name, fn)` (register a server export), `exports['<resource>'].<name>(…)` (call another resource's export; plain data and functions cross, errors lose their message) | `resources/[core]/fv-core/src/server/api/install.ts`; `packages/core-server/src/core.ts`; `packages/core-server/src/hooks.ts` (function references as arguments) |
 | `fetch` (Node 22 global, Discord webhooks only) | `resources/[core]/fv-core/src/server/logger/services/discord.ts` |
 | `GetResourceMetadata`, `GetNumResources`, `GetResourceByFindIndex` | `resources/[domains]/fv-admin/src/server/admin/controllers/developer.ts` |
 | `GetResourceState` | `resources/[dev]/fv-devtest/src/server/inventory/index.ts` |
@@ -51,9 +52,9 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `emitNet`, `TriggerLatentServerEvent` | `resources/[core]/fv-core/src/client/events/services/transport.ts` (**`openv-core` RPC module only**) |
 | `RegisterCommand` | `resources/[core]/fv-core/src/client/keybinds/managers/registry.ts` |
 | `GetConvar` | `resources/[core]/fv-core/src/client/presence/index.ts` |
-| `GetInvokingResource`, `GetCurrentResourceName` | `resources/[core]/fv-core/src/client/api/install.ts` |
+| `GetInvokingResource`, `GetCurrentResourceName`, `exports(name, fn)` (client) | `resources/[core]/fv-core/src/client/api/install.ts` |
 | `PlayerPedId`, `GetEntityCoords(entity, alive)` | `packages/core-client/src/zones.ts` (`playerPosition`) |
-| `LocalPlayer.state[key]`, `LocalPlayer.state.set(key, value, replicated)` (client) | `packages/core-client/src/state.ts`; `resources/[dev]/fv-devtest/src/client/state/controllers/commands.ts` (used by `openv-devtest` to forge writes) |
+| `LocalPlayer.state[key]`, `LocalPlayer.state.set(key, value, replicated)`, `GlobalState[key]` (client, read) | `packages/core-client/src/state.ts` (incl. `GlobalState`, line 90); `resources/[dev]/fv-devtest/src/client/state/controllers/commands.ts` (used by `openv-devtest` to forge writes) |
 | `GetGameTimer` | `resources/[core]/fv-core/src/client/characters/services/view.ts` (UX timing only; never authoritative) |
 | `setTick`, `clearTick` | `resources/[core]/fv-core/src/client/zones/managers/registry.ts` (only inside managed threads) |
 

@@ -9,6 +9,23 @@ description: Every RPC in @openv/contracts with its exact input and output shape
 
 Every RPC declared in `@openv/contracts`. Direction and meaning: [RPC Reference](/reference/rpc/).
 
+## `example:greet`
+
+- Rate limit (per session, when a client calls): 10/s, burst 10 (default)
+
+```ts
+input: {
+  note?: string;
+}
+
+output: {
+  principal: string;
+  zones: string[];
+  greetings: number;
+  serverTime: number;
+}
+```
+
 ## `kernel:permissionProbe`
 
 - Rate limit (per session, when a client calls): 10/s, burst 10 (default)

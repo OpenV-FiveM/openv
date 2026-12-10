@@ -53,6 +53,54 @@ const PURE_IMPORTS = [
   /^zod\/v4\/core$/,
 ];
 
+const MODULE_IMPORTS = [
+  /^@openv\/sdk-(server|client)(\/|$)/,
+  /^@openv\/contracts(\/|$)/,
+  /^@openv\/shared(\/|$)/,
+  /^zod\/mini$/,
+  /^node:/,
+];
+const MODULE_ROOT = /^(resources\/\[modules\]\/[^/]+\/)/;
+const CORE_EXPORTS = /\bexports\s*(?:\[\s*['"`]openv-core['"`]\s*\]|\.openv)/g;
+
+/** A module reaches the kernel through the SDK only (docs/reference/sdk.md). */
+function moduleImports(file: RelPath, content: string): Violation[] {
+  const root = MODULE_ROOT.exec(file)?.[1];
+  if (!root || !isCode(file) || file.endsWith('resource.config.ts')) return [];
+  const out: Violation[] = [];
+  const dir = file.slice(0, file.lastIndexOf('/') + 1);
+  for (const m of content.matchAll(IMPORT_SPECIFIER)) {
+    const spec = m[2]!;
+    if (spec === 'vitest' && file.endsWith('.test.ts')) continue;
+    const local = spec.startsWith('.') && normalise(dir + spec).startsWith(root);
+    if (!local && !MODULE_IMPORTS.some((allowed) => allowed.test(spec)))
+      out.push({
+        rule: 'module-imports',
+        file,
+        line: lineOf(content, m.index),
+        message: `a module may import only the SDK, contracts, shared and its own files, not "${spec}"`,
+      });
+  }
+  for (const m of content.matchAll(CORE_EXPORTS))
+    out.push({
+      rule: 'module-imports',
+      file,
+      line: lineOf(content, m.index),
+      message: 'call openv-core through @openv/sdk-server / @openv/sdk-client, not its exports',
+    });
+  return out;
+}
+
+/** Resolves `.` and `..` segments of a forward-slash path. */
+function normalise(rel: string): string {
+  const parts: string[] = [];
+  for (const part of rel.split('/')) {
+    if (part === '..') parts.pop();
+    else if (part !== '.') parts.push(part);
+  }
+  return parts.join('/');
+}
+
 const lineOf = (content: string, index: number) => content.slice(0, index).split('\n').length;
 
 /** Blanks comments (keeping newlines and offsets) so documentation can name banned APIs. Code files only. */
@@ -120,6 +168,8 @@ export function checkFile(file: RelPath, raw: string, owners: Map<string, string
       () => 'backdrop-filter is broken in NUI',
     ),
   );
+
+  out.push(...moduleImports(file, content));
 
   if (isCode(file) && isPure(file)) {
     for (const m of content.matchAll(IMPORT_SPECIFIER)) {

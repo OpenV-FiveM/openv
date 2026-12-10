@@ -1,0 +1,62 @@
+import type {
+  LedgerAccount,
+  ModuleReversal,
+  ModuleTelemetry,
+  ModuleTransfer,
+  ModuleTransferFailure,
+  Result,
+  StateFailure,
+  TelemetryEventName,
+  TelemetryFailure,
+  TransferFailure,
+  TransferReceipt,
+  Vec3,
+  ConfigFailure,
+} from '@openv/contracts';
+import { core } from './core.ts';
+
+export const Permissions = {
+  /** The player's live permissions (roles and overrides); always false for a player without a session. */
+  has: (source: number, node: string): Promise<boolean> => core().permHas(source, node),
+};
+
+/** Money only moves through here. This resource is the actor; mint and sink are refused. */
+export const Ledger = {
+  transfer: (request: ModuleTransfer): Promise<Result<TransferReceipt, ModuleTransferFailure>> =>
+    core().ledgerTransfer(request),
+  reverse: (request: ModuleReversal): Promise<Result<TransferReceipt, TransferFailure>> =>
+    core().ledgerReverse(request),
+  openAccount: (owner: string, kind: string): Promise<Result<LedgerAccount, string>> =>
+    core().ledgerOpenAccount(owner, kind),
+  accounts: (owner: string): Promise<Result<LedgerAccount[], string>> => core().ledgerAccounts(owner),
+};
+
+export const Config = {
+  /** Published values with defaults merged in. */
+  published<T = unknown>(namespace: string): Result<Map<string, T>, ConfigFailure> {
+    const values = core().configPublished(namespace);
+    return values.ok ? { ok: true, value: new Map(values.value as [string, T][]) } : values;
+  },
+};
+
+export const Zones = {
+  ofPlayer: (source: number): string[] => core().zonesOfPlayer(source),
+  contains: (source: number, id: string): boolean => core().zonesContain(source, id),
+  at: (point: Vec3, bucket: number): string[] => core().zonesAt(point, bucket),
+};
+
+/** Server-only writes; the first resource to write a key owns it. */
+export const State = {
+  player: (source: number, key: string, value: unknown): Result<true, StateFailure> =>
+    core().stateSet({ kind: 'player', source }, key, value),
+  entity: (entity: number, key: string, value: unknown): Result<true, StateFailure> =>
+    core().stateSet({ kind: 'entity', entity }, key, value),
+  global: (key: string, value: unknown): Result<true, StateFailure> =>
+    core().stateSet({ kind: 'global' }, key, value),
+};
+
+export const Telemetry = {
+  /** The name must be in TELEMETRY_EVENTS; its stream comes from the contract. */
+  record: (name: TelemetryEventName, input: ModuleTelemetry = {}): Result<true, TelemetryFailure> =>
+    core().telemetryRecord(name, input),
+};

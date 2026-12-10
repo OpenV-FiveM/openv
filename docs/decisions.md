@@ -14,6 +14,12 @@ None.
 
 ## 2026-12-10
 
+- **SDK slice 1 design:** modules reach `openv-core` only through kernel exports wrapped by `@openv/sdk-server` /
+  `@openv/sdk-client` (pattern: Framework-V `fv-core/src/server/api/install.ts`). Modules pass names; the kernel
+  keeps the schemas because every name lives in `@openv/contracts`. New principal type `resource:<name>` for
+  modules acting through the SDK. Module ledger calls may not use mint/sink categories or the system mint/sink
+  accounts (`forbidden_category`). `pnpm check` enforces `module-imports`. Sample module `openv-example`.
+
 - **Phase 2 choices (owner):** phone numbers belong to `openv-phone` (Phase 6), not the character table; character
   gender is male / female; keybinds keep the old server's ids (`primary_action`, `secondary_action`,
   `cancel_action`, …) so players' saved rebinds carry over; build order is SDK first (kernel exports,

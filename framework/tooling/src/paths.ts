@@ -8,6 +8,7 @@ export const DOCS_DIR = path.join(REPO_ROOT, 'docs');
 export const RESOURCES_DIR = path.join(ROOT, 'resources');
 export const PACKAGES_DIR = path.join(ROOT, 'packages');
 export const TEMPLATE_DIR = path.join(ROOT, 'tooling', 'templates', 'resource');
+export const MODULE_TEMPLATE_DIR = path.join(ROOT, 'tooling', 'templates', 'module');
 
 // server-data must stay outside the workspace: FXServer's Node permission model makes any package.json or
 // node_modules above a resource fatal or leaky for that resource (docs/01-workspace-and-tooling.md §2).

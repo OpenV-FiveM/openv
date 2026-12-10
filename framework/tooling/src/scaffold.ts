@@ -1,12 +1,11 @@
 import { existsSync } from 'node:fs';
 import { cp, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { RESOURCES_DIR, TEMPLATE_DIR } from './paths.ts';
+import { MODULE_TEMPLATE_DIR, RESOURCES_DIR, TEMPLATE_DIR } from './paths.ts';
 import { RESOURCE_NAME } from './resources.ts';
 
-// Phase 1 scaffolds kernel-side and dev resources only; `ui` belongs to openv-ui (Phase 3) and `modules` need the
-// SDK (Phase 2).
-const SCAFFOLD_GROUPS = ['core', 'dev'];
+// `ui` belongs to openv-ui (Phase 3). Modules get the SDK template (docs/reference/sdk.md).
+const SCAFFOLD_GROUPS = ['core', 'dev', 'modules'];
 
 export async function scaffoldResource(name: string, group: string): Promise<string> {
   if (!RESOURCE_NAME.test(name)) throw new Error(`Resource names must look like openv-<name>; got "${name}"`);
@@ -16,7 +15,7 @@ export async function scaffoldResource(name: string, group: string): Promise<str
   const target = path.join(RESOURCES_DIR, `[${group}]`, name);
   if (existsSync(target)) throw new Error(`${path.relative(process.cwd(), target)} already exists`);
 
-  await cp(TEMPLATE_DIR, target, { recursive: true });
+  await cp(group === 'modules' ? MODULE_TEMPLATE_DIR : TEMPLATE_DIR, target, { recursive: true });
   await replaceInTree(target, '__NAME__', name);
   return target;
 }

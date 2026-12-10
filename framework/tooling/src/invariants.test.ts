@@ -124,3 +124,25 @@ describe('moodboard-private', () => {
     expect(checkMoodboard(['design/moodboard/hud.png']).map((v) => v.rule)).toEqual(['moodboard-private']);
   });
 });
+
+describe('module-imports', () => {
+  const file = 'resources/[modules]/openv-example/src/server/example/controllers/a.ts';
+  const rule = (content: string) =>
+    checkFile(file, content, new Map()).filter((v) => v.rule === 'module-imports');
+
+  it('allows the SDK, contracts, shared and local files', () => {
+    expect(
+      rule(
+        "import { Rpc } from '@openv/sdk-server';\nimport { z } from 'zod/mini';\nimport { x } from '../services/b.ts';\nimport { y } from '../../../shared/c.ts';",
+      ),
+    ).toEqual([]);
+  });
+
+  it('refuses kernel imports, other resources and raw exports', () => {
+    expect(
+      rule("import { kernel } from '../../../../../[core]/openv-core/src/runtime/kernel.ts';"),
+    ).toHaveLength(1);
+    expect(rule("import x from 'lodash';")).toHaveLength(1);
+    expect(rule("exports['openv-core'].ledgerTransfer({});")).toHaveLength(1);
+  });
+});

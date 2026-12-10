@@ -60,6 +60,7 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `kernel:probe` | server → client | answers `null`; used by `ping <source>` |
 | `kernel:permissionProbe` | client → server | answers `{ allowed: true }` only to holders of `system.kernel.diagnostics.probe` |
 | `kernel:reportBug` | client → server | `bug <text>` in F8: stores a snapshot in `ov_bug_reports`, answers `{ id }`; 1 per minute, burst 3 |
+| `example:greet` | client → server | `openv-example`: answers the caller's principal, the zones the server sees them in and a greeting count ([SDK](/reference/sdk/)) |
 | `spatial:zones` | client → server | one page (100) of enabled zones; 20/s, burst 40 ([Zones](/reference/spatial/)) |
 | `spatial:zoneChanged` (event) | server → client | one zone published, changed or removed (`zone: null`) |
 | `kernel:clientError` (event) | client → server | a player's script error, logged at `error` (Discord `error` channel in production); 5 per minute, burst 5 |

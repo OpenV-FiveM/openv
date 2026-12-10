@@ -23,6 +23,8 @@ export const PRINCIPAL_TYPES = [
   'vehicle',
   'property',
   'system',
+  /** A resource acting on its own behalf through the SDK, e.g. `resource:openv-gov`. */
+  'resource',
 ] as const;
 export type PrincipalType = (typeof PRINCIPAL_TYPES)[number];
 
@@ -30,7 +32,7 @@ export type PrincipalType = (typeof PRINCIPAL_TYPES)[number];
 export type PrincipalId = `${PrincipalType}:${string}`;
 
 export const PRINCIPAL_PATTERN =
-  /^(account|character|society|government|vehicle|property|system):[a-z0-9_-]{1,64}$/;
+  /^(account|character|society|government|vehicle|property|system|resource):[a-z0-9_-]{1,64}$/;
 
 export const principalIdSchema = z.string().check(z.regex(PRINCIPAL_PATTERN));
 export const ulidSchema = z.string().check(z.regex(ULID_PATTERN));

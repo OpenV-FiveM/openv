@@ -17,6 +17,7 @@ What each event records: [Telemetry Reference](/reference/telemetry/).
 | `config:published` | `config_audit` |
 | `diagnostics:bugReported` | `world_activity` |
 | `diagnostics:bundleCreated` | `world_activity` |
+| `example:greeted` | `world_activity` |
 | `ledger:accountOpened` | `ledger` |
 | `ledger:taxed` | `ledger` |
 | `ledger:transferred` | `ledger` |

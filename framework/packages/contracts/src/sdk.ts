@@ -1,0 +1,147 @@
+import type { AccountId, CharacterId, CorrelationId, PrincipalId, SessionId } from './ids.ts';
+import type {
+  LedgerAccount,
+  LedgerAccountId,
+  LedgerTransactionId,
+  TransactionCategory,
+  TransferFailure,
+  TransferReceipt,
+} from './ledger.ts';
+import type { MinorUnits } from './money.ts';
+import type { Result } from './result.ts';
+import type { CallResult } from './rpc.ts';
+import type { Vec3 } from './spatial.ts';
+import type { StateFailure, StateTarget } from './state.ts';
+import type { ConfigFailure } from './config.ts';
+import type { LogLevel, TelemetryEventName } from './telemetry.ts';
+
+/**
+ * The kernel export surface behind @openv/sdk-server and @openv/sdk-client (docs/reference/sdk.md). Only plain data
+ * and functions cross a resource boundary, so these types carry no schemas: modules pass names, and openv-core
+ * validates with its own copy of @openv/contracts. `openv-core` adds the calling resource as the first argument.
+ */
+
+/** What a module's handler sends back across the boundary; a thrown error would lose its message. */
+export type HandlerOutcome = { ok: true; value: unknown } | { ok: false };
+
+/** A handler's context as plain data; the SDK adds `startTimedAction` / `completeTimedAction`. */
+export interface HandlerContext {
+  source: number;
+  sessionId: SessionId;
+  accountId: AccountId;
+  characterId: CharacterId | null;
+  principal: PrincipalId;
+  correlationId: CorrelationId;
+  name: string;
+}
+
+export type RegisterFailure = 'unknown_name' | 'wrong_kind';
+
+export interface ModuleTransfer {
+  from: LedgerAccountId;
+  to: LedgerAccountId;
+  gross: MinorUnits;
+  category: TransactionCategory;
+  memo?: string;
+  /** Pass the same key when retrying one intent; omitted, the kernel generates one. */
+  idempotencyKey?: string;
+  /** Ties the transfer to the call that caused it (e.g. `ctx.correlationId`); omitted, the kernel generates one. */
+  correlationId?: CorrelationId;
+}
+
+export interface ModuleReversal {
+  transactionId: LedgerTransactionId;
+  memo: string;
+  idempotencyKey?: string;
+  correlationId?: CorrelationId;
+}
+
+/** Module calls may not mint or sink money (docs/reference/sdk.md). */
+export type ModuleTransferFailure = TransferFailure | 'forbidden_category';
+
+export interface ModuleTelemetry {
+  subject?: string | null;
+  sessionId?: SessionId | null;
+  correlationId?: CorrelationId;
+  data?: Record<string, unknown> | null;
+}
+
+export type TelemetryFailure = 'unknown_name';
+
+export interface KernelServerExports {
+  rpcRegister(
+    name: string,
+    handler: (input: unknown, ctx: HandlerContext) => Promise<HandlerOutcome>,
+  ): Result<true, RegisterFailure>;
+  rpcOn(
+    name: string,
+    handler: (payload: unknown, ctx: HandlerContext) => Promise<HandlerOutcome>,
+  ): Result<true, RegisterFailure>;
+  rpcCall(name: string, source: number, input: unknown): Promise<CallResult>;
+  rpcEmit(name: string, source: number, payload: unknown): Result<true, RegisterFailure | 'no_session'>;
+  rpcStartTimedAction(sessionId: SessionId, key: string, durationMs: number): void;
+  rpcCompleteTimedAction(sessionId: SessionId, key: string): Result<true, 'not_started' | 'too_early'>;
+  permHas(source: number, node: string): Promise<boolean>;
+  ledgerTransfer(request: ModuleTransfer): Promise<Result<TransferReceipt, ModuleTransferFailure>>;
+  ledgerReverse(request: ModuleReversal): Promise<Result<TransferReceipt, TransferFailure>>;
+  ledgerOpenAccount(owner: string, kind: string): Promise<Result<LedgerAccount, string>>;
+  ledgerAccounts(owner: string): Promise<Result<LedgerAccount[], string>>;
+  /** Published values (defaults merged) as `[key, value]` pairs. */
+  configPublished(namespace: string): Result<[string, unknown][], ConfigFailure>;
+  zonesOfPlayer(source: number): string[];
+  zonesContain(source: number, id: string): boolean;
+  zonesAt(point: Vec3, bucket: number): string[];
+  stateSet(target: StateTarget, key: string, value: unknown): Result<true, StateFailure>;
+  telemetryRecord(name: TelemetryEventName, input: ModuleTelemetry): Result<true, TelemetryFailure>;
+  logWrite(level: LogLevel, scope: string, message: string, fields: Record<string, unknown> | null): void;
+}
+
+export interface KernelClientExports {
+  rpcCall(name: string, input: unknown): Promise<CallResult>;
+  rpcEmit(name: string, payload: unknown): Result<true, RegisterFailure>;
+  rpcRegister(
+    name: string,
+    handler: (input: unknown) => Promise<HandlerOutcome>,
+  ): Result<true, RegisterFailure>;
+  rpcOn(name: string, handler: (payload: unknown) => Promise<HandlerOutcome>): Result<true, RegisterFailure>;
+  zonesInside(): string[];
+  zonesContain(id: string): boolean;
+}
+
+/** Every export name, for the install loop and docs:check. */
+export const KERNEL_SERVER_EXPORTS = [
+  'rpcRegister',
+  'rpcOn',
+  'rpcCall',
+  'rpcEmit',
+  'rpcStartTimedAction',
+  'rpcCompleteTimedAction',
+  'permHas',
+  'ledgerTransfer',
+  'ledgerReverse',
+  'ledgerOpenAccount',
+  'ledgerAccounts',
+  'configPublished',
+  'zonesOfPlayer',
+  'zonesContain',
+  'zonesAt',
+  'stateSet',
+  'telemetryRecord',
+  'logWrite',
+] as const satisfies readonly (keyof KernelServerExports)[];
+
+export const KERNEL_CLIENT_EXPORTS = [
+  'rpcCall',
+  'rpcEmit',
+  'rpcRegister',
+  'rpcOn',
+  'zonesInside',
+  'zonesContain',
+] as const satisfies readonly (keyof KernelClientExports)[];
+
+/** A resource's principal when it acts through the SDK. */
+export const resourcePrincipal = (resource: string): PrincipalId =>
+  `resource:${resource
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g, '-')
+    .slice(0, 64)}`;
