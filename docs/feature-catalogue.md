@@ -18,7 +18,7 @@ whole server as shipped, or turn modules off and bring their own.
   screen), the way Framework-V inventoried each resource before porting it.
 - A row is **Done** only when it is built, documented and tested in game by the owner.
 
-Status: **Done** · **In progress** · **Planned** · **Ask** (owner decision needed) · **Cut**.
+Status: **Done** · **In progress** · **Planned** · **Maybe** (owner undecided) · **Ask** (owner decision needed) · **Cut**.
 
 ## Phase 1: Core kernel (`openv-core`)
 
@@ -74,7 +74,7 @@ Status: **Done** · **In progress** · **Planned** · **Ask** (owner decision ne
 | Crafting | `openv-inventory` | Planned |
 | Cash and bank accounts, wallet, ATMs, banks, transfers | `openv-finance` | Planned |
 | Billing, invoices, loans | `openv-finance` | Planned |
-| Crypto | `openv-finance` | Ask |
+| Crypto | `openv-finance` | Planned |
 | Shops and markets | `openv-finance` + `openv-inventory` | Planned |
 | Vehicles: ownership, plates, keys, locks | `openv-vehicles` | Planned |
 | Garages and impound | `openv-vehicles` | Planned |
@@ -89,9 +89,8 @@ Status: **Done** · **In progress** · **Planned** · **Ask** (owner decision ne
 | Time and weather sync, island regions | `openv-world` | Planned |
 | Blips, interiors (IPLs), world objects, NPCs, locations | `openv-world` | Planned |
 | Sounds (3D audio) | `openv-world` | Planned |
-| Voice and radio | `openv-player` (on a voice dependency) | Ask |
+| Voice: proximity, radio, phone calls, megaphone, speakers | `openv-voice` + a LiveKit media server (see decisions) | Ask |
 | Loading screen | `openv-loadscreen` | Planned |
-| Streamed assets (clothing, maps, props, vehicles) | asset resources | Ask |
 
 ## Phase 5: Services and jobs
 
@@ -124,7 +123,7 @@ Status: **Done** · **In progress** · **Planned** · **Ask** (owner decision ne
 | Petty crime and kill zones | `openv-crime` | Planned |
 | Gangs and territories | `openv-crime` | Planned |
 | Casino and minigames | `openv-world` | Planned |
-| VIP and loot boxes | `openv-finance` | Ask |
+| VIP and loot boxes | `openv-finance` | Maybe |
 | Trains | `openv-world` | Planned |
 | Billboards, DJ booths, scenes, notepads | `openv-world` | Planned |
 | Website and account linking | separate service | Planned |
@@ -134,4 +133,5 @@ Status: **Done** · **In progress** · **Planned** · **Ask** (owner decision ne
 
 Cut from Framework-V by the owner on 2026-12-09 and carried over: arcade, `gubber`, Christmas event, zone creator
 (OpenV's Control Plane zone builder replaces it), the resource boilerplate, an old businesses backup. Escrowed paid
-scripts from the previous server are ignored.
+scripts from the previous server are ignored. Streamed asset packs (clothing, maps, props, vehicles) are out of scope
+(owner, 2026-12-10).

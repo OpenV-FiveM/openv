@@ -14,6 +14,16 @@ None.
 
 ## 2026-12-10
 
+- **Catalogue answers (owner):** crypto is in (Planned); VIP and loot boxes are a maybe; streamed asset packs are
+  ignored completely; the voice system should look at how WHIP does theirs (behaviour only, §6).
+- **Voice research (proposed, awaiting owner):** WHIP's `whip_voice` (whipfx.net/docs/voice, /voice-setup,
+  /voice-speakers) runs its own LiveKit (Apache-2.0) media server beside FXServer instead of Mumble/pma-voice; the
+  server decides who hears whom; audio is muffled through walls and bends around corners; radio (channels, static by
+  distance), phone calls, megaphone and in-world speakers share one channel; `voicecheck` / `voicestatus` diagnose
+  it. Proposal for OpenV: the same approach, built fresh: `openv-voice` issues short-lived LiveKit tokens per player
+  from the server (who may hear whom), audio runs in `openv-ui`'s browser layer (the only NUI host), the media
+  server runs beside FXServer (or external), with `doctor` checks. Built in Phase 4.
+
 - **OpenV is a complete server, not only a framework (owner):** OpenV ships the full roleplay server built on the
   framework, like the owner's previous server and Framework-V were heading. New `docs/feature-catalogue.md` lists
   every system (checklist taken from Framework-V's `docs/sandbox/README.md` resource ledger and
