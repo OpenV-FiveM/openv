@@ -27,4 +27,8 @@ export const KERNEL_COMMANDS = {
   state: 'state',
   /** `ledger <accounts|open|mint|sink|transfer|reverse|verify> …`: drives the ledger from the console. */
   ledger: 'ledger',
+  /** `role <list|add|remove> …`: roles and who holds them. */
+  role: 'role',
+  /** `perm <check|list|grant|revoke> …`: personal permission overrides. */
+  perm: 'perm',
 } as const;

@@ -120,3 +120,30 @@ transaction 5 (transfer.p2p): 25.50
   account 4: -25.50 → 149.00
   account 5: +25.50 → 50.50
 ```
+
+## `role`
+
+```text
+role list                                       roles, what they inherit and their patterns
+role add <server id | account:id> <role>        give someone a role
+role remove <server id | account:id> <role>
+```
+
+## `perm`
+
+```text
+perm list <server id | account:id>                                          roles and personal overrides
+perm check <server id | account:id> <node>                                  ALLOW or DENY, and why
+perm grant <server id | account:id> <pattern> <allow|deny> <30m|12h|7d|never> <reason…>
+perm revoke <server id | account:id> <pattern> <reason…>
+```
+
+**Who:** the server console only. A player's server id works while they are online; `account:<id>` always works.
+Refusals print the reason from the [Permissions Reference](/reference/permissions/).
+
+```text
+role add 1 owner
+added account 1 to owner
+perm check 1 system.rbac.grants.manage
+ALLOW (role_allow: *)
+```

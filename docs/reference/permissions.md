@@ -5,8 +5,8 @@ description: Permission node format, wildcards, resolution order, risk tiers, gr
 
 # Permissions Reference
 
-> **Status:** Phase 1, in progress. The resolution and grant rules exist and are unit-tested
-> (`openv-core` `src/domain/rbac/`); storage, commands and exports are not built yet. Design:
+> **Status:** Phase 1. Roles, personal overrides with expiry, the `role` and `perm` console commands and
+> permission checks on RPC calls are built. Other resources check permissions through the SDK in Phase 2. Design:
 > [Core Kernel Specification §4](/02-core-kernel-spec/). Once `pnpm docs:gen` exists, the node table below is
 > generated from `@openv/contracts`.
 
@@ -51,9 +51,43 @@ A grant (or revoke) is refused with:
 | `reason_required` | a critical grant has no reason |
 | `duration_exceeded` | a critical grant is permanent or longer than the configured maximum, and the granter lacks `system.rbac.grants.critical` |
 
+## Roles
+
+Roles hold allow and deny patterns and may inherit a parent role's patterns. Accounts can hold several roles.
+OpenV starts with:
+
+| Role | Inherits | Patterns |
+| :--- | :--- | :--- |
+| `moderator` | | none yet |
+| `admin` | `moderator` | `system.rbac.grants.manage` |
+| `owner` | `admin` | `*` (everything) |
+
+Adding or removing someone needs `system.rbac.roles.assign` and every pattern the role (with its parents) gives.
+`doctor` warns while nobody holds `owner`. Roles move to versioned config records with the Control Plane.
+
+## Personal overrides
+
+An override allows or denies one pattern for one account, with an optional expiry. Granting the same pattern again
+replaces the earlier override. Rules on top of the refusals above:
+
+- `*` can't be granted to a person (`reserved_pattern`); only the `owner` role holds it.
+- An exact node must be declared below (`unknown_node`). A wildcard counts as `critical`.
+- Critical overrides last at most `openv_rbac_max_critical_override_hours` (default 24) unless the granter holds
+  `system.rbac.grants.critical`.
+- Expired overrides are removed within a minute and recorded as `rbac:overrideExpired`.
+
+Every grant, revoke and role change is recorded in `config_audit` and posted to the Discord `admin` channel in
+production ([Telemetry Reference](/reference/telemetry/)).
+
+## Calls that need a permission
+
+An RPC or client event declared with `permission` is refused with `forbidden` (and recorded as `rpc:rejected`) when
+the caller's account doesn't hold the node ([RPC Reference](/reference/rpc/)).
+
 ## Nodes
 
 | Node | Risk tier | Resource | Description |
 | :--- | :--- | :--- | :--- |
 | `system.rbac.grants.manage` | `critical` | `openv-core` | Grant and revoke personal permission overrides (only for nodes you hold yourself). |
+| `system.rbac.roles.assign` | `critical` | `openv-core` | Add people to roles and remove them (only roles whose nodes you hold yourself). |
 | `system.rbac.grants.critical` | `critical` | `openv-core` | Grant critical-tier overrides longer than the configured maximum duration, or permanently. |

@@ -53,3 +53,24 @@ export interface PermissionDecision {
   /** The grant pattern that decided it, if any. */
   matched: string | null;
 }
+
+export const RBAC_CONVARS = {
+  /** Longest personal override of a critical node, unless the granter holds `system.rbac.grants.critical`. */
+  maxCriticalOverrideHours: { name: 'openv_rbac_max_critical_override_hours', default: 24 },
+} as const;
+
+export type RbacFailure =
+  | 'unknown_account'
+  | 'unknown_role'
+  | 'unknown_node'
+  | 'reserved_pattern'
+  | 'not_found'
+  | 'invalid_pattern'
+  | 'forbidden'
+  | 'escalation'
+  | 'reason_required'
+  | 'duration_exceeded'
+  | 'already_expired'
+  | 'db_unavailable'
+  | 'db_timeout_unknown'
+  | 'db_error';

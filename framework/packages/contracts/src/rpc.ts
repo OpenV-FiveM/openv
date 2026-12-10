@@ -96,6 +96,8 @@ export interface RpcDefinition<
   rateLimit?: RateLimit;
   /** For server → client calls; defaults to `RPC_DEFAULTS.callTimeoutMs`. */
   timeoutMs?: number;
+  /** Node the caller must hold; checked after rate limits, before the input is parsed (`forbidden`). */
+  permission?: string;
 }
 
 export interface EventDefinition<P extends z.ZodMiniType = z.ZodMiniType> {
@@ -104,6 +106,7 @@ export interface EventDefinition<P extends z.ZodMiniType = z.ZodMiniType> {
   payload: P;
   /** Per session; defaults to `RPC_DEFAULTS.eventLimit`. */
   rateLimit?: RateLimit;
+  permission?: string;
 }
 
 export const defineRpc = <I extends z.ZodMiniType, O extends z.ZodMiniType>(

@@ -10,9 +10,17 @@ export const KERNEL_PERMISSIONS = {
     description: 'Grant and revoke personal permission overrides (only for nodes you hold yourself).',
     riskTier: 'critical',
   },
+  rbacRolesAssign: {
+    node: 'system.rbac.roles.assign',
+    description: 'Add people to roles and remove them (only roles whose nodes you hold yourself).',
+    riskTier: 'critical',
+  },
   rbacGrantsCritical: {
     node: 'system.rbac.grants.critical',
     description: 'Grant critical-tier overrides longer than the configured maximum duration, or permanently.',
     riskTier: 'critical',
   },
 } as const satisfies Record<string, PermissionDefinition>;
+
+/** Every declared node. Exact nodes outside this list can't be granted. */
+export const ALL_PERMISSIONS: readonly PermissionDefinition[] = Object.values(KERNEL_PERMISSIONS);

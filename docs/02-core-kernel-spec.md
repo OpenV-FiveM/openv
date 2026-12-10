@@ -225,6 +225,11 @@ everything, and every console action is still recorded.
 - Roles are config records; membership changes are immediate and audited.
 - Results are cached per session and invalidated on any change affecting that account.
 
+**Built (Phase 1):** roles with parent inheritance (Framework-V `fv-core` permission groups), members, personal
+overrides with expiry and sweep, no-escalation grants and role changes, `rbac:*` audit events, RPC/event
+`permission` checks, the doctor owner check and the `role` / `perm` commands (see `docs/reference/permissions.md`).
+Roles move to config records with the Control Plane.
+
 ---
 
 ## 5. Spatial registry

@@ -14,6 +14,17 @@ None.
 
 ## 2026-12-10
 
+- **Socket service (owner chose option A):** the database stays inside FXServer (MariaDB through `openv-core`'s
+  oxmysql adapter, invariant 6 unchanged); OpenV does not move SQL behind a socket service. A separate realtime
+  sidecar (live UI pushes with single-use player tickets, Control Plane web side, Discord bot) is planned for
+  Phase 3 and added to `docs/05-roadmap.md`. Idea taken from how RevolutionRP runs its socket service (behaviour
+  only; its code is proprietary and was not copied).
+
+- **RBAC (accepted by owner after in-game test):** roles inherit a parent like Framework-V's groups (seed: `moderator` → `admin` →
+  `owner`, owner holds `*`); new node `system.rbac.roles.assign` (critical); `*` can't be a personal override;
+  exact nodes must be declared, wildcards count as critical; `openv_rbac_max_critical_override_hours` default 24;
+  RPC/event definitions take an optional `permission`; commands `role` and `perm`.
+
 - **Ledger runtime (accepted by owner after in-game test):** system accounts `system:mint`, `system:sink`, `government:state` (treasury)
   seeded at boot; one account per owner and kind; `mint.admin`, `sink.admin` and `reversal` need a memo
   (`memo_required`); a reversal negates every original entry and obeys balance rules; a reused idempotency key returns

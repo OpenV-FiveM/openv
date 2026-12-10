@@ -175,3 +175,42 @@ One row per connection, for forensics. FXServer's `source` is **not** stored: it
 | `fields` | `LONGTEXT` NULL | JSON |
 | `session_id` | `CHAR(26)` NULL | Set for players' script errors. Indexed with `created_at` |
 | `created_at` | `DATETIME(3)` | UTC |
+
+### `ov_rbac_roles` (migration `0004_create_rbac.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `name` | `VARCHAR(32)` | Primary key, e.g. `admin` |
+| `label` | `VARCHAR(64)` | Display name |
+| `parent` | `VARCHAR(32)` NULL | Role whose patterns this one inherits |
+| `created_at` | `DATETIME(3)` | UTC |
+
+### `ov_rbac_role_nodes`
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `role` | `VARCHAR(32)` | Primary key with `pattern`; deleted with the role |
+| `pattern` | `VARCHAR(96)` | Node, `prefix.*` or `*` |
+| `effect` | `VARCHAR(5)` | `allow` or `deny` |
+
+### `ov_rbac_role_members`
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `account_id` | `BIGINT UNSIGNED` | Primary key with `role` |
+| `role` | `VARCHAR(32)` | Indexed |
+| `granted_by` | `VARCHAR(80)` | `PrincipalId` |
+| `created_at` | `DATETIME(3)` | UTC |
+
+### `ov_rbac_overrides`
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` auto-increment | |
+| `account_id` | `BIGINT UNSIGNED` | **Unique** with `pattern` |
+| `pattern` | `VARCHAR(96)` | |
+| `effect` | `VARCHAR(5)` | `allow` or `deny` |
+| `expires_at` | `DATETIME(3)` NULL | UTC; NULL never expires. Indexed |
+| `granted_by` | `VARCHAR(80)` | `PrincipalId` |
+| `reason` | `VARCHAR(255)` | |
+| `created_at` | `DATETIME(3)` | UTC |

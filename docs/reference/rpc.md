@@ -20,8 +20,8 @@ Messages larger than 16 000 bytes (as JSON) are sent as latent events. Names fol
 
 ## Definitions
 
-Each call is declared once with `defineRpc(name, { input, output, rateLimit?, timeoutMs? })` or
-`defineEvent(name, { payload, rateLimit? })`, using `zod/mini` schemas. Caller and handler import the same definition.
+Each call is declared once with `defineRpc(name, { input, output, rateLimit?, timeoutMs?, permission? })` or
+`defineEvent(name, { payload, rateLimit?, permission? })`, using `zod/mini` schemas. Caller and handler import the same definition.
 
 ## What the server checks, in order
 
@@ -31,9 +31,10 @@ Each call is declared once with `defineRpc(name, { input, output, rateLimit?, ti
 4. **Session limit:** 100 calls a second across everything (`rate_limited`).
 5. **Handler** exists (`no_handler`).
 6. **Per-call limit:** token bucket per session and name; defaults 10/s for RPCs, 20/s for events (`rate_limited`).
-7. **Input** parsed with the definition's schema (`invalid_input`).
-8. **Handler** runs with a context (`handler_error` if it throws).
-9. **Output** checked before replying (`invalid_output`).
+7. **Permission:** if the definition names a node, the caller must hold it (`forbidden`).
+8. **Input** parsed with the definition's schema (`invalid_input`).
+9. **Handler** runs with a context (`handler_error` if it throws).
+10. **Output** checked before replying (`invalid_output`).
 
 Server → client calls fail with `timeout` (default 10 s) or `dropped` when the player leaves, and the client's answer
 is parsed with the output schema like any other client input.
@@ -60,6 +61,5 @@ failure: it comes back as a successful reply carrying a `Result`.
 
 ## Not built yet
 
-- Permission checks per call arrive with the RBAC slice.
 - Escalation for repeat offenders (warn, then kick) needs config records.
 - Other resources register handlers through the SDK in Phase 2.

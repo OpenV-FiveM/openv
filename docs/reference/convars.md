@@ -33,6 +33,12 @@ They are read when `openv-core` starts; restart it after changing one.
 | `openv_log_db_level` | `warn` | Lowest console level also stored in `ov_logs` |
 | `openv_webhook_<channel>` | unset | Discord webhook per channel ([Telemetry Reference](/reference/telemetry/)). Secret |
 
+## Permissions (`openv-core`)
+
+| Convar | Default | Notes |
+| :--- | :--- | :--- |
+| `openv_rbac_max_critical_override_hours` | `24` | Longest personal override of a critical node (unless the granter holds `system.rbac.grants.critical`) |
+
 ## Required by OpenV
 
 | Convar | Notes |

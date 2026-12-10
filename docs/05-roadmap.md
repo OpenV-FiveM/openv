@@ -83,6 +83,10 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
 2. `openv-control-plane`: sections in `03` §B.5, Draft → Validate → Diff → Publish → Rollback UI, change sets, 3D
    gizmo kit, zone and point builders, live monitor, correlation search.
 3. Moodboard-driven visual language (original, documented in tokens).
+4. Optional realtime sidecar service (Node, runs beside FXServer, never holds the database): live pushes to
+   `openv-ui` without a round-trip through the game server (players connect with a single-use, short-lived ticket
+   the game server mints from `source`), the Control Plane's web side, and the Discord bot. Design is written into
+   `docs/` and signed off before any code.
 
 **Exit criteria**
 - [ ] Build fails if any other resource declares `ui_page` or calls focus natives.
