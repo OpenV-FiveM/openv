@@ -14,6 +14,10 @@ None.
 
 ## 2026-12-11
 
+- **Module guides:** `docs/guides/modules/` (Create a module, Using the ledger, Declaring permissions, Config
+  records, Testing), a "Module developers" sidebar group; every snippet is copied from the tested `openv-example` /
+  `openv-gov` files (docs/04 §3).
+
 - **Restart teardown fix:** found while testing module config: on `restart`/`ensure` the new instance registered
   before `openv-core` processed the old instance's stop event, and the release by resource name removed the new
   registrations (log: `RPC handler replaced`). The SDK now sends a per-instance token (`sdkHello`) on its first
