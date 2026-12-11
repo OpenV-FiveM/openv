@@ -20,3 +20,4 @@ export * from './characters.ts';
 export * from './access.ts';
 export * from './keybinds.ts';
 export * from './gov.ts';
+export * from './registry.ts';

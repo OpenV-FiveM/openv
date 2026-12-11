@@ -1,5 +1,7 @@
 import { z } from 'zod/mini';
+import { defineConfigNamespace } from './config.ts';
 import { defineKeybind } from './keybinds.ts';
+import type { PermissionDefinition } from './rbac.ts';
 import { defineRpc } from './rpc.ts';
 
 /** `openv-example`: the sample module that proves the SDK (docs/reference/sdk.md). */
@@ -30,5 +32,24 @@ export const EXAMPLE_KEYBINDS = {
     key: 'k',
     pad: 'keyboard',
     description: 'Example: greet the server',
+  }),
+} as const;
+
+export const EXAMPLE_PERMISSIONS = {
+  settingsPublish: {
+    node: 'world.example.settings.publish',
+    description: 'Draft, publish and roll back openv-example settings (example.settings).',
+    riskTier: 'elevated',
+  },
+} as const satisfies Record<string, PermissionDefinition>;
+
+export const EXAMPLE_CONFIG = {
+  /** One record, `default`: the reply `example greeting` prints. */
+  settings: defineConfigNamespace('example.settings', {
+    owner: 'openv-example',
+    schema: z.object({ greeting: z.string().check(z.minLength(1), z.maxLength(64)) }),
+    schemaVersion: 1,
+    permission: EXAMPLE_PERMISSIONS.settingsPublish,
+    defaults: { default: { greeting: 'Hello from openv-example' } },
   }),
 } as const;

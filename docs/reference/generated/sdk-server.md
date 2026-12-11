@@ -110,6 +110,14 @@ find: (stateId: number) => Promise<Result<Character | null, DbFailure>>
 
 ## `Config`
 
+### `Config.register`
+
+Registers a namespace this resource owns (declared with `defineConfigNamespace`); await it before reading. `onChange` gets every published value (defaults included) now and after each publish or rollback.
+
+```ts
+register<T>(def: ConfigNamespaceDefinition<T>, onChange?: (values: Map<string, T>) => void): Promise<Result<true, 'unknown_namespace' | 'not_owner' | ConfigFailure>>
+```
+
 ### `Config.published`
 
 Published values with defaults merged in.

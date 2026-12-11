@@ -7,8 +7,8 @@ description: Versioned config records in OpenV, from draft to publish and rollba
 
 > **Status:** Phase 1. The record engine (draft, diff, publish, discard, rollback), the `economy.taxRules` and
 > `spatial.zones` namespaces
-> and the `config` console command are built. Other resources register namespaces through the SDK in Phase 2;
-> the Control Plane forms, change sets and client delta pushes come in Phase 3. Design:
+> and the `config` console command are built; modules register their own namespaces through the SDK
+> ([Module namespaces](#module-namespaces)). The Control Plane forms, change sets and client delta pushes come in Phase 3. Design:
 > [Control Plane & UI §B.2–B.3](/03-control-plane-and-ui/).
 
 Everything that would otherwise be hard-coded (prices, tax rates, toggles, zones, tunables) is a **config record**:
@@ -66,6 +66,29 @@ skipped (its seed default applies instead), logged, and reported by `doctor`.
 `config:drafted`, `config:published` (with the field changes, and `rolledBackFrom` for a rollback) and
 `config:discarded` are recorded in the `config_audit` stream. Publishes and discards also go to the Discord `admin`
 channel in production ([Telemetry Reference](/reference/telemetry/)).
+
+## Module namespaces
+
+A module declares its namespace in `@openv/contracts` with `defineConfigNamespace`: name, owning resource, schema,
+schema version, permission node (declared in the module's permission group) and seed defaults. The kernel keeps the
+schema; the module registers by name when it starts and gets every published value back:
+
+```ts
+import { EXAMPLE_CONFIG } from '@openv/contracts';
+import { Config } from '@openv/sdk-server';
+
+await Config.register(EXAMPLE_CONFIG.settings, (values) => {
+  greeting = values.get('default')?.greeting ?? greeting;
+});
+```
+
+Only the owning resource may register it (`not_owner`); it is unregistered when that resource stops. Records are
+drafted, published and rolled back with the same `config` commands and audit as the kernel's.
+
+### `example.settings` (`openv-example`)
+
+One record, key `default`: `{ greeting }` (1–64 characters), printed by `example greeting`. Permission:
+`world.example.settings.publish` (elevated).
 
 ## Namespaces owned by `openv-core`
 

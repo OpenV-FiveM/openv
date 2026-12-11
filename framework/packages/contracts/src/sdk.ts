@@ -93,6 +93,13 @@ export interface KernelServerExports {
   ledgerAccounts(owner: string): Promise<Result<LedgerAccount[], string>>;
   /** Published values (defaults merged) as `[key, value]` pairs. */
   configPublished(namespace: string): Result<[string, unknown][], ConfigFailure>;
+  /** Sent once per resource instance by the SDK, so a restart releases the previous instance's registrations. */
+  sdkHello(instance: string): void;
+  /** Registers a namespace this resource owns (declared in contracts); `onChange` gets every published value. */
+  configRegister(
+    namespace: string,
+    onChange: ((values: [string, unknown][]) => void) | null,
+  ): Promise<Result<true, 'unknown_namespace' | 'not_owner' | ConfigFailure>>;
   zonesOfPlayer(source: number): string[];
   zonesContain(source: number, id: string): boolean;
   zonesAt(point: Vec3, bucket: number): string[];
@@ -159,6 +166,8 @@ export interface KernelServerExports {
 }
 
 export interface KernelClientExports {
+  /** Sent once per resource instance by the SDK, so a restart releases the previous instance's registrations. */
+  sdkHello(instance: string): void;
   rpcCall(name: string, input: unknown): Promise<CallResult>;
   rpcEmit(name: string, payload: unknown): Result<true, RegisterFailure>;
   rpcRegister(
@@ -192,7 +201,9 @@ export const KERNEL_SERVER_EXPORTS = [
   'ledgerReverse',
   'ledgerOpenAccount',
   'ledgerAccounts',
+  'sdkHello',
   'configPublished',
+  'configRegister',
   'zonesOfPlayer',
   'zonesContain',
   'zonesAt',
@@ -224,6 +235,7 @@ export const KERNEL_SERVER_EXPORTS = [
 ] as const satisfies readonly (keyof KernelServerExports)[];
 
 export const KERNEL_CLIENT_EXPORTS = [
+  'sdkHello',
   'rpcCall',
   'rpcEmit',
   'rpcRegister',

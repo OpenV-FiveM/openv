@@ -218,11 +218,10 @@ async function runContractChecks(): Promise<DocIssue[]> {
       Object.keys(contracts.TELEMETRY_EVENTS),
       MESSAGE_NAME,
     ),
-    ...crossCheck(
-      'reference/config.md',
-      await read('reference/config.md'),
-      Object.values(contracts.KERNEL_CONFIG_NAMESPACES),
-    ),
+    ...crossCheck('reference/config.md', await read('reference/config.md'), [
+      ...Object.values(contracts.KERNEL_CONFIG_NAMESPACES),
+      ...contracts.MODULE_CONFIG_NAMESPACES.map((d) => d.namespace),
+    ]),
     ...crossCheck('reference/sdk.md', await read('reference/sdk.md'), [
       ...contracts.KERNEL_SERVER_EXPORTS,
       ...contracts.KERNEL_CLIENT_EXPORTS,

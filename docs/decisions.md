@@ -14,6 +14,21 @@ None.
 
 ## 2026-12-11
 
+- **Restart teardown fix:** found while testing module config: on `restart`/`ensure` the new instance registered
+  before `openv-core` processed the old instance's stop event, and the release by resource name removed the new
+  registrations (log: `RPC handler replaced`). The SDK now sends a per-instance token (`sdkHello`) on its first
+  call; a new token releases the old instance at once and the late stop is skipped. Server and client.
+
+- **UI dev backdrops (owner):** `design/ui-backdrops/` holds images used only as backdrops behind the UI in dev mode,
+  so screens can be previewed against a game-like background. Local only: never bundled or pushed; `.gitignore`, the
+  pre-commit hook and the `moodboard-private` invariant cover it.
+
+- **Module permissions and config namespaces:** modules declare permission groups and config namespaces
+  (`defineConfigNamespace`, with owner, schema and permission) in contracts; `registry.ts` collects them into
+  `ALL_PERMISSIONS` and `MODULE_CONFIG_NAMESPACES`. The module registers its namespace by name (SDK
+  `Config.register`) and gets published values through a callback; only the owner may register, and it is released
+  when the module stops. `permissions.md`'s tables were repaired (node rows had landed inside the roles table).
+
 - **Generated SDK reference:** `pnpm docs:gen` has the compiler emit `@openv/sdk-server` / `@openv/sdk-client`
   declarations (TypeScript 7 has no JS compiler API) and lists every area, function, doc comment and signature in
   `reference/generated/sdk-*.md`; `docs:check` keeps them current and fails when a kernel export is missing from

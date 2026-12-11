@@ -35,6 +35,11 @@ Pattern: Framework-V `fv-core/src/server/api/install.ts` and `packages/core-serv
 - An error thrown in a module's handler loses its message on the way back to `openv-core`, so the SDK catches it,
   logs it in the module (with the module's name) and returns a failure the kernel turns into `handler_error`.
 - A module whose names are not in `@openv/contracts` cannot register them: the call returns `unknown_name`.
+- **Restarts.** FXServer runs a restarted module's new scripts (and their calls into `openv-core`) before
+  `openv-core` sees the old instance's stop event, so releasing by resource name would also drop what the new
+  instance just registered. The SDK's first call per instance is `sdkHello` with an instance token (server and client): a new
+  instance releases the previous one's registrations at once, and the late stop event is skipped. `restart` and
+  `ensure` on a running module are safe.
 - Restarting `openv-core` makes FXServer stop every resource that depends on it, and it does not start them again
   (seen on this server, 2026-12-10). Start them again with `ensure <name>` (or `ensure [modules]`). While the kernel
   is down, SDK log lines go to the module's console.
@@ -47,7 +52,7 @@ Pattern: Framework-V `fv-core/src/server/api/install.ts` and `packages/core-serv
 | Timed actions | `ctx.startTimedAction(key, ms)`, `ctx.completeTimedAction(key)` inside a handler | `rpcStartTimedAction`, `rpcCompleteTimedAction` |
 | Permissions | `Permissions.has(source, node)` | `permHas` |
 | Ledger | `Ledger.transfer(request)`, `Ledger.reverse(request)`, `Ledger.openAccount(owner, kind)`, `Ledger.accounts(owner)` | `ledgerTransfer`, `ledgerReverse`, `ledgerOpenAccount`, `ledgerAccounts` |
-| Config | `Config.published(namespace)` | `configPublished` |
+| Config | `Config.register(def, onChange)` (a namespace this module declares), `Config.published(namespace)` | `configRegister`, `configPublished` |
 | Zones | `Zones.ofPlayer(source)`, `Zones.contains(source, id)`, `Zones.at(point, bucket)` | `zonesOfPlayer`, `zonesContain`, `zonesAt` |
 | Routing | `Routing.create(options)`, `Routing.named(name, options)`, `Routing.find(name)`, `Routing.bucketOf(source)`, `Routing.movePlayer(source, bucket)`, `Routing.moveEntity(entity, bucket)`, `Routing.release(bucket)` | `routingCreate`, `routingNamed`, `routingFind`, `routingBucketOf`, `routingMovePlayer`, `routingMoveEntity`, `routingRelease` |
 | State | `State.player(source, key, value)`, `State.entity(entity, key, value)`, `State.global(key, value)` | `stateSet` |
@@ -135,5 +140,7 @@ if (!rows.ok) return; // rows.reason: a ModuleDbFailure
 - A module imports `@openv/sdk-server` / `@openv/sdk-client`, `@openv/contracts` and `@openv/shared` only.
   `pnpm check` fails on any import that reaches into another resource (`invariants: module-imports`).
 - A module's names (RPCs, events, permission nodes, telemetry events, config namespaces) are added to
-  `@openv/contracts` in the same change, and documented like the kernel's.
+  `@openv/contracts` in the same change, and documented like the kernel's. Permission nodes go in a
+  `<MODULE>_PERMISSIONS` group listed in `ALL_PERMISSIONS`, config namespaces in `MODULE_CONFIG_NAMESPACES`
+  (`packages/contracts/src/registry.ts`).
 - `pnpm new <name> --group modules` scaffolds a module with the SDK already wired.

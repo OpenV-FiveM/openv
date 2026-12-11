@@ -1,5 +1,6 @@
 import { z } from 'zod/mini';
 import type { CorrelationId, PrincipalId } from './ids.ts';
+import type { PermissionDefinition } from './rbac.ts';
 
 /** `<domain>.<name>`, e.g. `economy.taxRules`, `spatial.zones` (docs/03-control-plane-and-ui.md §B.2). */
 export const CONFIG_NAMESPACE_PATTERN = /^[a-z][a-zA-Z0-9]*\.[a-z][a-zA-Z0-9]*$/;
@@ -66,3 +67,25 @@ export const KERNEL_CONFIG_NAMESPACES = {
   /** One record, `default`: queue priority and timings (docs/reference/access.md#queue). */
   queue: 'access.queue',
 } as const;
+
+/**
+ * A config namespace a module owns (docs/reference/config.md#module-namespaces). Declared here so the kernel holds
+ * the schema; the owning resource registers it by name with SDK `Config.register`.
+ */
+export interface ConfigNamespaceDefinition<T = unknown> {
+  kind: 'config';
+  namespace: string;
+  /** The only resource that may register it. */
+  owner: string;
+  schema: z.ZodMiniType<T>;
+  schemaVersion: number;
+  /** Needed to draft, publish, discard and roll back its records. */
+  permission: PermissionDefinition;
+  /** Seed defaults by key. */
+  defaults?: Readonly<Record<string, T>>;
+}
+
+export const defineConfigNamespace = <T>(
+  namespace: string,
+  options: Omit<ConfigNamespaceDefinition<T>, 'kind' | 'namespace'>,
+): ConfigNamespaceDefinition<T> => ({ kind: 'config', namespace, ...options });

@@ -59,16 +59,7 @@ OpenV starts with:
 | Role | Inherits | Patterns |
 | :--- | :--- | :--- |
 | `moderator` | | none yet |
-| `admin` | `moderator` | `economy.ledger.taxes.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back boundary tax rules (economy.taxRules config records). |
-| `world.spatial.zones.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back zones (spatial.zones config records). |
-| `players.access.server.join` | `low` | `openv-core` | Join the server while the whitelist (access.rules) is on. |
-| `players.access.rules.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back access rules (access.rules: the whitelist switch). |
-| `players.characters.rules.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back character rules (characters.rules config records). |
-| `players.characters.spawns.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back default spawn points (characters.spawnPoints config records). |
-| `players.characters.afk.exempt` | `low` | `openv-core` | Never be kicked for idling on character selection. |
-| `players.characters.limit.bypass` | `low` | `openv-core` | Have up to 100 characters instead of the characters.rules limit. |
-| `system.kernel.diagnostics.probe` | `low` | `openv-core` | Call kernel:permissionProbe (used by openv-devtest to prove permission checks on RPCs). |
-| `system.rbac.grants.manage` |
+| `admin` | `moderator` | `system.rbac.grants.manage` |
 | `owner` | `admin` | `*` (everything) |
 
 Adding or removing someone needs `system.rbac.roles.assign` and every pattern the role (with its parents) gives.
@@ -100,3 +91,13 @@ the caller's account doesn't hold the node ([RPC Reference](/reference/rpc/)).
 | `system.rbac.grants.manage` | `critical` | `openv-core` | Grant and revoke personal permission overrides (only for nodes you hold yourself). |
 | `system.rbac.roles.assign` | `critical` | `openv-core` | Add people to roles and remove them (only roles whose nodes you hold yourself). |
 | `system.rbac.grants.critical` | `critical` | `openv-core` | Grant critical-tier overrides longer than the configured maximum duration, or permanently. |
+| `economy.ledger.taxes.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back boundary tax rules (economy.taxRules config records). |
+| `world.spatial.zones.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back zones (spatial.zones config records). |
+| `players.access.server.join` | `low` | `openv-core` | Join the server while the whitelist (access.rules) is on. |
+| `players.access.rules.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back access rules (access.rules: the whitelist switch). |
+| `players.characters.rules.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back character rules (characters.rules config records). |
+| `players.characters.spawns.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back default spawn points (characters.spawnPoints config records). |
+| `players.characters.afk.exempt` | `low` | `openv-core` | Never be kicked for idling on character selection. |
+| `players.characters.limit.bypass` | `low` | `openv-core` | Have up to 100 characters instead of the characters.rules limit. |
+| `system.kernel.diagnostics.probe` | `low` | `openv-core` | Call kernel:permissionProbe (used by openv-devtest to prove permission checks on RPCs). |
+| `world.example.settings.publish` | `elevated` | `openv-example` | Draft, publish and roll back openv-example settings (example.settings). |

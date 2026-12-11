@@ -1,5 +1,6 @@
 import type {
   BucketOptions,
+  ConfigNamespaceDefinition,
   Character,
   DbFailure,
   RoutingFailure,
@@ -36,6 +37,19 @@ export const Ledger = {
 };
 
 export const Config = {
+  /**
+   * Registers a namespace this resource owns (declared with `defineConfigNamespace`); await it before reading.
+   * `onChange` gets every published value (defaults included) now and after each publish or rollback.
+   */
+  register<T>(
+    def: ConfigNamespaceDefinition<T>,
+    onChange?: (values: Map<string, T>) => void,
+  ): Promise<Result<true, 'unknown_namespace' | 'not_owner' | ConfigFailure>> {
+    return core().configRegister(
+      def.namespace,
+      onChange ? (values) => onChange(new Map(values as [string, T][])) : null,
+    );
+  },
   /** Published values with defaults merged in. */
   published<T = unknown>(namespace: string): Result<Map<string, T>, ConfigFailure> {
     const values = core().configPublished(namespace);

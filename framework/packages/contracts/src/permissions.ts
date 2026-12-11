@@ -68,6 +68,3 @@ export const KERNEL_PERMISSIONS = {
     riskTier: 'critical',
   },
 } as const satisfies Record<string, PermissionDefinition>;
-
-/** Every declared node. Exact nodes outside this list can't be granted. */
-export const ALL_PERMISSIONS: readonly PermissionDefinition[] = Object.values(KERNEL_PERMISSIONS);
