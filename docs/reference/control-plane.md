@@ -30,6 +30,7 @@ server** (the RPC declares the permission in contracts), so a modified client ga
 | Section | Node | Risk tier | What it shows |
 | :--- | :--- | :--- | :--- |
 | Doctor | `system.diagnostics.doctor.read` | `low` | Every `doctor` check, problems first, with the fix for each |
+| Players | `system.players.sessions.read` | `low` | Who is online: server id, name, character, how long; read-only |
 | Config | each namespace's own node | per namespace | The [config records](/reference/config/) of every namespace the player may edit |
 
 The `owner` role holds `*`, so it sees every section. To let a role see one, add its node to the role
@@ -40,6 +41,15 @@ The `owner` role holds `*`, so it sees every section. To let a role see one, add
 The [`doctor`](/reference/commands/) console command as a screen: the overall status, counts, and one row per
 check (status, area, message), failures and warnings first. Selecting a check shows its id, message and **How to
 fix**. **Run again** reruns the checks (`controlPlane:doctor`, at most one call a second).
+
+## Players
+
+The [`sessions`](/reference/commands/) console command as a screen (`controlPlane:sessions`). One row per player
+online: server id, FiveM name, the character they play (or where they are: connecting, loading in, choosing a
+character) and how long they have been on. It updates every 15 seconds; **Refresh** updates it now. Search by name,
+character, server id or state id. Selecting a player shows their account, character and state id, when they joined
+(UTC), the session id and the session's **correlation id**, which ties together everything that session did in the
+logs. Read-only: kicking, banning and the other staff actions come with the staff panel (Phase 4).
 
 ## Config
 

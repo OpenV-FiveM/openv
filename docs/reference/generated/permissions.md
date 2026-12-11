@@ -20,6 +20,7 @@ Tiers and roles: [Permissions Reference](/reference/permissions/).
 | `players.characters.spawns.publish` | `critical` | Draft, publish, discard and roll back default spawn points (characters.spawnPoints config records). |
 | `system.diagnostics.doctor.read` | `low` | See the Doctor section of the Control Plane (the doctor checks). |
 | `system.kernel.diagnostics.probe` | `low` | Call kernel:permissionProbe (used by openv-devtest to prove permission checks on RPCs). |
+| `system.players.sessions.read` | `low` | See the Players section: who is online, their account, character and session (read-only). |
 | `system.rbac.grants.critical` | `critical` | Grant critical-tier overrides longer than the configured maximum duration, or permanently. |
 | `system.rbac.grants.manage` | `critical` | Grant and revoke personal permission overrides (only for nodes you hold yourself). |
 | `system.rbac.roles.assign` | `critical` | Add people to roles and remove them (only roles whose nodes you hold yourself). |

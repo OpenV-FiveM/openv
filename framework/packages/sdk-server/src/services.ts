@@ -12,6 +12,7 @@ import type {
   ModuleTransfer,
   ModuleTransferFailure,
   Result,
+  SessionSummary,
   StateFailure,
   TelemetryEventName,
   TelemetryFailure,
@@ -123,6 +124,12 @@ export const Telemetry = {
   /** The name must be in TELEMETRY_EVENTS; its stream comes from the contract. */
   record: (name: TelemetryEventName, input: ModuleTelemetry = {}): Result<true, TelemetryFailure> =>
     core().telemetryRecord(name, input),
+};
+
+/** Live sessions (docs/reference/sdk.md); openv-core is the source of truth. */
+export const Sessions = {
+  /** Every live session, as the `sessions` console command lists them. */
+  list: (): SessionSummary[] => core().sessionsList(),
 };
 
 /** Who each player is playing; openv-core is the source of truth. */

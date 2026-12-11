@@ -166,7 +166,7 @@ Rules:
 | :--- | :--- | :--- |
 | Overview / Doctor | `doctor` JSON | `system.diagnostics.doctor.*` |
 | Live monitor | `security_telemetry` stream (calls, refusals, reverts) | `system.telemetry.monitor.*` |
-| Players & sessions | sessions, accounts | `system.players.sessions.*` |
+| Players & sessions | sessions, accounts (built: read-only list, `system.players.sessions.read`) | `system.players.sessions.*` |
 | Ledger explorer | ledger tables, read-only + reversal | `economy.ledger.*` |
 | Taxes | `economy.taxRules` records | `economy.tax.rules.*` |
 | Zones & places | `spatial.zones` records | `world.spatial.zones.*` |

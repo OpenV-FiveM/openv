@@ -3,6 +3,7 @@ import { CONFIG_FAILURES, configKeySchema, configNamespaceSchema } from './confi
 import { defineKeybind } from './keybinds.ts';
 import type { PermissionDefinition } from './rbac.ts';
 import { defineRpc } from './rpc.ts';
+import { SESSION_STATES } from './session.ts';
 import { defineView } from './ui.ts';
 
 /**
@@ -17,6 +18,11 @@ export const CONTROL_PLANE_PERMISSIONS = {
     description: 'See the Doctor section of the Control Plane (the doctor checks).',
     riskTier: 'low',
   },
+  sessionsRead: {
+    node: 'system.players.sessions.read',
+    description: 'See the Players section: who is online, their account, character and session (read-only).',
+    riskTier: 'low',
+  },
 } as const satisfies Record<string, PermissionDefinition>;
 
 /**
@@ -25,10 +31,24 @@ export const CONTROL_PLANE_PERMISSIONS = {
  */
 export const CONTROL_PLANE_SECTIONS = {
   doctor: { label: 'Doctor', node: CONTROL_PLANE_PERMISSIONS.doctorRead.node },
+  players: { label: 'Players', node: CONTROL_PLANE_PERMISSIONS.sessionsRead.node },
   config: { label: 'Config', node: null },
 } as const;
 export type ControlPlaneSection = keyof typeof CONTROL_PLANE_SECTIONS;
 const SECTION_IDS = Object.keys(CONTROL_PLANE_SECTIONS) as [ControlPlaneSection, ...ControlPlaneSection[]];
+
+/** A row of the Players section: a live session and the character it plays, if any. */
+export const playerRowSchema = z.object({
+  source: z.number(),
+  sessionId: z.string(),
+  accountId: z.number(),
+  name: z.string(),
+  state: z.enum(SESSION_STATES),
+  startedAt: z.number(),
+  correlationId: z.string(),
+  character: z.nullable(z.object({ id: z.number(), stateId: z.number(), name: z.string() })),
+});
+export type PlayerRow = z.output<typeof playerRowSchema>;
 
 const doctorStatus = z.enum(['PASS', 'WARN', 'FAIL']);
 export const doctorReportSchema = z.object({
@@ -84,6 +104,13 @@ export const CONTROL_PLANE_RPCS = {
     input: z.optional(z.null()),
     output: z.object({ sections: z.array(z.enum(SECTION_IDS)), viewer: z.string() }),
     rateLimit: { perSecond: 2, burst: 4 },
+  }),
+  /** Every live session with its character, for the Players section. */
+  sessions: defineRpc('controlPlane:sessions', {
+    input: z.optional(z.null()),
+    output: z.array(playerRowSchema),
+    permission: CONTROL_PLANE_PERMISSIONS.sessionsRead.node,
+    rateLimit: { perSecond: 1, burst: 3 },
   }),
   /** Runs the doctor checks. */
   doctor: defineRpc('controlPlane:doctor', {

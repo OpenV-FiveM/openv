@@ -52,6 +52,7 @@ Pattern: Framework-V `fv-core/src/server/api/install.ts` and `packages/core-serv
 | Timed actions | `ctx.startTimedAction(key, ms)`, `ctx.completeTimedAction(key)` inside a handler | `rpcStartTimedAction`, `rpcCompleteTimedAction` |
 | Permissions | `Permissions.has(source, node)` | `permHas` |
 | Diagnostics | `Diagnostics.doctor()` → the doctor report (as the `doctor` command) | `diagnosticsDoctor` |
+| Sessions | `Sessions.list()` → every live session: `source`, `sessionId`, `accountId`, `name`, `state`, `startedAt`, `characterId`, `correlationId` (as the `sessions` command; the licence is left out) | `sessionsList` |
 | Ledger | `Ledger.transfer(request)`, `Ledger.reverse(request)`, `Ledger.openAccount(owner, kind)`, `Ledger.accounts(owner)` | `ledgerTransfer`, `ledgerReverse`, `ledgerOpenAccount`, `ledgerAccounts` |
 | Config | `Config.register(def, onChange)` (a namespace this module declares), `Config.published(namespace)` | `configRegister`, `configPublished` |
 | Config editing | `Config.edit.namespaces/state/draft/diff/history/publish/rollback/discard(source, …)`: config records for a player, with that player's permissions. Only `openv-control-plane` may call them (others get `forbidden`) | `configEditable`, `configState`, `configDraft`, `configDiff`, `configHistory`, `configPublish`, `configRollback`, `configDiscard` |

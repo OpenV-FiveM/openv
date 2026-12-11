@@ -14,6 +14,10 @@ None.
 
 ## 2026-12-11
 
+- **Players section (agent):** the `sessions` console command as a read-only Control Plane screen, behind the new
+  `system.players.sessions.read` (low). A new SDK call, `Sessions.list()` (kernel export `sessionsList`), gives
+  modules the same list without the licence identifier. Staff actions on players (kick, ban, spectate, teleport)
+  stay in the Phase 4 staff panel.
 - **Point builder (agent):** the same docked sheet edits records that are a point with a heading; spawn points are the
   first. Behaviour from Framework-V `docs/DM_MENU.md` §4 ("point and heading stamper": stand or aim, live arrow);
   keys reuse the zone builder's (E, arrows, Scroll turns with the box's steps, Alt + Scroll height).

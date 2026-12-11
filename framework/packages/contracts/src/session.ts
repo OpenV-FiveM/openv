@@ -30,6 +30,20 @@ export interface Session {
   correlationId: CorrelationId;
 }
 
+/** A live session as operator screens see it (`Sessions.list`); the licence identifier is left out. */
+export interface SessionSummary {
+  source: number;
+  sessionId: SessionId;
+  accountId: AccountId;
+  /** The player's FiveM name when they joined. */
+  name: string;
+  state: SessionState;
+  /** Epoch ms (UTC). */
+  startedAt: number;
+  characterId: CharacterId | null;
+  correlationId: CorrelationId;
+}
+
 /** What every server handler receives once `source` is resolved at the boundary (docs/02 §1.1). */
 export interface RequestContext {
   source: number;

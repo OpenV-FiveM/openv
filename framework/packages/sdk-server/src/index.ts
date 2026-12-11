@@ -8,6 +8,7 @@ export {
   Ledger,
   Permissions,
   Routing,
+  Sessions,
   State,
   Telemetry,
   Zones,

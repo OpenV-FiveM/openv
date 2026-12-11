@@ -12,6 +12,7 @@ import type { Result } from './result.ts';
 import type { CallResult } from './rpc.ts';
 import type { HookFailure } from './hooks.ts';
 import type { DoctorReport } from './diagnostics.ts';
+import type { SessionSummary } from './session.ts';
 import type { KeyEdge } from './keybinds.ts';
 import type { BucketOptions, RoutingFailure } from './routing.ts';
 import type { Vec3 } from './spatial.ts';
@@ -96,6 +97,8 @@ export interface KernelServerExports {
   permHas(source: number, node: string): Promise<boolean>;
   /** Runs the doctor checks (docs/reference/commands.md `doctor`). */
   diagnosticsDoctor(): Promise<DoctorReport>;
+  /** Every live session, as the `sessions` console command lists them. */
+  sessionsList(): SessionSummary[];
   // Config records for a player (openv-control-plane only; the player's own permissions apply).
   configEditable(source: number): Promise<Result<EditableNamespace[], ConfigFailure>>;
   configState(
@@ -249,6 +252,7 @@ export const KERNEL_SERVER_EXPORTS = [
   'rpcCompleteTimedAction',
   'permHas',
   'diagnosticsDoctor',
+  'sessionsList',
   'configEditable',
   'configState',
   'configDraft',

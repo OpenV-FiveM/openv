@@ -60,6 +60,7 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `kernel:probe` | server → client | answers `null`; used by `ping <source>` |
 | `controlPlane:sections` | client → server | the Control Plane sections the caller may see ([Control Plane](/reference/control-plane/)) |
 | `controlPlane:doctor` | client → server | the doctor report; needs `system.diagnostics.doctor.read` |
+| `controlPlane:sessions` | client → server | every live session with its character (Players section); needs `system.players.sessions.read` |
 | `controlPlane:configNamespaces` | client → server | the config namespaces the caller may edit, with JSON Schema and keys |
 | `controlPlane:configRecord` | client → server | one config key: live value, draft, changes and history |
 | `controlPlane:configDraft` | client → server | saves a config key's draft (whole value) |

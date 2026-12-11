@@ -345,9 +345,33 @@ output: {
 input: null
 
 output: {
-  sections: ("doctor" | "config")[];
+  sections: ("doctor" | "players" | "config")[];
   viewer: string;
 }
+```
+
+## `controlPlane:sessions`
+
+- Rate limit (per session, when a client calls): 1/s, burst 3
+- Permission: `system.players.sessions.read`
+
+```ts
+input: null
+
+output: {
+  source: number;
+  sessionId: string;
+  accountId: number;
+  name: string;
+  state: "connecting" | "joined" | "selecting" | "active" | "dropping" | "closed";
+  startedAt: number;
+  correlationId: string;
+  character: {
+    id: number;
+    stateId: number;
+    name: string;
+  } | null;
+}[]
 ```
 
 ## `example:greet`

@@ -250,6 +250,18 @@ moveEntity: (entity: number, bucket: number) => Result<true, RoutingFailure>
 release: (bucket: number) => Result<true, RoutingFailure>
 ```
 
+## `Sessions`
+
+Live sessions (docs/reference/sdk.md); openv-core is the source of truth.
+
+### `Sessions.list`
+
+Every live session, as the `sessions` console command lists them.
+
+```ts
+list: () => SessionSummary[]
+```
+
 ## `State`
 
 Server-only writes; the first resource to write a key owns it.
