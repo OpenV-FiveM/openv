@@ -36,6 +36,11 @@ export default defineConfig({
             '06-realtime-sidecar',
           ],
         },
+        {
+          label: 'Phase 4 inventory',
+          collapsed: true,
+          items: [{ autogenerate: { directory: 'inventory/phase-4' } }],
+        },
         { label: 'Server owners', items: [{ autogenerate: { directory: 'guides/owners' } }] },
         { label: 'Module developers', items: [{ autogenerate: { directory: 'guides/modules' } }] },
         { label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },

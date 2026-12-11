@@ -14,6 +14,17 @@ None.
 
 ## 2026-12-11
 
+- **Phase 4 inventory, chat and staff (owner):** "all seems good, but remove the nuke command". Approved: command rate
+  limit (8 per 4 s), `/me` sent only to players within 25 m, Tab completion in chat; role ranks (staff act only on
+  ranks at or below their own), `/report` beside `/bug`, `/statebaglog` for developers (off on production), a random
+  AFK code, server-side god mode / noclip / invisibility / health checks with overrides (log first, kick or ban as a
+  setting), an MIT screen-capture resource sending shots to Discord and the staff panel. Dropped: `/nuke`.
+- **Phase 4 inventory (agent):** written in `docs/inventory/phase-4/`, one page per area with an index of every catalogue
+  row, its own sidebar group on the docs site. Framework-V's Sandbox inventories (`E:\Framework-V\docs\sandbox\`) are the
+  starting point where they exist, re-checked against Sandbox; each page ends with numbered improvements for the owner.
+- **Improving on Sandbox (owner):** "we will be improving on the way and making some changes". Sandbox stays the
+  baseline for how each system behaves; where OpenV can do better, the Phase 4 inventory (and later work) lists
+  Sandbox's behaviour beside the proposed change, and the owner decides. Changes are never made silently.
 - **Phase 3 signed off; Phase 4 active (owner):** the owner ran the exit tests in game ("all seems good"). Every exit
   criterion is ticked in `docs/05-roadmap.md`; catalogue rows built and tested are Done, and the rest say what
   remains. Phase 4 starts with its inventory (roadmap deliverable 1) before any building.

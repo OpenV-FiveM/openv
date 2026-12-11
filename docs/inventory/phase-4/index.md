@@ -1,0 +1,39 @@
+---
+title: Phase 4 inventory
+description: Every Phase 4 catalogue row broken down into features, commands, settings and screens, from the owner's previous server, before anything is built.
+---
+
+# Phase 4 inventory
+
+Roadmap deliverable 1: before any Phase 4 building, every row of the [Feature Catalogue](/feature-catalogue/) §Phase 4
+is broken down here into its features, commands, settings, screens and limits. Each page reads how the owner's
+previous server (Sandbox) does it, says where it goes in OpenV, and lists the improvements the owner decides on
+(Sandbox is the baseline, not the ceiling: `docs/decisions.md`, 2026-12-11). What waits on a later system is marked
+**Later** and moves to the [Sandbox parity list](/sandbox-parity/) when the system is built.
+
+## Rows and pages
+
+| Catalogue row | Page | Inventory |
+| :--- | :--- | :--- |
+| Chat, chat commands, OOC / proximity, templates | [Chat and commands](/inventory/phase-4/chat/) | Written |
+| Staff panel; anticheat; screenshots for staff | [Staff tools](/inventory/phase-4/staff/) | Written |
+| Character select scene, spawn selection, logout points | Characters and appearance | To write |
+| Appearance: creator, clothing, barber, tattoos, surgery, outfits | Characters and appearance | To write |
+| HUD; pause menu and player settings | HUD and settings | To write |
+| Inventory; crafting | Inventory | To write |
+| Cash and bank accounts, wallet, ATMs, banks, transfers; billing, invoices, loans; crypto | Finance | To write |
+| Shops and markets | Finance | To write |
+| Vehicles; garages and impound; fuel; dealerships | Vehicles | To write |
+| Needs and status; medical | Needs and medical | To write |
+| Weapons; animations, emotes, walk styles, props; interaction and targeting | Weapons, animations and interaction | To write |
+| Doors and locks; time and weather; blips, interiors, objects, NPCs, locations; sounds | World | To write |
+| Voice | Voice | To write |
+| Loading screen | Loading screen | To write |
+
+## Decisions waiting on the owner
+
+Each page ends with its own numbered list. Answered decisions go into `docs/decisions.md` and the page is updated.
+
+
+- [Chat](/inventory/phase-4/chat/#improvements-owner-decided-2026-12-11): all 3 approved.
+- [Staff tools](/inventory/phase-4/staff/#improvements-owner-decided-2026-12-11): 6 approved, `/nuke` dropped.
