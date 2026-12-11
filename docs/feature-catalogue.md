@@ -114,7 +114,7 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | Character select scene, spawn selection, logout points | `openv-player` | Planned |
 | Appearance: creator, clothing, barber, tattoos, surgery, outfits | `openv-player` | Planned |
 | HUD: health, armour, needs, voice, vehicle, compass, crosshair | `openv-ui` + `openv-player` | Planned |
-| Pause menu and player settings: HUD options, light / dark theme. The owner wants to use cortex-pause here (see decisions, 2026-12-11) | `openv-ui` (+ cortex-pause) | Planned |
+| Pause menu and player settings: OpenV's own pause menu built from cortex-pause's ideas (pages, map with places and routes, staff-edited news/rules/guides, keybind editor), HUD options, light / dark theme (see decisions, 2026-12-11) | `openv-ui` | Planned |
 | Chat, chat commands, OOC / proximity, templates | `openv-core` | Planned |
 | Staff panel: players, kick/ban, spectate, teleport, noclip, reports, logs, world tools (tabs and player-page actions inside the one Home staff panel) | `openv-admin` | Planned |
 | Anticheat (god mode, noclip, invisibility, weapons, explosions, honeypots, AFK) | `openv-admin` | Planned |

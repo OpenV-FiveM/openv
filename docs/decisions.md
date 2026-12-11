@@ -14,6 +14,15 @@ None.
 
 ## 2026-12-11
 
+- **Phase 4 inventory, characters/appearance and HUD (owner):** "Rest seems good". Approved: appearance follows
+  `sandbox-ped` (not the paid `sn_appearance`); clothing menus without photos first, an in-game photo tool later;
+  mugshots stored as image files; country of origin (optional) and the MOTD/changelog splash as a config record;
+  OpenV's own square minimap mask on the game's tiles; HUD settings saved per player (account), not per character.
+- **Pause menu (owner):** "Look at his resource, take all the ideas and maybe then execute our own rendition of it."
+  OpenV builds its own pause menu in `openv-ui` from cortex-pause's documented features (README v1.4.0; ideas only,
+  its EULA forbids redistribution): pages Map, Character, Server, Store, Help, Settings, Leave; staff-edited news,
+  rules and guides; a visual keybind editor; a map page with places, categories and routes; a staff blip manager in
+  the Control Plane. The 3D map and 3D minimap come later. Supersedes using cortex-pause itself.
 - **Phase 4 inventory, chat and staff (owner):** "all seems good, but remove the nuke command". Approved: command rate
   limit (8 per 4 s), `/me` sent only to players within 25 m, Tab completion in chat; role ranks (staff act only on
   ranks at or below their own), `/report` beside `/bug`, `/statebaglog` for developers (off on production), a random
