@@ -37,6 +37,19 @@ export const Ui = {
   notifyClear: (): void => ui()?.notifyClear(),
   /** True only when the player accepts; false when they decline or close it. */
   confirm: async (options: ConfirmOptions): Promise<boolean> => (await ui()?.confirm(options)) ?? false,
+  /**
+   * Sandbox's action prompt, one at a time: `{keybind}<bind id>{/keybind}` shows the player's key for that bind,
+   * `{key}X{/key}` shows X. Hidden on logout and when this resource stops.
+   */
+  actionShow: (id: string, message: string): boolean => ui()?.actionShow(id, message) ?? false,
+  /** Hides the prompt only if `id` is the one showing. */
+  actionHide: (id: string): void => ui()?.actionHide(id),
+  actionHideAll: (): void => ui()?.actionHideAll(),
+  /** Sandbox's info overlay: a title and description, without the cursor. */
+  infoShow: (title: string, description?: string): boolean =>
+    ui()?.infoShow(title, description ?? null) ?? false,
+  infoClose: (): void => ui()?.infoClose(),
+  infoIsOpen: (): boolean => ui()?.infoIsOpen() ?? false,
   /** Sandbox's input dialog: the answers checked against the fields, or null when cancelled or closed. */
   input: async (options: InputOptions): Promise<InputValues | null> => (await ui()?.input(options)) ?? null,
   /** Sandbox's list menu: the chosen item's `value`, or null when closed. */

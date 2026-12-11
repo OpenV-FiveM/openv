@@ -335,6 +335,8 @@ example me                                F8: the character in play (Characters.
 example notify [type] [text]              F8: a notification through Ui.notify (types: success warn error info standard)
 example persist [off]                     F8: a persistent notification, or remove it
 example confirm                           F8: a confirm dialog through Ui.confirm; prints the answer
+example prompt [off]                      F8: an action prompt with your key for secondary_action, or hide it
+example info [off]                        F8: an info overlay, or close it
 example input                             F8: an input dialog (number, select, multiline) through Ui.input; prints the answers
 example menu                              F8: a list menu with a submenu through Ui.listMenu; prints the choice
 example progress [ms]                     F8: a cancelable progress action (default 5000 ms) with an animation; prints how it ended

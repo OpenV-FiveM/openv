@@ -111,6 +111,24 @@ export const confirmOptionsSchema = z.object({
 });
 export type ConfirmOptions = z.input<typeof confirmOptionsSchema>;
 
+// ---------------------------------------------------------------- action prompts and info overlay
+
+export const PROMPT_ID = /^[a-z0-9:_-]{1,64}$/;
+/**
+ * Sandbox's action prompt: one at a time, bottom centre. In the message, `{keybind}<bind id>{/keybind}` becomes a key
+ * cap with the player's key for that bind, and `{key}X{/key}` a key cap with X.
+ */
+export const actionPromptSchema = z.object({
+  id: z.string().check(z.regex(PROMPT_ID)),
+  message: z.string().check(z.minLength(1), z.maxLength(160)),
+});
+
+/** Sandbox's info overlay: a title and a description, shown without taking the cursor. */
+export const infoOverlaySchema = z.object({
+  title: z.string().check(z.minLength(1), z.maxLength(64)),
+  description: z.optional(z.string().check(z.maxLength(600))),
+});
+
 // ---------------------------------------------------------------- input
 
 const FIELD_ID = /^[a-z][a-zA-Z0-9_]{0,31}$/;
@@ -275,6 +293,14 @@ export interface UiClientExports {
   notifyClear(): void;
   /** Resolves when the player answers; false if declined, closed or the caller stops. */
   confirm(options: ConfirmOptions): Promise<boolean>;
+  /** Shows (or replaces) the action prompt; false if the message is refused. */
+  actionShow(id: string, message: string): boolean;
+  /** Hides the prompt only if `id` is the one showing. */
+  actionHide(id: string): void;
+  actionHideAll(): void;
+  infoShow(title: string, description: string | null): boolean;
+  infoClose(): void;
+  infoIsOpen(): boolean;
   /** The answers, or null when cancelled or closed. */
   input(options: InputOptions): Promise<InputValues | null>;
   /** The chosen item's `value`, or null when closed. */
@@ -298,6 +324,12 @@ export const UI_CLIENT_EXPORTS = [
   'notifyRemove',
   'notifyClear',
   'confirm',
+  'actionShow',
+  'actionHide',
+  'actionHideAll',
+  'infoShow',
+  'infoClose',
+  'infoIsOpen',
   'input',
   'listMenu',
   'progress',

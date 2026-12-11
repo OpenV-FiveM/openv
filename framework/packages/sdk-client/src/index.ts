@@ -80,8 +80,9 @@ export const Keybinds = {
   /** No argument: every bind; ids: exactly those (replacing the previous list). */
   disable: (ids?: string[]): void => core().keybindsDisable(ids ?? null),
   enable: (): void => core().keybindsEnable(),
-  /** The player's key for a bind, for prompts ("Press G"), or null. */
-  keyOf: (def: KeybindDefinition): string | null => core().keybindKey(def.id),
+  /** The player's key for a bind (a definition or its id), for prompts ("Press G"), or null. */
+  keyOf: (def: KeybindDefinition | string): string | null =>
+    core().keybindKey(typeof def === 'string' ? def : def.id),
 };
 
 export const Characters = {

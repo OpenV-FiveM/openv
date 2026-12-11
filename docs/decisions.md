@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-11
 
+- **Action prompt and info overlay (Sandbox):** one prompt at a time with `{keybind}id{/keybind}` key caps (the player's
+  key, `Unknown` without one) and `{key}X{/key}`; hidden on logout. Unlike Sandbox (whose hide ignores the id),
+  `actionHide(id)` only hides that prompt, so one resource can't hide another's. The info overlay is Sandbox's title
+  and description panel.
+
 - **Input dialog and list menu (Sandbox):** `Ui.input` (text, number, multiline, in-page select; disabled, required,
   bounds, max length) and `Ui.listMenu` (menus by id from `main`, submenus with back, disabled items). Sandbox calls an
   event with the answer; OpenV resolves a promise with it instead. Answers are checked against the fields in

@@ -109,10 +109,10 @@ enable: () => void
 
 ### `Keybinds.keyOf`
 
-The player's key for a bind, for prompts ("Press G"), or null.
+The player's key for a bind (a definition or its id), for prompts ("Press G"), or null.
 
 ```ts
-keyOf: (def: KeybindDefinition) => string | null
+keyOf: (def: KeybindDefinition | string) => string | null
 ```
 
 ## `Characters`
@@ -155,6 +155,48 @@ True only when the player accepts; false when they decline or close it.
 
 ```ts
 confirm: (options: ConfirmOptions) => Promise<boolean>
+```
+
+### `Ui.actionShow`
+
+Sandbox's action prompt, one at a time: `{keybind}<bind id>{/keybind}` shows the player's key for that bind, `{key}X{/key}` shows X. Hidden on logout and when this resource stops.
+
+```ts
+actionShow: (id: string, message: string) => boolean
+```
+
+### `Ui.actionHide`
+
+Hides the prompt only if `id` is the one showing.
+
+```ts
+actionHide: (id: string) => void
+```
+
+### `Ui.actionHideAll`
+
+```ts
+actionHideAll: () => void
+```
+
+### `Ui.infoShow`
+
+Sandbox's info overlay: a title and description, without the cursor.
+
+```ts
+infoShow: (title: string, description?: string) => boolean
+```
+
+### `Ui.infoClose`
+
+```ts
+infoClose: () => void
+```
+
+### `Ui.infoIsOpen`
+
+```ts
+infoIsOpen: () => boolean
 ```
 
 ### `Ui.input`

@@ -62,6 +62,23 @@ From the server, `Ui.confirm(source, options)` returns `Result<boolean>` (RPC `u
 | `description` | up to 512 characters |
 | `accept`, `deny` | 1–24 characters |
 
+## Action prompt and info overlay
+
+Sandbox's action prompt: `Ui.actionShow(id, message)` shows one prompt at a time at the bottom centre (a new one
+replaces it). In the message, `{keybind}<bind id>{/keybind}` becomes a key cap with the player's current key for that
+bind ([Keybinds](/reference/keybinds/); `Unknown` if it has none) and `{key}X{/key}` a key cap with X; the rest is
+plain text (never HTML). Up to 160 characters. `Ui.actionHide(id)` hides it only if `id` is the one showing;
+`actionHideAll()` hides any.
+
+```ts
+Ui.actionShow('carwash:use', '{keybind}primary_action{/keybind} Use car wash');
+```
+
+Sandbox's info overlay: `Ui.infoShow(title, description?)` (title 1–64, description up to 600 characters, line breaks
+kept) shows a panel on the left without the cursor; `infoClose()`, `infoIsOpen()`.
+
+Both are hidden when the resource that showed them stops, on logout (the prompt) and on `Ui.reset()`.
+
 ## Input dialog
 
 Sandbox's `Input:Show`. `await Ui.input({ title, label?, fields, submit?, cancel? })` resolves with the answers by
@@ -155,7 +172,7 @@ Client → page pushes (`SendNUIMessage`, queued until the page is ready) and pa
 
 | Push | Request |
 | :--- | :--- |
-| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `ui:reset` | `ui:ready` (with the page's user agent), `views:answer`, `views:close`, `views:escape` |
+| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `action:show`, `action:hide`, `info:show`, `info:close`, `ui:reset` | `ui:ready` (with the page's user agent), `views:answer`, `views:close`, `views:escape` |
 
 ## Dev preview
 
@@ -164,10 +181,10 @@ pnpm ui:dev
 ```
 
 serves the page in a browser with a mock client and a toolbar (each notification type, persistent, clear,
-progress and cancel, input, list, confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
+progress and cancel, prompt, info, input, list, confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
 never built, bundled or committed.
 
 ## Not built yet
 
-The rest of the Phase 3 kit (settings menus, action prompts, info overlay), module
+The rest of the Phase 3 kit (settings menus), module
 views (`Ui.open`), character screens and UI sounds: [Feature catalogue](/feature-catalogue/).
