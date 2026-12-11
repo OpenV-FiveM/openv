@@ -92,15 +92,19 @@ panel to a sheet on the right so the world shows, and draws two things around yo
 | Scroll | Turn 5° (Ctrl 1°) | Radius | Radius | |
 | Shift + Scroll | Length | | | |
 | Alt + Scroll | Width | Raise / lower | | |
-| Z | Height mode: Scroll raises or lowers the band, Alt + Scroll its bottom, Shift + Scroll its top | | Height mode | Height mode |
+| H | Height mode: Scroll raises or lowers the band, Alt + Scroll its bottom, Shift + Scroll its top | | Height mode | Height mode |
 
-- **Tab** brings the cursor back to the sheet. **Save draft** saves the zone as it is; **Done** returns to the full
+- **G** flies the camera (Sandbox's freecam): mouse to look, WASD to move, Q / Z up and down, Shift fast, Alt slow.
+  Only the camera moves; your character stays where it stood and the world loads around the camera. E then places
+  where the flying camera looks, and new shapes start there. **G** again lands the camera back on your character.
+  Chat, the pause menu and push-to-talk still work while flying.
+- **Tab** brings the cursor back to the sheet (a flying camera stays where it is, so you can type while looking at
+  the zone). **Save draft** saves the zone as it is; **Done** returns to the full
   form, where your changes wait to be saved and published like any other.
 
 The builder only edits your unsaved draft: the server checks the zone again when you save and publish it (a polygon
-needs three points), and players see nothing until you publish. E, Backspace and Tab are rebindable
-([keybinds](/reference/keybinds/)). A combo zone is drawn but edited in the full form. Flying the camera is not built
-yet; walk or drive to the zone.
+needs three points), and players see nothing until you publish. E, Backspace, Tab, G and H are rebindable
+([keybinds](/reference/keybinds/)). A combo zone is drawn but edited in the full form.
 
 A draft sent from the panel can be at most 32 KB (the RPC payload limit), below the engine's own 65 536-character
 limit.

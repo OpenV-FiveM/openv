@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-11
 
+- **Zone builder fly camera (agent):** Sandbox's freecam keys and feel (via Framework-V `fv-admin/.../noclip.ts`):
+  mouse look, WASD, Q up, Z down, Shift fast, Alt slow. Only a script camera moves (Framework-V's "dev" freecam):
+  the character is not moved, hidden or made invincible, so nothing changes on the server and no staff power is
+  borrowed from Phase 4. Because Z now flies down, height mode moved from Z to its own rebindable key, H
+  (`builder_height`); G (`builder_fly`) starts and stops flying.
 - **Light mode (owner, from a friend's suggestion):** `openv-ui` gets a light theme beside the dark default. Every
   colour is now a token (the last hard-coded ones in the character screen, menus and Control Plane moved into
   `tokens.css`); `data-theme="light"` on `#root` swaps the palette. Built and previewable now; the in-game switch

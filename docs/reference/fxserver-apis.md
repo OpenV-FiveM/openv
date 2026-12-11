@@ -67,6 +67,8 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `DrawLine`, `DrawPoly`, `DrawMarker` | `packages/core-client/src/zones.ts` (zone walls and outlines every frame; `DrawMarker` type 28 is a sphere, the texture arguments are `null`) |
 | `GetGameplayCamRot` (rotation order 2), `GetGameplayCamCoord`, `StartExpensiveSynchronousShapeTestLosProbe`, `GetShapeTestResult` | `resources/[domains]/fv-admin/src/client/admin/developer.ts` (aim ray from the camera; flags `-1`, ignore the player's ped, options `4`; the result is `[status, hit, end, normal, entity]` and `hit` may be `1` or `true`) |
 | `IsControlPressed`, `IsControlJustPressed`, `IsDisabledControlPressed`, `IsDisabledControlJustPressed`, `BlockWeaponWheelThisFrame` | `resources/[core]/fv-core/src/client/zones/managers/creation.ts` (zone creation keys: arrows 27/173/174/175, Ctrl 36, Alt 19, Shift 21, Z 20, scroll 81/99 disabled first) |
+| `CreateCamWithParams('DEFAULT_SCRIPTED_CAMERA', x, y, z, rotX, 0, rotZ, fov, true, 2)`, `RenderScriptCams(render, ease, easeMs, true, true)`, `SetCamCoord`, `SetCamRot(cam, x, 0, z, 2)`, `DestroyCam(cam, false)`, `SetFocusPosAndVel`, `ClearFocus`, `GetInteriorAtCoords`, `LoadInterior`, `DisableAllControlActions`, `EnableControlAction`, `GetDisabledControlNormal`, `GetFrameTime` | `resources/[domains]/fv-admin/src/client/admin/noclip.ts` (Sandbox's freecam: mouse look 1/2, WASD 30/31, Q 44 up, Z 20 down, Shift 21 fast, Alt 19 slow; chat, pause and push-to-talk 245/199/200/249 kept on) |
+| `GetGameplayCamFov` | `packages/core-client/src/zones.ts` |
 
 ## FXServer events
 
@@ -123,8 +125,6 @@ order), and avoid a follow-up read when the write already returns what you need 
 - `sv_resourceFileDownloadTimeout` (mentioned in `whipfx.net/docs/running-whip`, but WHIP is not a verification source)
 - `oxmysql` `prepare`, `transaction`, `rawExecute`, slow-query convars
 - `RegisterNetEvent`, `TriggerClientEvent`, `TriggerServerEvent` (not needed: the transport uses `onNet` / `emitNet`)
-- Fly-camera natives for the builders (`CreateCam`, `SetCamActive`, `RenderScriptCams`, `SetCamCoord`, `SetCamRot`,
-  `DestroyCam`, focus position): verify before the fly mode is built
 - Node `fs` writes outside a resource folder under FXServer
 - NUI Chromium version (Phase 3, before relying on newer CSS): `openv-ui` logs the page's user agent on start
   (`[openv-ui] page ready: …` in the client log); until it is recorded here the page is built for `es2020`.

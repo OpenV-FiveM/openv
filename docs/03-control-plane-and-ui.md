@@ -152,10 +152,11 @@ Rules:
 - Input model (idea from Framework-V `docs/DM_MENU.md` §4 and WHIP's editors): a key toggles between cursor-on-form and
   move/fly in the world; on-screen key hints always visible.
 - Gizmos run on the client and only ever produce **draft payloads**; the server re-validates everything. The drawing,
-  aim and key natives are in `docs/reference/fxserver-apis.md`; the fly camera's are not verified yet.
+  aim, key and fly-camera natives are in `docs/reference/fxserver-apis.md`.
 - **Built (Phase 3):** the zone builder (`docs/reference/control-plane.md` §Zone builder): the Control Plane view
   docks to a sheet and suspends its focus while the staff member walks; Sandbox's zone creation keys plus aiming to
-  place; draft and live outlines. Still to come: fly camera, point builder, entity placements, routes.
+  place; draft and live outlines; a fly camera that moves only a script camera. Still to come: point builder, entity
+  placements, routes.
 - Builders: zones, points (interaction spots, spawn points), entity placements, routes. Modules compose them for
   their own records (a garage = zone + spawn points + config).
 

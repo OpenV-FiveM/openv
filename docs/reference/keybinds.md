@@ -26,6 +26,8 @@ declared (`unknown_name`).
 | `builder_place` | E | `openv-control-plane` | Zone builder, moving in the world: add a polygon point, or move the shape, where you aim |
 | `builder_undo` | Backspace | `openv-control-plane` | Zone builder: remove the last polygon point |
 | `builder_form` | Tab | `openv-control-plane` | Zone builder: take the cursor back to the form |
+| `builder_fly` | G | `openv-control-plane` | Zone builder: fly the camera, or land it back on your character |
+| `builder_height` | H | `openv-control-plane` | Zone builder: height mode on or off (Z flies down) |
 | `example_greet` | K | `openv-example` | Calls `example:greet` (the sample module) |
 
 The three global ids are kept from the owner's previous server, so players' saved rebinds carry over.

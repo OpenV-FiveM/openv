@@ -167,6 +167,16 @@ export const CONTROL_PLANE_KEYBINDS = {
     pad: 'keyboard',
     description: 'Staff builder: back to the form',
   }),
+  builderFly: defineKeybind('builder_fly', {
+    key: 'g',
+    pad: 'keyboard',
+    description: 'Staff builder: fly the camera / stop flying',
+  }),
+  builderHeight: defineKeybind('builder_height', {
+    key: 'h',
+    pad: 'keyboard',
+    description: 'Staff builder: height mode on / off',
+  }),
 } as const;
 
 export const CONTROL_PLANE_VIEWS = {
