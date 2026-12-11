@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-11
 
+- **Module database access:** modules migrate and query their own `ov_<module>_*` tables through SDK `Db`
+  (kernel exports `db*`), so all SQL still runs through `openv-core`'s timed adapter. Following Framework-V
+  `packages/core-server/src/db.ts` (`Db.migrate()` called by the module), with two OpenV additions: the kernel
+  refuses SQL naming an `ov_*` table the module's migrations don't create (`foreign_table`), and module
+  migrations that create or touch another resource's table are refused. Transactions are statement lists with
+  `requireRow`, since callbacks can't cross the export boundary safely. Calls return `Result`, never throw.
+
 - **Keybinds:** client registry in `openv-core` with SDK `Keybinds`, following Framework-V
   `client/keybinds/managers/registry.ts`. Keybind ids are contract names (`defineKeybind`), checked by `docs:check`
   against `docs/reference/keybinds.md`. Globals keep the previous server's ids (`primary_action`,

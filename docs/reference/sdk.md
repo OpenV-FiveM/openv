@@ -5,8 +5,8 @@ description: How modules talk to openv-core through @openv/sdk-server and @openv
 
 # SDK Reference
 
-> **Status:** Phase 2, in progress. Slice 1 (below) is the first part; hooks, the scheduler, routing buckets and
-> module migrations follow in slice 1b.
+> **Status:** Phase 2. RPC, permissions, ledger, config, zones, routing, state, hooks, the scheduler, telemetry,
+> logs, keybinds and module database access are built; a generated reference follows.
 
 Modules never import `openv-core` and never call its exports by hand. They use two packages:
 
@@ -54,6 +54,7 @@ Pattern: Framework-V `fv-core/src/server/api/install.ts` and `packages/core-serv
 | Scheduler | `Scheduler.cron(name, expression, fn)`, `Scheduler.every(name, ms, fn)`, `Scheduler.after(name, ms, fn)` | none: runs in the module |
 | Telemetry | `Telemetry.record(name, input)` | `telemetryRecord` |
 | Logs | `createLogger(scope)` | `logWrite` |
+| Database | `Db.migrate()`, `Db.query(sql, params)`, `Db.single`, `Db.scalar`, `Db.insert`, `Db.update`, `Db.transaction(statements)` ([Database](#database)) | `dbMigrate`, `dbQuery`, `dbSingle`, `dbScalar`, `dbInsert`, `dbUpdate`, `dbTransaction` |
 
 Rules the kernel enforces on module calls:
 
@@ -97,6 +98,35 @@ Rules the kernel enforces on module calls:
 | Zones | `Zones.inside()`, `Zones.contains(id)` | `zonesInside`, `zonesContain` |
 | State | `State.player(key)`, `State.global(key)` (read only: only the server writes) | none (FXServer state bags) |
 | Keybinds | `Keybinds.add(def, down, up)`, `Keybinds.on(def, edge, handler)`, `Keybinds.disable(ids)`, `Keybinds.enable()`, `Keybinds.keyOf(def)` | `keybindAdd`, `keybindOn`, `keybindsDisable`, `keybindsEnable`, `keybindKey` ([Keybinds](/reference/keybinds/)) |
+
+## Database
+
+A module keeps its data in its own `ov_<module>_*` tables, created by its own `migrations/NNNN_*.sql` (same rules as
+[Migrations](/reference/database/#migrations)). Every call goes through `openv-core`'s adapter, so it gets the
+same deadlines, circuit breaker and slow-query log as the kernel.
+
+```ts
+import { Db } from '@openv/sdk-server';
+
+export const migrated = Db.migrate(); // once, at startup; await it before any query
+
+const rows = await Db.query<{ id: number }>('SELECT id FROM ov_example_greetings WHERE account_id = ?', [42]);
+if (!rows.ok) return; // rows.reason: a ModuleDbFailure
+```
+
+- **Ownership:** a module may only name `ov_*` tables its own migrations create. Anything else is refused with
+  `foreign_table` (and fails `pnpm check`, `invariants: table-ownership`). Data from another resource comes through
+  the SDK (hooks, RPCs, ledger), never SQL. A migration that creates or touches another resource's table stops
+  that module's migrations.
+- **Order:** queries before `Db.migrate()` has succeeded are refused with `not_migrated`.
+- **Parameters:** `?` placeholders with strings, numbers, booleans or `null`; never build SQL from input. SQL strings
+  live in `src/server/<module>/services/` (`invariants: sql-location`).
+- **Transactions:** `Db.transaction([{ sql, params, requireRow }, …])` runs the statements in one `oxmysql`
+  transaction. A statement with `requireRow: true` that changes (or selects) no row rolls everything back with
+  `no_row`. Results come back per statement: rows for a `SELECT`, `{ insertId, affectedRows }` otherwise.
+- **Failures** (`ModuleDbFailure`): `db_unavailable`, `db_timeout_unknown`, `db_error`, `not_migrated`,
+  `foreign_table`, `no_row`. Nothing throws for a database failure.
+- **Money** never goes in a module table: balances live in the ledger.
 
 ## Module rules
 

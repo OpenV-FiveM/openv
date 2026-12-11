@@ -61,6 +61,19 @@ logged.** All tuning convars are listed in the [Convars Reference](/reference/co
 - One statement per query: no `DELIMITER`, stored procedures or triggers. Comments (`--`, `#`, `/* */`) are fine.
 - Every table is prefixed `ov_`, owned by exactly one resource, `InnoDB`, `utf8mb4`, with times as `DATETIME(3)` UTC.
 
+## Module tables
+
+Modules create their own tables through `Db.migrate()` ([SDK: Database](/reference/sdk/#database)), named
+`ov_<module>_*`. The kernel refuses module SQL that names a table the module doesn't own.
+
+### `ov_example_greetings` (`openv-example`, migration `0001_create_example_greetings.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `account_id` | `INT UNSIGNED` | Primary key; the account that greeted |
+| `greetings` | `INT UNSIGNED` | How many times |
+| `last_at` | `DATETIME(3)` | Last greeting (UTC) |
+
 ## Tables owned by `openv-core`
 
 ### `ov_schema_migrations`

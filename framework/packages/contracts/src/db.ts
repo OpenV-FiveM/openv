@@ -41,3 +41,28 @@ export const DB_CONVARS = {
   breakerThreshold: { name: 'openv_db_breaker_threshold', default: 5 },
   breakerCooldownMs: { name: 'openv_db_breaker_cooldown_ms', default: 10_000 },
 } as const;
+
+/**
+ * Module SQL through the SDK (docs/reference/sdk.md#database). A module reads and writes only the `ov_*` tables its
+ * own migrations create.
+ */
+export type ModuleDbFailure =
+  | DbFailure
+  /** `Db.migrate()` failed or hasn't finished, so the kernel doesn't know which tables this module owns. */
+  | 'not_migrated'
+  /** The SQL names an `ov_*` table another resource owns. */
+  | 'foreign_table'
+  /** A transaction statement marked `requireRow` changed no row; everything was rolled back. */
+  | 'no_row';
+
+export type SqlParam = string | number | boolean | null;
+
+export interface SqlStatement {
+  sql: string;
+  params?: SqlParam[];
+  /** Roll the whole transaction back with `no_row` if this statement changes no row. */
+  requireRow?: boolean;
+}
+
+/** One statement's result inside a transaction: rows for SELECT, the insert id or affected rows otherwise. */
+export type SqlStatementResult = Record<string, unknown>[] | { insertId: number; affectedRows: number };

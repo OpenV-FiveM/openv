@@ -49,7 +49,7 @@ Inventoried 2026-12-10 from `docs/05-roadmap.md`, Framework-V (`packages/core-se
 | System | Notes | Resource | Status |
 | :--- | :--- | :--- | :--- |
 | Kernel exports | one typed export surface on `openv-core` that every SDK call goes through; per-resource teardown | `openv-core` | Done |
-| Server SDK | RPC and events, ledger, permissions, zones, config records, telemetry, state, routing buckets | `@openv/sdk-server` | Done |
+| Server SDK | RPC and events, ledger, permissions, zones, config records, telemetry, state, routing buckets, module database (own tables and migrations) | `@openv/sdk-server` | Done |
 | Client SDK | RPC and events, zones, state, keybinds, the local character | `@openv/sdk-client` | In progress |
 | Hooks | named hooks modules join with priorities (`characters:created`, `characters:spawnOverride`, …); a failing handler is logged and skipped | `openv-core` + SDK | Done |
 | Scheduler | cron and interval jobs with pause, resume and skip, on the shared UTC cron | SDK | Done |

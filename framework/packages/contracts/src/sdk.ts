@@ -16,6 +16,7 @@ import type { BucketOptions, RoutingFailure } from './routing.ts';
 import type { Vec3 } from './spatial.ts';
 import type { StateFailure, StateTarget } from './state.ts';
 import type { ConfigFailure } from './config.ts';
+import type { ModuleDbFailure, SqlParam, SqlStatement, SqlStatementResult } from './db.ts';
 import type { LogLevel, TelemetryEventName } from './telemetry.ts';
 
 /**
@@ -116,6 +117,37 @@ export interface KernelServerExports {
   stateSet(target: StateTarget, key: string, value: unknown): Result<true, StateFailure>;
   telemetryRecord(name: TelemetryEventName, input: ModuleTelemetry): Result<true, TelemetryFailure>;
   logWrite(level: LogLevel, scope: string, message: string, fields: Record<string, unknown> | null): void;
+  /** Applies this resource's pending migrations; resolves to the files newly applied. */
+  dbMigrate(): Promise<Result<string[], ModuleDbFailure>>;
+  dbQuery(
+    sql: string,
+    params: SqlParam[],
+    correlationId: string | null,
+  ): Promise<Result<Record<string, unknown>[], ModuleDbFailure>>;
+  dbSingle(
+    sql: string,
+    params: SqlParam[],
+    correlationId: string | null,
+  ): Promise<Result<Record<string, unknown> | null, ModuleDbFailure>>;
+  dbScalar(
+    sql: string,
+    params: SqlParam[],
+    correlationId: string | null,
+  ): Promise<Result<unknown, ModuleDbFailure>>;
+  dbInsert(
+    sql: string,
+    params: SqlParam[],
+    correlationId: string | null,
+  ): Promise<Result<number, ModuleDbFailure>>;
+  dbUpdate(
+    sql: string,
+    params: SqlParam[],
+    correlationId: string | null,
+  ): Promise<Result<number, ModuleDbFailure>>;
+  dbTransaction(
+    statements: SqlStatement[],
+    correlationId: string | null,
+  ): Promise<Result<SqlStatementResult[], ModuleDbFailure>>;
 }
 
 export interface KernelClientExports {
@@ -170,6 +202,13 @@ export const KERNEL_SERVER_EXPORTS = [
   'stateSet',
   'telemetryRecord',
   'logWrite',
+  'dbMigrate',
+  'dbQuery',
+  'dbSingle',
+  'dbScalar',
+  'dbInsert',
+  'dbUpdate',
+  'dbTransaction',
 ] as const satisfies readonly (keyof KernelServerExports)[];
 
 export const KERNEL_CLIENT_EXPORTS = [
