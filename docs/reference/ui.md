@@ -247,7 +247,8 @@ key prompts are light key caps.
 
 The root font size follows the game resolution (16 px at 1080 lines, 12–32 px), so everything sized in `rem`
 scales. Fonts (OFL-1.1, `@fontsource`) and icons (Lucide, ISC) are bundled with their licences in `licenses/`; the
-page never loads anything from the network. No `backdrop-filter` (refused by `pnpm check`).
+page never loads anything from the network. No `backdrop-filter` (refused by `pnpm check`). Scrollbars are themed
+once for the whole page (thin, on the panel colours, no arrow buttons), so every scrolling view matches.
 
 ## Page protocol
 
@@ -264,9 +265,14 @@ Client → page pushes (`SendNUIMessage`, queued until the page is ready) and pa
 pnpm ui:dev
 ```
 
-serves the page in a browser with a mock client and a toolbar (each notification type, persistent, clear,
-progress and cancel, prompt, info, input, list, menu, characters, idle warning, control plane (sample doctor report), confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
-never built, bundled or committed.
+serves the page in a browser with a mock client, over a backdrop from `design/ui-backdrops/` on the owner's disk.
+Backdrops are served by the preview only: never built, bundled or committed.
+
+A menu docked on the left, styled like the staff sidebar, opens every screen, grouped: **Notifications** (each type, persistent, remove, clear),
+**Progress**, **Prompts and overlays** (action prompt, info overlay, idle warning), **Dialogs** (confirm, input, list
+menu, settings menu) and **Screens** (character screen, Control Plane with a sample doctor report and a sample
+Tax rules and Character rules kept in memory). **Close all views** closes everything open. While the menu shows, the
+game screen sits to its right so the menu never covers a view; **Hide** folds it into a tab.
 
 ## Not built yet
 

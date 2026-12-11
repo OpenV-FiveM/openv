@@ -60,6 +60,12 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `kernel:probe` | server → client | answers `null`; used by `ping <source>` |
 | `controlPlane:sections` | client → server | the Control Plane sections the caller may see ([Control Plane](/reference/control-plane/)) |
 | `controlPlane:doctor` | client → server | the doctor report; needs `system.diagnostics.doctor.read` |
+| `controlPlane:configNamespaces` | client → server | the config namespaces the caller may edit, with JSON Schema and keys |
+| `controlPlane:configRecord` | client → server | one config key: live value, draft, changes and history |
+| `controlPlane:configDraft` | client → server | saves a config key's draft (whole value) |
+| `controlPlane:configPublish` | client → server | publishes a config key's draft, with a reason |
+| `controlPlane:configRollback` | client → server | publishes a config key's earlier version again, with a reason |
+| `controlPlane:configDiscard` | client → server | discards a config key's draft |
 | `kernel:permissionProbe` | client → server | answers `{ allowed: true }` only to holders of `system.kernel.diagnostics.probe` |
 | `characters:list` | client → server | your characters and limit ([Characters](/reference/characters/)) |
 | `characters:create` | client → server | create a character; name, date of birth and limit rules apply ([Characters](/reference/characters/)) |

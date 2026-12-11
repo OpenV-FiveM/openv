@@ -33,21 +33,23 @@ export interface ConfigChange {
   after: unknown;
 }
 
-export type ConfigFailure =
-  | 'unknown_namespace'
-  | 'invalid_key'
-  | 'invalid_payload'
-  | 'too_large'
-  | 'rejected'
-  | 'no_draft'
-  | 'not_found'
-  | 'unchanged'
-  | 'reason_required'
-  | 'forbidden'
-  | 'conflict'
-  | 'db_unavailable'
-  | 'db_timeout_unknown'
-  | 'db_error';
+export const CONFIG_FAILURES = [
+  'unknown_namespace',
+  'invalid_key',
+  'invalid_payload',
+  'too_large',
+  'rejected',
+  'no_draft',
+  'not_found',
+  'unchanged',
+  'reason_required',
+  'forbidden',
+  'conflict',
+  'db_unavailable',
+  'db_timeout_unknown',
+  'db_error',
+] as const;
+export type ConfigFailure = (typeof CONFIG_FAILURES)[number];
 
 export const configNamespaceSchema = z.string().check(z.regex(CONFIG_NAMESPACE_PATTERN));
 export const configKeySchema = z.string().check(z.regex(CONFIG_KEY_PATTERN));
@@ -68,6 +70,46 @@ export const KERNEL_CONFIG_NAMESPACES = {
   queue: 'access.queue',
 } as const;
 
+/** How the Control Plane names a namespace for staff: a menu group, a plain name and one line on what it holds. */
+export interface ConfigNamespaceInfo {
+  group: string;
+  label: string;
+  description: string;
+}
+
+export const KERNEL_CONFIG_INFO: Record<string, ConfigNamespaceInfo> = {
+  [KERNEL_CONFIG_NAMESPACES.taxRules]: {
+    group: 'Economy',
+    label: 'Tax rules',
+    description: 'Taxes the ledger takes from payments, one rule per tax.',
+  },
+  [KERNEL_CONFIG_NAMESPACES.zones]: {
+    group: 'World',
+    label: 'Zones',
+    description: 'Named areas of the map that other systems check players against.',
+  },
+  [KERNEL_CONFIG_NAMESPACES.characterRules]: {
+    group: 'Characters',
+    label: 'Character rules',
+    description: 'How many characters a player may have and the rules for making them.',
+  },
+  [KERNEL_CONFIG_NAMESPACES.spawnPoints]: {
+    group: 'Characters',
+    label: 'Spawn points',
+    description: 'Where characters can choose to spawn.',
+  },
+  [KERNEL_CONFIG_NAMESPACES.access]: {
+    group: 'Server access',
+    label: 'Whitelist',
+    description: 'Whether only whitelisted players may join.',
+  },
+  [KERNEL_CONFIG_NAMESPACES.queue]: {
+    group: 'Server access',
+    label: 'Join queue',
+    description: 'Queue priority and timings while the server is full.',
+  },
+};
+
 /**
  * A config namespace a module owns (docs/reference/config.md#module-namespaces). Declared here so the kernel holds
  * the schema; the owning resource registers it by name with SDK `Config.register`.
@@ -83,9 +125,29 @@ export interface ConfigNamespaceDefinition<T = unknown> {
   permission: PermissionDefinition;
   /** Seed defaults by key. */
   defaults?: Readonly<Record<string, T>>;
+  /** How the Control Plane names it; without it, the namespace id is shown. */
+  info?: ConfigNamespaceInfo;
 }
 
 export const defineConfigNamespace = <T>(
   namespace: string,
   options: Omit<ConfigNamespaceDefinition<T>, 'kind' | 'namespace'>,
 ): ConfigNamespaceDefinition<T> => ({ kind: 'config', namespace, ...options });
+
+/** A namespace as the Control Plane edits it: its JSON Schema (for forms) and every key it knows. */
+export interface EditableNamespace {
+  namespace: string;
+  /** Plain names for the Control Plane's menus. */
+  info: ConfigNamespaceInfo | null;
+  /** The schema as JSON Schema; null when it can't be expressed (the editor falls back to JSON). */
+  jsonSchema: unknown;
+  keys: { key: string; publishedVersion: number | null; hasDefault: boolean; draftVersion: number | null }[];
+}
+
+/** One key: what is live (published, else the default) and the open draft, both with defaults merged in. */
+export interface ConfigRecordState {
+  live: unknown;
+  publishedVersion: number | null;
+  draft: unknown;
+  draftVersion: number | null;
+}

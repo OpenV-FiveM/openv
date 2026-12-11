@@ -14,6 +14,19 @@ None.
 
 ## 2026-12-11
 
+- **UI feedback (owner):** the `pnpm ui:dev` preview menu matches the staff sidebar (docked left, display font,
+  icons, grouped), and the game screen sits beside it. Config is a plain-English menu, **Config › Tax rules › Sales**,
+  then the settings, with the areas also listed under Config in the staff sidebar; areas carry a group, a plain name and a description declared in contracts
+  (`KERNEL_CONFIG_INFO`, module `info`), and one-entry areas open their settings directly. Changed fields show
+  their live value, and disabled kit buttons look disabled.
+
+- **Control Plane Config editor:** the Config section lists only the namespaces whose node the player holds (no
+  separate section node, per docs/03 §B.5), and every call runs with the player's own permissions through kernel
+  exports only `openv-control-plane` may call. Forms are generated from each namespace's JSON Schema (`zod/mini`'s
+  `toJSONSchema`); shapes the form can't draw fall back to JSON. The panel saves the whole value as the draft
+  (replace, so removed optional fields stay removed); the `config` console command keeps merging patches. One key at
+  a time for now; change sets and client deltas follow.
+
 - **Control Plane, first slice:** `openv-control-plane` (in `[core]`, SDK-only like a module) opens with Sandbox's
   `admin_menu` bind (Home). Its look follows the owner's admin mockup (left nav, table, detail panel). Sections show
   only to holders of their node and every section call is re-checked on the server; the first section is Doctor

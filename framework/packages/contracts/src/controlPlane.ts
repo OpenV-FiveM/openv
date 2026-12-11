@@ -1,4 +1,5 @@
 import { z } from 'zod/mini';
+import { CONFIG_FAILURES, configKeySchema, configNamespaceSchema } from './config.ts';
 import { defineKeybind } from './keybinds.ts';
 import type { PermissionDefinition } from './rbac.ts';
 import { defineRpc } from './rpc.ts';
@@ -18,9 +19,13 @@ export const CONTROL_PLANE_PERMISSIONS = {
   },
 } as const satisfies Record<string, PermissionDefinition>;
 
-/** Sections in nav order, each with the node that shows it. */
+/**
+ * Sections in nav order, each with the node that shows it. Config has none: it shows when the viewer may edit at least
+ * one namespace, and lists only those (each namespace declares its own node).
+ */
 export const CONTROL_PLANE_SECTIONS = {
   doctor: { label: 'Doctor', node: CONTROL_PLANE_PERMISSIONS.doctorRead.node },
+  config: { label: 'Config', node: null },
 } as const;
 export type ControlPlaneSection = keyof typeof CONTROL_PLANE_SECTIONS;
 const SECTION_IDS = Object.keys(CONTROL_PLANE_SECTIONS) as [ControlPlaneSection, ...ControlPlaneSection[]];
@@ -40,6 +45,39 @@ export const doctorReportSchema = z.object({
   ),
 });
 
+const configFailed = z.object({
+  ok: z.literal(false),
+  reason: z.enum(CONFIG_FAILURES),
+  message: z.optional(z.string()),
+});
+const configOutcome = <T extends z.ZodMiniType>(value: T) =>
+  z.union([z.object({ ok: z.literal(true), value }), configFailed]);
+
+const recordRef = { namespace: configNamespaceSchema, key: configKeySchema };
+const reasonSchema = z.string().check(z.trim(), z.minLength(1), z.maxLength(200));
+const changeSchema = z.object({ path: z.string(), before: z.unknown(), after: z.unknown() });
+const changedSchema = z.object({ version: z.number(), changes: z.array(changeSchema) });
+
+export const configRecordViewSchema = z.object({
+  live: z.unknown(),
+  publishedVersion: z.nullable(z.number()),
+  draft: z.unknown(),
+  draftVersion: z.nullable(z.number()),
+  changes: z.array(changeSchema),
+  history: z.array(
+    z.object({
+      version: z.number(),
+      status: z.enum(['draft', 'published', 'superseded', 'discarded']),
+      author: z.string(),
+      reason: z.nullable(z.string()),
+      createdAt: z.number(),
+      publishedAt: z.nullable(z.number()),
+    }),
+  ),
+});
+
+const EDIT = { perSecond: 2, burst: 5 };
+
 export const CONTROL_PLANE_RPCS = {
   /** The sections this player may see (empty: no access) and who they are. */
   sections: defineRpc('controlPlane:sections', {
@@ -53,6 +91,56 @@ export const CONTROL_PLANE_RPCS = {
     output: doctorReportSchema,
     permission: CONTROL_PLANE_PERMISSIONS.doctorRead.node,
     rateLimit: { perSecond: 1, burst: 2 },
+  }),
+  /** The namespaces this player may edit: JSON Schema for the form and every key. */
+  configNamespaces: defineRpc('controlPlane:configNamespaces', {
+    input: z.optional(z.null()),
+    output: configOutcome(
+      z.array(
+        z.object({
+          namespace: z.string(),
+          info: z.nullable(z.object({ group: z.string(), label: z.string(), description: z.string() })),
+          jsonSchema: z.unknown(),
+          keys: z.array(
+            z.object({
+              key: z.string(),
+              publishedVersion: z.nullable(z.number()),
+              hasDefault: z.boolean(),
+              draftVersion: z.nullable(z.number()),
+            }),
+          ),
+        }),
+      ),
+    ),
+    rateLimit: EDIT,
+  }),
+  /** One key: live value, open draft, its diff and the version history. */
+  configRecord: defineRpc('controlPlane:configRecord', {
+    input: z.object(recordRef),
+    output: configOutcome(configRecordViewSchema),
+    rateLimit: EDIT,
+  }),
+  /** Saves the whole value as the key's draft (checked against the schema). */
+  configDraft: defineRpc('controlPlane:configDraft', {
+    input: z.object({ ...recordRef, value: z.unknown() }),
+    output: configOutcome(changedSchema),
+    rateLimit: EDIT,
+  }),
+  configPublish: defineRpc('controlPlane:configPublish', {
+    input: z.object({ ...recordRef, reason: reasonSchema }),
+    output: configOutcome(changedSchema),
+    rateLimit: EDIT,
+  }),
+  /** Publishes a new version equal to an earlier one. */
+  configRollback: defineRpc('controlPlane:configRollback', {
+    input: z.object({ ...recordRef, version: z.number().check(z.int(), z.positive()), reason: reasonSchema }),
+    output: configOutcome(changedSchema),
+    rateLimit: EDIT,
+  }),
+  configDiscard: defineRpc('controlPlane:configDiscard', {
+    input: z.object(recordRef),
+    output: configOutcome(z.literal(true)),
+    rateLimit: EDIT,
   }),
 } as const;
 

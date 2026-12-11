@@ -16,7 +16,13 @@ import type { KeyEdge } from './keybinds.ts';
 import type { BucketOptions, RoutingFailure } from './routing.ts';
 import type { Vec3 } from './spatial.ts';
 import type { StateFailure, StateTarget } from './state.ts';
-import type { ConfigFailure } from './config.ts';
+import type {
+  ConfigChange,
+  ConfigFailure,
+  ConfigRecord,
+  ConfigRecordState,
+  EditableNamespace,
+} from './config.ts';
 import type { Character } from './characters.ts';
 import type { DbFailure, ModuleDbFailure, SqlParam, SqlStatement, SqlStatementResult } from './db.ts';
 import type { LogLevel, TelemetryEventName } from './telemetry.ts';
@@ -90,6 +96,48 @@ export interface KernelServerExports {
   permHas(source: number, node: string): Promise<boolean>;
   /** Runs the doctor checks (docs/reference/commands.md `doctor`). */
   diagnosticsDoctor(): Promise<DoctorReport>;
+  // Config records for a player (openv-control-plane only; the player's own permissions apply).
+  configEditable(source: number): Promise<Result<EditableNamespace[], ConfigFailure>>;
+  configState(
+    source: number,
+    namespace: string,
+    key: string,
+  ): Promise<Result<ConfigRecordState, ConfigFailure>>;
+  /** Saves `value` (the whole value, not a patch) as the key's draft. */
+  configDraft(
+    source: number,
+    namespace: string,
+    key: string,
+    value: unknown,
+    correlationId: CorrelationId,
+  ): Promise<Result<{ version: number; changes: ConfigChange[] }, ConfigFailure>>;
+  configDiff(source: number, namespace: string, key: string): Promise<Result<ConfigChange[], ConfigFailure>>;
+  configHistory(
+    source: number,
+    namespace: string,
+    key: string,
+  ): Promise<Result<ConfigRecord[], ConfigFailure>>;
+  configPublish(
+    source: number,
+    namespace: string,
+    key: string,
+    reason: string,
+    correlationId: CorrelationId,
+  ): Promise<Result<{ version: number; changes: ConfigChange[] }, ConfigFailure>>;
+  configRollback(
+    source: number,
+    namespace: string,
+    key: string,
+    version: number,
+    reason: string,
+    correlationId: CorrelationId,
+  ): Promise<Result<{ version: number; changes: ConfigChange[] }, ConfigFailure>>;
+  configDiscard(
+    source: number,
+    namespace: string,
+    key: string,
+    correlationId: CorrelationId,
+  ): Promise<Result<true, ConfigFailure>>;
   ledgerTransfer(request: ModuleTransfer): Promise<Result<TransferReceipt, ModuleTransferFailure>>;
   ledgerReverse(request: ModuleReversal): Promise<Result<TransferReceipt, TransferFailure>>;
   ledgerOpenAccount(owner: string, kind: string): Promise<Result<LedgerAccount, string>>;
@@ -201,6 +249,14 @@ export const KERNEL_SERVER_EXPORTS = [
   'rpcCompleteTimedAction',
   'permHas',
   'diagnosticsDoctor',
+  'configEditable',
+  'configState',
+  'configDraft',
+  'configDiff',
+  'configHistory',
+  'configPublish',
+  'configRollback',
+  'configDiscard',
   'ledgerTransfer',
   'ledgerReverse',
   'ledgerOpenAccount',

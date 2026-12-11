@@ -127,8 +127,9 @@ Rules:
 - **Diff-from-default:** modules ship seed defaults in code; a record stores only what differs, so improved defaults
   reach every untouched field.
 
-**Built (Phase 1):** the record engine and the `config` console command (`docs/reference/config.md`). Change sets,
-JSON Schema export for forms and keyed client deltas arrive with the Control Plane.
+**Built (Phase 1):** the record engine and the `config` console command (`docs/reference/config.md`). **Built
+(Phase 3):** JSON Schema export and the generated forms of the Control Plane's Config section
+(`docs/reference/control-plane.md`). Change sets and keyed client deltas follow.
 
 ### B.3 Workflow: `Draft → Validate → Diff → Publish → (Rollback)`
 

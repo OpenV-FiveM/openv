@@ -8,7 +8,8 @@ description: Versioned config records in OpenV, from draft to publish and rollba
 > **Status:** Phase 1. The record engine (draft, diff, publish, discard, rollback), the `economy.taxRules` and
 > `spatial.zones` namespaces
 > and the `config` console command are built; modules register their own namespaces through the SDK
-> ([Module namespaces](#module-namespaces)). The Control Plane forms, change sets and client delta pushes come in Phase 3. Design:
+> ([Module namespaces](#module-namespaces)). The Control Plane edits records in game ([Control Plane: Config](/reference/control-plane/#config)), with
+> forms generated from each schema's JSON Schema; change sets and client delta pushes come later in Phase 3. Design:
 > [Control Plane & UI §B.2–B.3](/03-control-plane-and-ui/).
 
 Everything that would otherwise be hard-coded (prices, tax rates, toggles, zones, tunables) is a **config record**:
@@ -70,7 +71,8 @@ channel in production ([Telemetry Reference](/reference/telemetry/)).
 ## Module namespaces
 
 A module declares its namespace in `@openv/contracts` with `defineConfigNamespace`: name, owning resource, schema,
-schema version, permission node (declared in the module's permission group) and seed defaults. The kernel keeps the
+schema version, permission node (declared in the module's permission group), seed defaults and, optionally,
+`info` (`group`, `label`, `description`): the plain names the [Control Plane](/reference/control-plane/#config) shows. The kernel keeps the
 schema; the module registers by name when it starts and gets every published value back:
 
 ```ts

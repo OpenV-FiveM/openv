@@ -39,7 +39,8 @@ Rules:
    `pnpm build` and `pnpm docs:build`, so table ownership, the single NUI host and the docs rules see the whole
    framework.
 4. **Each resource repo has its own CI.** It checks out the hub at `main`, puts itself in place of its submodule,
-   and runs the same commands for that resource. On a version tag it attaches a built zip (`fxmanifest.lua`, `dist/`,
+   and runs the same commands for that resource. A resource with module views (`views: true`) also fetches the
+   `openv-ui` submodule, whose kit its views use. On a version tag it attaches a built zip (`fxmanifest.lua`, `dist/`,
    `migrations/`) to a GitHub release: what server owners download.
 5. **New resource repos are created only when their phase opens**; never as placeholders.
 

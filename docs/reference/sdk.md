@@ -54,6 +54,7 @@ Pattern: Framework-V `fv-core/src/server/api/install.ts` and `packages/core-serv
 | Diagnostics | `Diagnostics.doctor()` → the doctor report (as the `doctor` command) | `diagnosticsDoctor` |
 | Ledger | `Ledger.transfer(request)`, `Ledger.reverse(request)`, `Ledger.openAccount(owner, kind)`, `Ledger.accounts(owner)` | `ledgerTransfer`, `ledgerReverse`, `ledgerOpenAccount`, `ledgerAccounts` |
 | Config | `Config.register(def, onChange)` (a namespace this module declares), `Config.published(namespace)` | `configRegister`, `configPublished` |
+| Config editing | `Config.edit.namespaces/state/draft/diff/history/publish/rollback/discard(source, …)`: config records for a player, with that player's permissions. Only `openv-control-plane` may call them (others get `forbidden`) | `configEditable`, `configState`, `configDraft`, `configDiff`, `configHistory`, `configPublish`, `configRollback`, `configDiscard` |
 | Zones | `Zones.ofPlayer(source)`, `Zones.contains(source, id)`, `Zones.at(point, bucket)` | `zonesOfPlayer`, `zonesContain`, `zonesAt` |
 | Routing | `Routing.create(options)`, `Routing.named(name, options)`, `Routing.find(name)`, `Routing.bucketOf(source)`, `Routing.movePlayer(source, bucket)`, `Routing.moveEntity(entity, bucket)`, `Routing.release(bucket)` | `routingCreate`, `routingNamed`, `routingFind`, `routingBucketOf`, `routingMovePlayer`, `routingMoveEntity`, `routingRelease` |
 | State | `State.player(source, key, value)`, `State.entity(entity, key, value)`, `State.global(key, value)` | `stateSet` |

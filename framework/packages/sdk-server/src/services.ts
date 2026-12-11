@@ -1,6 +1,7 @@
 import type {
   BucketOptions,
   ConfigNamespaceDefinition,
+  CorrelationId,
   Character,
   DbFailure,
   DoctorReport,
@@ -61,6 +62,27 @@ export const Config = {
   published<T = unknown>(namespace: string): Result<Map<string, T>, ConfigFailure> {
     const values = core().configPublished(namespace);
     return values.ok ? { ok: true, value: new Map(values.value as [string, T][]) } : values;
+  },
+  /** Editing records for a player, with that player's permissions. Only openv-control-plane may call these. */
+  edit: {
+    namespaces: (source: number) => core().configEditable(source),
+    state: (source: number, namespace: string, key: string) => core().configState(source, namespace, key),
+    draft: (source: number, namespace: string, key: string, value: unknown, correlationId: CorrelationId) =>
+      core().configDraft(source, namespace, key, value, correlationId),
+    diff: (source: number, namespace: string, key: string) => core().configDiff(source, namespace, key),
+    history: (source: number, namespace: string, key: string) => core().configHistory(source, namespace, key),
+    publish: (source: number, namespace: string, key: string, reason: string, correlationId: CorrelationId) =>
+      core().configPublish(source, namespace, key, reason, correlationId),
+    rollback: (
+      source: number,
+      namespace: string,
+      key: string,
+      version: number,
+      reason: string,
+      correlationId: CorrelationId,
+    ) => core().configRollback(source, namespace, key, version, reason, correlationId),
+    discard: (source: number, namespace: string, key: string, correlationId: CorrelationId) =>
+      core().configDiscard(source, namespace, key, correlationId),
   },
 };
 

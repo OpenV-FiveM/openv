@@ -1,13 +1,14 @@
 ---
 title: Control Plane
-description: openv-control-plane, the in-game staff panel - opening it, sections and the nodes that show them, and the Doctor section.
+description: openv-control-plane, the in-game staff panel - opening it, sections and the nodes that show them, the Doctor section and the Config editor.
 ---
 
 # Control Plane
 
-> **Status:** Phase 3, first slice. The panel shell and the **Doctor** section are built. Config editing (Draft →
-> Validate → Diff → Publish → Rollback), players and sessions, roles, taxes, the ledger explorer, the live monitor,
-> correlation search and the 3D builders follow ([Feature catalogue](/feature-catalogue/)).
+> **Status:** Phase 3. The panel shell, the **Doctor** section and the **Config** editor (Draft → Validate → Diff →
+> Publish → Rollback, one key at a time) are built. Change sets, keyed client deltas, players and sessions, roles,
+> taxes, the ledger explorer, the live monitor, correlation search and the 3D builders follow
+> ([Feature catalogue](/feature-catalogue/)).
 
 `openv-control-plane` is the in-game staff panel over config records and the kernel's operator tools
 (`docs/03-control-plane-and-ui.md` Part B). Its screens are module views rendered inside `openv-ui`
@@ -29,6 +30,7 @@ server** (the RPC declares the permission in contracts), so a modified client ga
 | Section | Node | Risk tier | What it shows |
 | :--- | :--- | :--- | :--- |
 | Doctor | `system.diagnostics.doctor.read` | `low` | Every `doctor` check, problems first, with the fix for each |
+| Config | each namespace's own node | per namespace | The [config records](/reference/config/) of every namespace the player may edit |
 
 The `owner` role holds `*`, so it sees every section. To let a role see one, add its node to the role
 ([Permissions](/reference/permissions/)).
@@ -39,9 +41,53 @@ The [`doctor`](/reference/commands/) console command as a screen: the overall st
 check (status, area, message), failures and warnings first. Selecting a check shows its id, message and **How to
 fix**. **Run again** reruns the checks (`controlPlane:doctor`, at most one call a second).
 
+## Config
+
+The [config record](/reference/config/) lifecycle as a screen. The section shows when the player holds the node of at
+least one namespace, and lists only those namespaces (`economy.taxRules` needs
+`economy.ledger.taxes.publish`, for example). Every call acts with the player's own permissions: the kernel checks the namespace's node again.
+
+Config works like a menu, in plain words: **Config › Tax rules › Sales**, then the settings. Opening **Config** in
+the staff sidebar lists its areas under it, so an area is one click away; a dot marks areas with open drafts. The
+breadcrumb under the title goes back to any step.
+
+1. **Pick an area.** Areas are grouped (Economy, Characters, Server access, World…), each with a plain name and one
+   line on what it holds. **Search settings** filters them. An area with open drafts says how many.
+2. **Pick an entry**, for areas that hold several (one tax rule each in Tax rules). Each shows its live version or
+   `default` (nothing published, the built-in default applies), and `draft` when a draft is open. **Add a new entry**
+   starts one that doesn't exist yet. Areas with a single entry (Character rules, Whitelist, Join queue) skip this step.
+3. **Change the settings.** The form is generated from the area's schema (its JSON Schema), with field names in words
+   (`maxCharacters` → "Max characters"): text, numbers with their limits, On / Off, choices, lists, nested groups,
+   optional fields and values that can be unset. A line under the title says where the entry stands and what to do
+   next. Each field that differs from what is live is marked with its live value ("was 10"). Shapes the form can't
+   draw are edited as JSON; **Edit as JSON** switches the whole value to raw JSON. Leaving with unsaved changes asks
+   first.
+4. **Save draft** sends the whole value. The server checks it and names the field if it fails (`invalid_payload`).
+   Nothing changes for players. **Undo changes** returns to the saved draft; **Discard draft** throws it away.
+5. **Review & publish** lists each change (`Rate 10 → 12`). **Publish draft** needs a reason; while it can't be
+   pressed, the line under it says why. The area's own checks run, then the new version applies at once.
+6. **History** lists every published version with its author, time (UTC) and reason; the live one is marked.
+   **Go back to this version** asks for its own reason, then publishes a new version equal to it.
+
+Area names come from contracts: `KERNEL_CONFIG_INFO` for openv-core's namespaces, and the `info` field (`group`,
+`label`, `description`) a module gives `defineConfigNamespace`. Without one, the namespace id is shown under
+**Other**.
+
+A draft sent from the panel can be at most 32 KB (the RPC payload limit), below the engine's own 65 536-character
+limit.
+
 ## RPCs
 
 | Name | Direction | Permission | Answers |
 | :--- | :--- | :--- | :--- |
 | `controlPlane:sections` | client → server | none | the sections the caller may see and their player name |
 | `controlPlane:doctor` | client → server | `system.diagnostics.doctor.read` | the doctor report |
+| `controlPlane:configNamespaces` | client → server | per namespace | the namespaces the caller may edit: JSON Schema and keys |
+| `controlPlane:configRecord` | client → server | the namespace's node | one key: live value, open draft, its changes, history |
+| `controlPlane:configDraft` | client → server | the namespace's node | saves the whole value as the key's draft |
+| `controlPlane:configPublish` | client → server | the namespace's node | publishes the draft (reason required) |
+| `controlPlane:configRollback` | client → server | the namespace's node | publishes a new version equal to an earlier one |
+| `controlPlane:configDiscard` | client → server | the namespace's node | throws the open draft away |
+
+Config failures are answered as `{ ok: false, reason, message? }` with the [config failure
+reasons](/reference/config/#failure-reasons).

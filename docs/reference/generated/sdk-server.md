@@ -126,6 +126,32 @@ Published values with defaults merged in.
 published<T = unknown>(namespace: string): Result<Map<string, T>, ConfigFailure>
 ```
 
+### `Config.edit`
+
+Editing records for a player, with that player's permissions. Only openv-control-plane may call these.
+
+```ts
+edit: {
+    namespaces: (source: number) => Promise<Result<import("@openv/contracts").EditableNamespace[], "conflict" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "forbidden" | "invalid_key" | "invalid_payload" | "no_draft" | "not_found" | "reason_required" | "rejected" | "too_large" | "unchanged" | "unknown_namespace">>;
+    state: (source: number, namespace: string, key: string) => Promise<Result<import("@openv/contracts").ConfigRecordState, "conflict" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "forbidden" | "invalid_key" | "invalid_payload" | "no_draft" | "not_found" | "reason_required" | "rejected" | "too_large" | "unchanged" | "unknown_namespace">>;
+    draft: (source: number, namespace: string, key: string, value: unknown, correlationId: CorrelationId) => Promise<Result<{
+        version: number;
+        changes: import("@openv/contracts").ConfigChange[];
+    }, "conflict" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "forbidden" | "invalid_key" | "invalid_payload" | "no_draft" | "not_found" | "reason_required" | "rejected" | "too_large" | "unchanged" | "unknown_namespace">>;
+    diff: (source: number, namespace: string, key: string) => Promise<Result<import("@openv/contracts").ConfigChange[], "conflict" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "forbidden" | "invalid_key" | "invalid_payload" | "no_draft" | "not_found" | "reason_required" | "rejected" | "too_large" | "unchanged" | "unknown_namespace">>;
+    history: (source: number, namespace: string, key: string) => Promise<Result<import("@openv/contracts").ConfigRecord[], "conflict" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "forbidden" | "invalid_key" | "invalid_payload" | "no_draft" | "not_found" | "reason_required" | "rejected" | "too_large" | "unchanged" | "unknown_namespace">>;
+    publish: (source: number, namespace: string, key: string, reason: string, correlationId: CorrelationId) => Promise<Result<{
+        version: number;
+        changes: import("@openv/contracts").ConfigChange[];
+    }, "conflict" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "forbidden" | "invalid_key" | "invalid_payload" | "no_draft" | "not_found" | "reason_required" | "rejected" | "too_large" | "unchanged" | "unknown_namespace">>;
+    rollback: (source: number, namespace: string, key: string, version: number, reason: string, correlationId: CorrelationId) => Promise<Result<{
+        version: number;
+        changes: import("@openv/contracts").ConfigChange[];
+    }, "conflict" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "forbidden" | "invalid_key" | "invalid_payload" | "no_draft" | "not_found" | "reason_required" | "rejected" | "too_large" | "unchanged" | "unknown_namespace">>;
+    discard: (source: number, namespace: string, key: string, correlationId: CorrelationId) => Promise<Result<true, "conflict" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "forbidden" | "invalid_key" | "invalid_payload" | "no_draft" | "not_found" | "reason_required" | "rejected" | "too_large" | "unchanged" | "unknown_namespace">>;
+}
+```
+
 ## `Diagnostics`
 
 The kernel's diagnostics.

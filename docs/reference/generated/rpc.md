@@ -142,6 +142,180 @@ output: {
 }
 ```
 
+## `controlPlane:configDiscard`
+
+- Rate limit (per session, when a client calls): 2/s, burst 5
+
+```ts
+input: {
+  namespace: string;
+  key: string;
+}
+
+output: {
+  ok: true;
+  value: true;
+} | {
+  ok: false;
+  reason: "unknown_namespace" | "invalid_key" | "invalid_payload" | "too_large" | "rejected" | "no_draft" | "not_found" | "unchanged" | "reason_required" | "forbidden" | "conflict" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+  message?: string;
+}
+```
+
+## `controlPlane:configDraft`
+
+- Rate limit (per session, when a client calls): 2/s, burst 5
+
+```ts
+input: {
+  namespace: string;
+  key: string;
+  value: unknown;
+}
+
+output: {
+  ok: true;
+  value: {
+    version: number;
+    changes: {
+      path: string;
+      before: unknown;
+      after: unknown;
+    }[];
+  };
+} | {
+  ok: false;
+  reason: "unknown_namespace" | "invalid_key" | "invalid_payload" | "too_large" | "rejected" | "no_draft" | "not_found" | "unchanged" | "reason_required" | "forbidden" | "conflict" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+  message?: string;
+}
+```
+
+## `controlPlane:configNamespaces`
+
+- Rate limit (per session, when a client calls): 2/s, burst 5
+
+```ts
+input: null
+
+output: {
+  ok: true;
+  value: {
+    namespace: string;
+    info: {
+      group: string;
+      label: string;
+      description: string;
+    } | null;
+    jsonSchema: unknown;
+    keys: {
+      key: string;
+      publishedVersion: unknown;
+      hasDefault: boolean;
+      draftVersion: unknown;
+    }[];
+  }[];
+} | {
+  ok: false;
+  reason: "unknown_namespace" | "invalid_key" | "invalid_payload" | "too_large" | "rejected" | "no_draft" | "not_found" | "unchanged" | "reason_required" | "forbidden" | "conflict" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+  message?: string;
+}
+```
+
+## `controlPlane:configPublish`
+
+- Rate limit (per session, when a client calls): 2/s, burst 5
+
+```ts
+input: {
+  namespace: string;
+  key: string;
+  reason: string;
+}
+
+output: {
+  ok: true;
+  value: {
+    version: number;
+    changes: {
+      path: string;
+      before: unknown;
+      after: unknown;
+    }[];
+  };
+} | {
+  ok: false;
+  reason: "unknown_namespace" | "invalid_key" | "invalid_payload" | "too_large" | "rejected" | "no_draft" | "not_found" | "unchanged" | "reason_required" | "forbidden" | "conflict" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+  message?: string;
+}
+```
+
+## `controlPlane:configRecord`
+
+- Rate limit (per session, when a client calls): 2/s, burst 5
+
+```ts
+input: {
+  namespace: string;
+  key: string;
+}
+
+output: {
+  ok: true;
+  value: {
+    live: unknown;
+    publishedVersion: unknown;
+    draft: unknown;
+    draftVersion: unknown;
+    changes: {
+      path: string;
+      before: unknown;
+      after: unknown;
+    }[];
+    history: {
+      version: number;
+      status: "draft" | "published" | "superseded" | "discarded";
+      author: string;
+      reason: unknown;
+      createdAt: number;
+      publishedAt: unknown;
+    }[];
+  };
+} | {
+  ok: false;
+  reason: "unknown_namespace" | "invalid_key" | "invalid_payload" | "too_large" | "rejected" | "no_draft" | "not_found" | "unchanged" | "reason_required" | "forbidden" | "conflict" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+  message?: string;
+}
+```
+
+## `controlPlane:configRollback`
+
+- Rate limit (per session, when a client calls): 2/s, burst 5
+
+```ts
+input: {
+  namespace: string;
+  key: string;
+  version: number;
+  reason: string;
+}
+
+output: {
+  ok: true;
+  value: {
+    version: number;
+    changes: {
+      path: string;
+      before: unknown;
+      after: unknown;
+    }[];
+  };
+} | {
+  ok: false;
+  reason: "unknown_namespace" | "invalid_key" | "invalid_payload" | "too_large" | "rejected" | "no_draft" | "not_found" | "unchanged" | "reason_required" | "forbidden" | "conflict" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+  message?: string;
+}
+```
+
 ## `controlPlane:doctor`
 
 - Rate limit (per session, when a client calls): 1/s, burst 2
@@ -171,7 +345,7 @@ output: {
 input: null
 
 output: {
-  sections: "doctor"[];
+  sections: ("doctor" | "config")[];
   viewer: string;
 }
 ```

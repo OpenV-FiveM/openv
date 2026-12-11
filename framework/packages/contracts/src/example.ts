@@ -47,6 +47,7 @@ export const EXAMPLE_CONFIG = {
   /** One record, `default`: the reply `example greeting` prints. */
   settings: defineConfigNamespace('example.settings', {
     owner: 'openv-example',
+    info: { group: 'Example module', label: 'Greeting', description: "The example module's greeting text." },
     schema: z.object({ greeting: z.string().check(z.minLength(1), z.maxLength(64)) }),
     schemaVersion: 1,
     permission: EXAMPLE_PERMISSIONS.settingsPublish,
