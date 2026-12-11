@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-11
 
+- **Phase 3 signed off; Phase 4 active (owner):** the owner ran the exit tests in game ("all seems good"). Every exit
+  criterion is ticked in `docs/05-roadmap.md`; catalogue rows built and tested are Done, and the rest say what
+  remains. Phase 4 starts with its inventory (roadmap deliverable 1) before any building.
+- **UI sounds (agent):** the last Phase 3 parity item, built at sign-off: Sandbox's frontend sounds
+  (`HUD_FRONTEND_DEFAULT_SOUNDSET`): `SELECT` when a confirm, input or list dialog is answered, `BACK` when one is
+  closed without an answer, and in settings menus `SELECT` for buttons and submenus, `CANCEL` for going back. Played
+  by openv-ui's client; `PlaySoundFrontend` verified from Framework-V's `fv-ui`.
 - **Phase 3 finish line (owner):** run the Phase 3 exit-criteria tests now so Phase 4 can unlock. Moved to later, not
   dropped: the web Control Plane and the Discord bot (realtime slices 3 and 4, design unchanged), and the entity
   placement and route builders, built with the first Phase 4 system that needs them (garages, jobs). Their catalogue

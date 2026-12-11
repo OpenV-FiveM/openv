@@ -7,13 +7,13 @@ complete roleplay server built on it: characters, jobs, police and EMS, vehicles
 Run it as shipped, or turn modules off and bring your own. Every planned system is in the
 [Feature Catalogue](docs/feature-catalogue.md).
 
-> **Status:** Phases 1 (core kernel) and 2 (SDKs, characters, jobs) signed off. Now: Phase 3, the UI and the
-> Control Plane.
+> **Status:** Phases 1 (core kernel), 2 (SDKs, characters, jobs) and 3 (the UI and the staff panel) signed off. Now:
+> Phase 4, the playable base.
 > Built: database layer and migrations, sessions, RPC guardrails, telemetry with Discord logs, the state-bag guard,
 > the double-entry ledger, permissions, versioned config records with live tax rules, zones, `doctor`,
 > `support-bundle`, `/bug`, the `openv-devtest` cheating-client checks, the server and client SDKs, characters, the
 > connect queue, whitelist and bans, keybinds, jobs (`openv-gov`), module guides and the docs site
-> (<https://openv-fivem.github.io/openv/>). Phase 3 so far: the `openv-ui` kit and the in-game staff panel (Doctor,
+> (<https://openv-fivem.github.io/openv/>). Phase 3: the `openv-ui` kit and the in-game staff panel (Doctor,
 > Players, Money, Logs, Roles, Config with change sets, zone and spawn point builders), with
 > [owner guides](docs/guides/owners/control-plane.md).
 > Nothing is released or playable yet. Console commands: [`docs/reference/commands.md`](docs/reference/commands.md).
@@ -43,8 +43,8 @@ A framework a server owner can trust with a real economy and a real staff team:
 | Gate S0 | Architecture sign-off (`docs/00`–`05`) | Signed off |
 | 1 | Core kernel and runtime: workspace and tooling, contracts, `openv-core` (database adapter, sessions, RPC, ledger and taxes, RBAC, spatial, state-bag guard, telemetry, diagnostics), docs site | Signed off |
 | 2 | SDKs and foundational modules: `@openv/sdk-server` / `sdk-client`, characters, `openv-gov` (treasury, tax policy, societies) | Signed off |
-| 3 | `openv-ui` (notifications, dialogs, progress, menus, character screen) and `openv-control-plane` (staff panel) | **In progress** |
-| 4 | Playable base: characters and appearance, HUD, chat, staff panel and anticheat, inventory, finance and shops, vehicles, garages, medical, world | Locked |
+| 3 | `openv-ui` (notifications, dialogs, progress, menus, character screen) and `openv-control-plane` (staff panel) | Signed off |
+| 4 | Playable base: characters and appearance, HUD, chat, staff panel and anticheat, inventory, finance and shops, vehicles, garages, medical, world | **In progress** |
 | 5 | Services and jobs: police, EMS, dispatch, MDT, jail, mechanics, businesses, civilian jobs | Locked |
 | 6 | The living city: phone and laptop, housing, crime and heists, gangs, casino | Locked |
 

@@ -70,6 +70,7 @@ describe('invariants', () => {
   });
 
   it('keeps SQL in adapters and services, parameterised', () => {
+    expect(rules('resources/[ui]/openv-ui/src/client/a.ts', "playUi('SELECT')")).toEqual([]);
     expect(rules('resources/[core]/openv-core/src/server/a.ts', "q('SELECT * FROM x WHERE id = ?')")).toEqual(
       ['sql-location'],
     );

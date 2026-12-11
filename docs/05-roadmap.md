@@ -79,7 +79,7 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
 - [x] SDK reference generated and complete (`pnpm docs:gen` → `reference/generated/sdk-*.md`; `docs:check` fails on a
       kernel export missing from `sdk.md`; 2026-12-11).
 
-## Phase 3 — `openv-ui` & `openv-control-plane` (active since 2026-12-11)
+## Phase 3 — `openv-ui` & `openv-control-plane` (signed off 2026-12-11)
 
 **Deliverables**
 1. `openv-ui`: single NUI host, view registry, focus stack, cleanup, design tokens, component kit, notifications,
@@ -96,14 +96,14 @@ Moved to later by the owner (2026-12-11, `docs/decisions.md`): the web Control P
 slices 3–4), and the entity placement and route builders (with the first Phase 4 system that needs them).
 
 **Exit criteria**
-- [ ] Build fails if any other resource declares `ui_page` or calls focus natives.
-- [ ] Opening/closing overlapping views never leaves a stuck cursor or leaked input; restarting any resource closes
-      its views.
-- [ ] An operator creates a zone with gizmos, publishes it, sees it live for all players, and rolls it back in one
-      click — all recorded in `config_audit`.
+- [x] Build fails if any other resource declares `ui_page` or calls focus natives (`pnpm check`, rule `nui-host`).
+- [x] Opening/closing overlapping views never leaves a stuck cursor or leaked input; restarting any resource closes
+      its views (owner, in game, 2026-12-11).
+- [x] An operator creates a zone with gizmos, publishes it, sees it live for all players, and rolls it back in one
+      click — all recorded in `config_audit` (owner, in game, 2026-12-11).
 - [x] Owner guides for the Control Plane published (`docs/guides/owners/`, owner 2026-12-11).
 
-## Phase 4 — Playable Base
+## Phase 4 — Playable Base (active since 2026-12-11)
 
 A server people can play on from start to finish: join, create a character, earn and spend money, own a car, get
 hurt and treated, be moderated. Systems and their resources: [Feature Catalogue](/feature-catalogue/) §Phase 4.

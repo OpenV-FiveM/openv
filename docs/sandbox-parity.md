@@ -48,12 +48,6 @@ From `sandbox-jobs` (`server/component.lua` `Duty`, `server/threads.lua`) and `s
 - **Player companies:** `Management:Create` makes a `Company_<n>` job owned by the creator, salary 100, one grade
   `owner` (level 100, `JOB_MANAGEMENT`, `JOB_FIRE`, `JOB_HIRE`, `JOB_MANAGE_EMPLOYEES`).
 
-## Waiting on UI sounds (`openv-ui`, Phase 3)
-
-From `sandbox-hud` (`client/confirm.lua`, `client/list.lua`): the confirm dialog and menus play the game's
-frontend select and back sounds. Needs the frontend-sound native verified in `docs/reference/fxserver-apis.md`
-first; then `openv-ui` plays them for confirm, list and settings menus.
-
 ## Waiting on buffs and status (Phase 4)
 
 From `sandbox-hud` (`client/progress.lua`, `client/buffs.lua`): `Progress:Modifier(percent, ms)` speeds up or slows

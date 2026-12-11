@@ -57,6 +57,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `onNet` | `resources/[core]/fv-core/src/client/events/controllers/net.ts` (**`openv-core` RPC module only**) |
 | `emitNet`, `TriggerLatentServerEvent` | `resources/[core]/fv-core/src/client/events/services/transport.ts` (**`openv-core` RPC module only**) |
 | `RegisterCommand` | `resources/[core]/fv-core/src/client/keybinds/managers/registry.ts` |
+| `PlaySoundFrontend(-1, name, 'HUD_FRONTEND_DEFAULT_SOUNDSET', true)` (UI sounds, **`openv-ui` only**) | `resources/[core]/fv-ui/src/client/dialogs/service.ts` |
 | `RegisterKeyMapping(command, description, mapper, key)` (mappers `keyboard`, `mouse_button`; keyboard key ids such as `LSHIFT` per [the keyboard mapper list](https://docs.fivem.net/docs/game-references/input-mapper-parameter-ids/keyboard/)), `GetControlInstructionalButton(0, hash \| 0x80000000, true)` | `resources/[core]/fv-core/src/client/keybinds/managers/registry.ts` |
 | `GetConvar` | `resources/[core]/fv-core/src/client/presence/index.ts` |
 | `GetInvokingResource`, `GetCurrentResourceName`, `exports(name, fn)` (client) | `resources/[core]/fv-core/src/client/api/install.ts` |

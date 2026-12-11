@@ -29,6 +29,10 @@ top-most closable view only. One file calls the focus natives, after every open 
 from the old one). When `openv-ui` stops it releases focus first. Logging out (`characters:selecting`) closes every
 view except `system` ones. `Ui.reset()` closes everything and clears notifications (Sandbox's UI reset).
 
+**Sounds** (Sandbox's, the game's `HUD_FRONTEND_DEFAULT_SOUNDSET`): confirm, input and list dialogs play `SELECT`
+when answered and `BACK` when closed without an answer; settings menus play `SELECT` for a button or submenu and
+`CANCEL` for going back. openv-ui's client plays them; nothing else needs to.
+
 Views today: `ui:characters` (`cursor+keyboard`, `system`, not closable), `ui:confirm` and `ui:input` (`cursor+keyboard`, `modal`, closable), `ui:list` and `ui:menu` (`cursor+keyboard`,
 `panel`, closable).
 

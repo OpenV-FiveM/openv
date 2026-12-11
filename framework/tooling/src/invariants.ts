@@ -39,7 +39,7 @@ const NET_PATTERN =
 const SAVE_FILE_PATTERN = /\bSaveResourceFile\b/g;
 const BACKDROP_PATTERN = /backdrop-filter|backdropFilter/g;
 const SQL_START =
-  /^\s*(SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM|CREATE\s+TABLE|ALTER\s+TABLE|DROP\s+TABLE)\b/;
+  /^\s*(SELECT\s+\S|(INSERT\s+INTO|UPDATE|DELETE\s+FROM|CREATE\s+TABLE|ALTER\s+TABLE|DROP\s+TABLE)\b)/;
 const STRING_LITERAL = /(['"`])((?:\\[\s\S]|(?!\1)[^\\])*)\1/g;
 const IMPORT_SPECIFIER = /(?:\bfrom\s*|\bimport\s*\(?\s*)(['"])([^'"]+)\1/g;
 const TABLE_REF = /\bov_[a-z0-9_]+\b/g;
