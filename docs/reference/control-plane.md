@@ -106,6 +106,18 @@ The builder only edits your unsaved draft: the server checks the zone again when
 needs three points), and players see nothing until you publish. E, Backspace, Tab, G and H are rebindable
 ([keybinds](/reference/keybinds/)). A combo zone is drawn but edited in the full form.
 
+### Point builder
+
+Spawn points (**Characters › Spawn points**) have the same **Edit in world** button. The point shows as a small ball
+with a post above it and an arrow the way a character will face; the live one is drawn in white.
+
+- **Use my position** puts it where your character stands, facing the way you face. Or type X, Y, Z and Heading.
+- **Move in the world**: **E** moves it to where you aim, the arrows nudge it relative to the camera (Ctrl: fine),
+  Scroll turns it (5°, Ctrl 1°) and Alt + Scroll raises or lowers it. **G** flies the camera and **Tab** comes back,
+  as in the zone builder.
+
+Save, publish and roll back as for any entry; the server checks the record again.
+
 A draft sent from the panel can be at most 32 KB (the RPC payload limit), below the engine's own 65 536-character
 limit.
 

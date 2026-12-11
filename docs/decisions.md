@@ -14,6 +14,9 @@ None.
 
 ## 2026-12-11
 
+- **Point builder (agent):** the same docked sheet edits records that are a point with a heading; spawn points are the
+  first. Behaviour from Framework-V `docs/DM_MENU.md` §4 ("point and heading stamper": stand or aim, live arrow);
+  keys reuse the zone builder's (E, arrows, Scroll turns with the box's steps, Alt + Scroll height).
 - **Zone builder fly camera (agent):** Sandbox's freecam keys and feel (via Framework-V `fv-admin/.../noclip.ts`):
   mouse look, WASD, Q up, Z down, Shift fast, Alt slow. Only a script camera moves (Framework-V's "dev" freecam):
   the character is not moved, hidden or made invincible, so nothing changes on the server and no staff power is

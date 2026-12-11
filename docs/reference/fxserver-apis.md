@@ -69,6 +69,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `IsControlPressed`, `IsControlJustPressed`, `IsDisabledControlPressed`, `IsDisabledControlJustPressed`, `BlockWeaponWheelThisFrame` | `resources/[core]/fv-core/src/client/zones/managers/creation.ts` (zone creation keys: arrows 27/173/174/175, Ctrl 36, Alt 19, Shift 21, Z 20, scroll 81/99 disabled first) |
 | `CreateCamWithParams('DEFAULT_SCRIPTED_CAMERA', x, y, z, rotX, 0, rotZ, fov, true, 2)`, `RenderScriptCams(render, ease, easeMs, true, true)`, `SetCamCoord`, `SetCamRot(cam, x, 0, z, 2)`, `DestroyCam(cam, false)`, `SetFocusPosAndVel`, `ClearFocus`, `GetInteriorAtCoords`, `LoadInterior`, `DisableAllControlActions`, `EnableControlAction`, `GetDisabledControlNormal`, `GetFrameTime` | `resources/[domains]/fv-admin/src/client/admin/noclip.ts` (Sandbox's freecam: mouse look 1/2, WASD 30/31, Q 44 up, Z 20 down, Shift 21 fast, Alt 19 slow; chat, pause and push-to-talk 245/199/200/249 kept on) |
 | `GetGameplayCamFov` | `packages/core-client/src/zones.ts` |
+| `GetEntityHeading` (client) | `resources/[domains]/fv-admin/src/client/admin/tools.ts` (the player's facing, degrees) |
 
 ## FXServer events
 

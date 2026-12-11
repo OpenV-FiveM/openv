@@ -155,8 +155,8 @@ Rules:
   aim, key and fly-camera natives are in `docs/reference/fxserver-apis.md`.
 - **Built (Phase 3):** the zone builder (`docs/reference/control-plane.md` §Zone builder): the Control Plane view
   docks to a sheet and suspends its focus while the staff member walks; Sandbox's zone creation keys plus aiming to
-  place; draft and live outlines; a fly camera that moves only a script camera. Still to come: point builder, entity
-  placements, routes.
+  place; draft and live outlines; a fly camera that moves only a script camera. The point builder (spawn points: position
+  and heading). Still to come: entity placements, routes.
 - Builders: zones, points (interaction spots, spawn points), entity placements, routes. Modules compose them for
   their own records (a garage = zone + spawn points + config).
 
