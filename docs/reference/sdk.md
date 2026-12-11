@@ -6,7 +6,8 @@ description: How modules talk to openv-core through @openv/sdk-server and @openv
 # SDK Reference
 
 > **Status:** Phase 2. RPC, permissions, ledger, config, zones, routing, state, hooks, the scheduler, telemetry,
-> logs, keybinds and module database access are built; a generated reference follows.
+> logs, keybinds, characters and module database access are built. Every function with its exact signature:
+> [Server SDK (generated)](/reference/generated/sdk-server/) and [Client SDK (generated)](/reference/generated/sdk-client/).
 
 Modules never import `openv-core` and never call its exports by hand. They use two packages:
 

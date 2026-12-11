@@ -223,6 +223,10 @@ async function runContractChecks(): Promise<DocIssue[]> {
       await read('reference/config.md'),
       Object.values(contracts.KERNEL_CONFIG_NAMESPACES),
     ),
+    ...crossCheck('reference/sdk.md', await read('reference/sdk.md'), [
+      ...contracts.KERNEL_SERVER_EXPORTS,
+      ...contracts.KERNEL_CLIENT_EXPORTS,
+    ]),
     ...crossCheck('reference/keybinds.md', await read('reference/keybinds.md'), contractKeybinds()),
     ...crossCheck(
       'reference/commands.md',

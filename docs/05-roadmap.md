@@ -76,7 +76,8 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
 - [x] A player-to-society purchase runs through the ledger with correct taxes into the treasury (console, 2026-12-11).
       Payroll waits on duty (Phase 5) and member payments from a job account on finance (Phase 4); owner 2026-12-11.
 - [x] Tax policy change published and rolled back from the console, with `config_audit` entries (2026-12-11).
-- [ ] SDK reference generated and complete.
+- [x] SDK reference generated and complete (`pnpm docs:gen` → `reference/generated/sdk-*.md`; `docs:check` fails on a
+      kernel export missing from `sdk.md`; 2026-12-11).
 
 ## Phase 3 — `openv-ui` & `openv-control-plane`
 

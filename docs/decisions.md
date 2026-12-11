@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-11
 
+- **Generated SDK reference:** `pnpm docs:gen` has the compiler emit `@openv/sdk-server` / `@openv/sdk-client`
+  declarations (TypeScript 7 has no JS compiler API) and lists every area, function, doc comment and signature in
+  `reference/generated/sdk-*.md`; `docs:check` keeps them current and fails when a kernel export is missing from
+  `sdk.md`.
+
 - **Phase 2 money criteria (owner):** the member job-account payment moves to finance (Phase 4) and is logged in the
   Sandbox Parity Log. Tax policy stays the kernel's `economy.taxRules` records and `config` commands (Sandbox had
   no taxes; `openv-gov` adds no wrapper). Both remaining money criteria passed on the console: 8 % → 10 % → rollback
