@@ -1,6 +1,7 @@
 import type {
   AccountAccess,
   ActivityQuery,
+  MoneyAdjustment,
   EventSearch,
   AccountCharacter,
   BucketOptions,
@@ -78,6 +79,17 @@ export const Ledger = {
   openAccount: (owner: string, kind: string): Promise<Result<LedgerAccount, string>> =>
     core().ledgerOpenAccount(owner, kind),
   accounts: (owner: string): Promise<Result<LedgerAccount[], string>> => core().ledgerAccounts(owner),
+  /** Money section (openv-control-plane only; the player's own permissions apply). */
+  explore: (source: number, query: { search: string | null; before: number | null }) =>
+    core().ledgerExplore(source, query),
+  statement: (source: number, query: { accountId: number; before: number | null }) =>
+    core().ledgerStatement(source, query),
+  adjust: (
+    source: number,
+    request: { accountId: number; adjustment: MoneyAdjustment; amount: number; reason: string },
+  ) => core().ledgerAdjust(source, request),
+  undo: (source: number, request: { transactionId: number; reason: string }) =>
+    core().ledgerUndo(source, request),
   /** Every treasury account (openv-control-plane only; needs `economy.ledger.taxes.publish`). */
   treasuries: (source: number) => core().ledgerTreasuries(source),
 };

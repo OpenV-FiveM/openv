@@ -200,6 +200,59 @@ openAccount: (owner: string, kind: string) => Promise<Result<LedgerAccount, stri
 accounts: (owner: string) => Promise<Result<LedgerAccount[], string>>
 ```
 
+### `Ledger.explore`
+
+Money section (openv-control-plane only; the player's own permissions apply).
+
+```ts
+explore: (source: number, query: {
+    search: string | null;
+    before: number | null;
+}) => Promise<Result<{
+    accounts: LedgerAccount[];
+    more: boolean;
+}, "forbidden" | DbFailure>>
+```
+
+### `Ledger.statement`
+
+```ts
+statement: (source: number, query: {
+    accountId: number;
+    before: number | null;
+}) => Promise<Result<{
+    account: LedgerAccount;
+    lines: import("@openv/contracts").StatementLine[];
+    more: boolean;
+}, "forbidden" | "not_found" | DbFailure>>
+```
+
+### `Ledger.adjust`
+
+```ts
+adjust: (source: number, request: {
+    accountId: number;
+    adjustment: MoneyAdjustment;
+    amount: number;
+    reason: string;
+}) => Promise<Result<{
+    transactionId: number;
+    balance: number;
+}, "forbidden" | "not_found" | "unchanged" | TransferFailure>>
+```
+
+### `Ledger.undo`
+
+```ts
+undo: (source: number, request: {
+    transactionId: number;
+    reason: string;
+}) => Promise<Result<{
+    transactionId: number;
+    balance: number;
+}, "forbidden" | TransferFailure>>
+```
+
 ### `Ledger.treasuries`
 
 Every treasury account (openv-control-plane only; needs `economy.ledger.taxes.publish`).

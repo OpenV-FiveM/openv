@@ -6,6 +6,8 @@ import type {
   TransactionCategory,
   TransferFailure,
   TransferReceipt,
+  MoneyAdjustment,
+  StatementLine,
 } from './ledger.ts';
 import type { MinorUnits } from './money.ts';
 import type { Result } from './result.ts';
@@ -184,6 +186,36 @@ export interface KernelServerExports {
   ledgerReverse(request: ModuleReversal): Promise<Result<TransferReceipt, TransferFailure>>;
   ledgerOpenAccount(owner: string, kind: string): Promise<Result<LedgerAccount, string>>;
   ledgerAccounts(owner: string): Promise<Result<LedgerAccount[], string>>;
+  /** Money section (openv-control-plane only): accounts, newest first; needs `economy.ledger.accounts.read`. */
+  ledgerExplore(
+    source: number,
+    query: { search: string | null; before: number | null },
+  ): Promise<Result<{ accounts: LedgerAccount[]; more: boolean }, 'forbidden' | DbFailure>>;
+  /** One account and its statement; needs `economy.ledger.accounts.read`. */
+  ledgerStatement(
+    source: number,
+    query: { accountId: number; before: number | null },
+  ): Promise<
+    Result<
+      { account: LedgerAccount; lines: StatementLine[]; more: boolean },
+      'forbidden' | 'not_found' | DbFailure
+    >
+  >;
+  /** Add, remove or set an account's money as the player; needs `economy.ledger.money.adjust`. */
+  ledgerAdjust(
+    source: number,
+    request: { accountId: number; adjustment: MoneyAdjustment; amount: number; reason: string },
+  ): Promise<
+    Result<
+      { transactionId: number; balance: number },
+      'forbidden' | 'not_found' | 'unchanged' | TransferFailure
+    >
+  >;
+  /** Undo a payment as the player; needs `economy.ledger.transactions.reverse`. */
+  ledgerUndo(
+    source: number,
+    request: { transactionId: number; reason: string },
+  ): Promise<Result<{ transactionId: number; balance: number }, 'forbidden' | TransferFailure>>;
   /** Every treasury account, for the Control Plane's tax rules (openv-control-plane only; needs the tax rules node). */
   ledgerTreasuries(source: number): Promise<Result<{ id: number; owner: string }[], 'forbidden' | DbFailure>>;
   /** Published values (defaults merged) as `[key, value]` pairs. */
@@ -317,6 +349,10 @@ export const KERNEL_SERVER_EXPORTS = [
   'ledgerOpenAccount',
   'ledgerAccounts',
   'ledgerTreasuries',
+  'ledgerExplore',
+  'ledgerStatement',
+  'ledgerAdjust',
+  'ledgerUndo',
   'sdkHello',
   'configPublished',
   'configRegister',

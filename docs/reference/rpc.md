@@ -58,7 +58,7 @@ failure: it comes back as a successful reply carrying a `Result`.
 | :--- | :--- | :--- |
 | `kernel:ping` | client → server | returns the caller's session id, account id and server time |
 | `kernel:probe` | server → client | answers `null`; used by `ping <source>` |
-| `controlPlane:sections` | client → server | the Control Plane sections the caller may see ([Control Plane](/reference/control-plane/)) |
+| `controlPlane:sections` | client → server | the Control Plane sections the caller may see ([Control Plane](/reference/control-plane/)); also `actions`: the section buttons the player may use (`moneyAdjust`, `moneyUndo`) |
 | `controlPlane:doctor` | client → server | the doctor report; needs `system.diagnostics.doctor.read` |
 | `controlPlane:sessions` | client → server | every live session with its character (Players section); needs `system.players.sessions.read` |
 | `controlPlane:configNamespaces` | client → server | the config namespaces the caller may edit, with JSON Schema and keys |
@@ -68,6 +68,10 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `controlPlane:configRollback` | client → server | publishes a config key's earlier version again, with a reason |
 | `controlPlane:configDiscard` | client → server | discards a config key's draft |
 | `controlPlane:treasuries` | client → server | treasury ledger accounts (`{ id, owner }[]`) a tax rule can pay into; needs `economy.ledger.taxes.publish` |
+| `controlPlane:moneyAccounts` | client → server | ledger accounts newest first, 50 at a time; `search` an account number, an owner (`character:4`) or a kind; needs `economy.ledger.accounts.read` |
+| `controlPlane:moneyStatement` | client → server | one account and its statement (`StatementLine[]`), newest first, `before` an entry id; needs `economy.ledger.accounts.read` |
+| `controlPlane:moneyAdjust` | client → server | `{ accountId, adjustment: add \| remove \| set, amount (cents), reason }`; posts `mint.admin` / `sink.admin` as the player and notifies the owner if online; needs `economy.ledger.money.adjust` |
+| `controlPlane:moneyUndo` | client → server | `{ transactionId, reason }`: a reversal as the player; needs `economy.ledger.transactions.reverse` |
 | `controlPlane:events` | client → server | search every stored event, newest first, 50 at a time: optional `stream`, `name`, `correlationId`, `who` (`account:<id>` / `character:<id>`, as actor or subject), `before` / `after` an event id; needs `system.telemetry.events.read` |
 | `controlPlane:activity` | client → server | a player's activity, newest first, 50 at a time (`before` an event id; optional `stream`); needs `system.players.activity.read` |
 | `controlPlane:characters` | client → server | every character on an account, deleted ones included (a player page's Overview); needs `system.players.sessions.read` |

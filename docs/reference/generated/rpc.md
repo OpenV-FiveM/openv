@@ -464,6 +464,140 @@ output: {
 }
 ```
 
+## `controlPlane:moneyAccounts`
+
+- Rate limit (per session, when a client calls): 2/s, burst 6
+- Permission: `economy.ledger.accounts.read`
+
+```ts
+input: {
+  search: string | null;
+  before: number | null;
+}
+
+output: {
+  ok: true;
+  value: {
+    accounts: {
+      id: number;
+      owner: string;
+      kind: "cash" | "bank" | "society" | "treasury" | "escrow" | "system_mint" | "system_sink";
+      currency: string;
+      balance: number;
+      overdraftLimit: number;
+      frozen: boolean;
+    }[];
+    more: boolean;
+  };
+} | {
+  ok: false;
+  reason: string;
+}
+```
+
+## `controlPlane:moneyAdjust`
+
+- Rate limit (per session, when a client calls): 1/s, burst 3
+- Permission: `economy.ledger.money.adjust`
+
+```ts
+input: {
+  accountId: number;
+  adjustment: "add" | "remove" | "set";
+  amount: number;
+  reason: string;
+}
+
+output: {
+  ok: true;
+  value: {
+    transactionId: number;
+    balance: number;
+  };
+} | {
+  ok: false;
+  reason: string;
+  message?: string;
+}
+```
+
+## `controlPlane:moneyStatement`
+
+- Rate limit (per session, when a client calls): 2/s, burst 6
+- Permission: `economy.ledger.accounts.read`
+
+```ts
+input: {
+  accountId: number;
+  before: number | null;
+}
+
+output: {
+  ok: true;
+  value: {
+    account: {
+      id: number;
+      owner: string;
+      kind: "cash" | "bank" | "society" | "treasury" | "escrow" | "system_mint" | "system_sink";
+      currency: string;
+      balance: number;
+      overdraftLimit: number;
+      frozen: boolean;
+    };
+    lines: {
+      entryId: number;
+      transactionId: number;
+      category: "transfer.p2p" | "purchase.retail" | "payroll.wage" | "tax.collected" | "fee.service" | "fine.government" | "mint.admin" | "sink.admin" | "reversal";
+      delta: number;
+      balanceAfter: number;
+      gross: number;
+      tax: number;
+      taxRuleId: unknown;
+      memo: unknown;
+      actor: string;
+      correlationId: string;
+      reverses: unknown;
+      reversedBy: unknown;
+      others: {
+        accountId: number;
+        owner: string;
+        kind: string;
+        delta: number;
+      }[];
+      at: number;
+    }[];
+    more: boolean;
+  };
+} | {
+  ok: false;
+  reason: string;
+}
+```
+
+## `controlPlane:moneyUndo`
+
+- Rate limit (per session, when a client calls): 1/s, burst 3
+- Permission: `economy.ledger.transactions.reverse`
+
+```ts
+input: {
+  transactionId: number;
+  reason: string;
+}
+
+output: {
+  ok: true;
+  value: {
+    transactionId: number;
+    balance: number;
+  };
+} | {
+  ok: false;
+  reason: string;
+  message?: string;
+}
+```
+
 ## `controlPlane:permCheck`
 
 - Rate limit (per session, when a client calls): 2/s, burst 5
@@ -586,7 +720,8 @@ output: {
 input: null
 
 output: {
-  sections: ("doctor" | "players" | "logs" | "roles" | "config")[];
+  sections: ("doctor" | "players" | "logs" | "money" | "roles" | "config")[];
+  actions: ("moneyAdjust" | "moneyUndo")[];
   viewer: string;
 }
 ```

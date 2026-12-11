@@ -167,7 +167,7 @@ Rules:
 | Overview / Doctor | `doctor` JSON | `system.diagnostics.doctor.*` |
 | Live monitor | `security_telemetry` stream (calls, refusals, reverts) (built: Logs with Security and Watch live, `system.telemetry.events.read`) | `system.telemetry.events.read` |
 | Players & sessions | sessions, accounts (built: read-only list, `system.players.sessions.read`) | `system.players.sessions.*` |
-| Ledger explorer | ledger tables, read-only + reversal | `economy.ledger.*` |
+| Ledger explorer | ledger tables, read-only + reversal (built: Money, `economy.ledger.accounts.read`, `.money.adjust`, `.transactions.reverse`) | `economy.ledger.*` |
 | Taxes | `economy.taxRules` records | `economy.tax.rules.*` |
 | Zones & places | `spatial.zones` records | `world.spatial.zones.*` |
 | Config | all registered namespaces | per namespace, declared with its schema |

@@ -32,6 +32,7 @@ server** (the RPC declares the permission in contracts), so a modified client ga
 | Doctor | `system.diagnostics.doctor.read` | `low` | Every `doctor` check, problems first, with the fix for each |
 | Roles | `system.rbac.roles.read` | `low` | Every role and what it can do; also shows roles and personal permissions on each player's page in Players |
 | Players | `system.players.sessions.read` | `low` | Who is online: server id, name, character, how long; read-only |
+| Money | `economy.ledger.accounts.read` | `low` | Every ledger account, its balance and statement; staff corrections |
 | Logs | `system.telemetry.events.read` | `low` | Every stored event, searchable, with a live view |
 | Config | each namespace's own node | per namespace | The [config records](/reference/config/) of every namespace the player may edit |
 
@@ -82,6 +83,32 @@ lands in `config_audit`.
 
 This is the one staff panel: from Phase 4, `openv-admin` adds its tabs and the admin actions (goto, bring,
 freeze, spectate, kick, ban…) to this same page.
+
+## Money
+
+The ledger as a screen, for staff holding `economy.ledger.accounts.read` (`controlPlane:moneyAccounts`,
+`controlPlane:moneyStatement`). Money only moves through payments, so an account's history always explains its
+balance.
+
+- **Accounts:** every account, newest first, with its number, owner in words ("Character 4", "State government",
+  "Police (business)"), kind (Bank account, Cash, Business account, Treasury, Held money) and balance. Filter by kind,
+  or search by account number or owner (`character:4`, `society:police`). **Load more** pages back 50 at a time.
+- **An account:** its balance and details on the right, and its statement: each payment with the time, what it was
+  ("Wages · paid by Police (business)"), the amount in or out, and the balance after. Click a payment for the amount
+  paid, any tax taken and its tax rule, where the money came from or went (click to open that account), the reason,
+  who did it, the payment number and the log reference. Undone payments are tagged.
+- **Add money**, **Remove money**, **Set the balance** (`economy.ledger.money.adjust`, critical;
+  `controlPlane:moneyAdjust`): an amount in dollars and a reason, with a preview of the new balance. Adding creates
+  money (`mint.admin` from the money source), removing destroys it (`sink.admin` to the money drain), and setting
+  posts the difference. The owner gets a notification if they are online. Not offered on the money source and drain
+  themselves.
+- **Undo this payment** (`economy.ledger.transactions.reverse`, critical; `controlPlane:moneyUndo`): asks for a
+  reason, then posts a [reversal](/reference/ledger/#reversals) putting every amount back, tax included. Refused if
+  the money was already spent, or the payment was already undone or is itself an undo.
+
+The buttons show only to staff holding their node (`controlPlane:sections` returns them as `actions`); the server
+checks the node again on every call. Every change is a normal ledger transaction in the `ledger` stream, so it also
+shows in [Logs](#logs).
 
 ## Logs
 

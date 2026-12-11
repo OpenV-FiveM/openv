@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-11
 
+- **Money section (agent):** the ledger explorer from `docs/03` §B.5 is the Control Plane's **Money** section:
+  accounts, statements, add / remove / set money and undo a payment, following `sandbox-admin`'s economy tools
+  (permission, reason, owner notified, logged). Nodes `economy.ledger.accounts.read` (low),
+  `economy.ledger.money.adjust` and `economy.ledger.transactions.reverse` (critical). Adding money is
+  `mint.admin`, removing `sink.admin`, setting posts the difference; undo is a ledger reversal. Section buttons
+  are shown from a new `actions` list in `controlPlane:sections`. The player-page shortcut waits on finance
+  (`docs/sandbox-parity.md`).
 - **Logs section (agent):** the live monitor and correlation search from `docs/03` §B.5 are one Control Plane
   section, **Logs**, behind `system.telemetry.events.read` (low; the node `docs/03` proposed for the search, used for
   the monitor too rather than a second node). Filters by type, event, player and log reference; **Watch live** polls

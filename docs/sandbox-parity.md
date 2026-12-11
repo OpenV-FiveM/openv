@@ -27,6 +27,11 @@ From `sandbox-jobs` (`server/component.lua` `Duty`, `server/threads.lua`) and `s
 
 ## Waiting on finance (`openv-finance`, Phase 4)
 
+- **Staff money tools on the player page:** `sandbox-admin` (`Admin:ModifyPlayerEconomy`) let staff add, remove or
+  set a player's cash and bank from their admin page, notifying them. OpenV's Money section does this for any
+  account (add, remove, set, with a reason, owner notified); the shortcut on a player's page, aimed at their
+  character's cash and bank accounts, arrives when finance opens those accounts for characters.
+
 - **Organisation bank access:** a job's account is used through Sandbox's flags `BANK_ACCOUNT_BALANCE`,
   `BANK_ACCOUNT_TRANSACTIONS`, `BANK_ACCOUNT_DEPOSIT`, `BANK_ACCOUNT_WITHDRAW` and `BANK_ACCOUNT_MANAGE`
   (`HasBankAccountPermission`). The State Account is used by the government workplaces `doj` and `mayoroffice`.

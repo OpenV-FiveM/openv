@@ -13,6 +13,7 @@ import { defineRpc } from './rpc.ts';
 import { SESSION_STATES } from './session.ts';
 import { TELEMETRY_EVENTS, TELEMETRY_STREAMS, type TelemetryEventName } from './telemetry.ts';
 import { ULID_PATTERN } from './ids.ts';
+import { LEDGER_ACCOUNT_KINDS, MONEY_ADJUSTMENTS, TRANSACTION_CATEGORIES } from './ledger.ts';
 import { defineView } from './ui.ts';
 
 /**
@@ -42,6 +43,24 @@ export const CONTROL_PLANE_PERMISSIONS = {
       'Open the Activity tab on a player’s page: when they joined and left, what they did and what staff did to them.',
     riskTier: 'low',
   },
+  moneyRead: {
+    node: 'economy.ledger.accounts.read',
+    label: 'See bank accounts',
+    description: 'Open the Money section: every account’s balance and its full history of payments.',
+    riskTier: 'low',
+  },
+  moneyAdjust: {
+    node: 'economy.ledger.money.adjust',
+    label: 'Add or remove money',
+    description: 'Give money to an account or take it away. Every change needs a reason and is logged.',
+    riskTier: 'critical',
+  },
+  moneyUndo: {
+    node: 'economy.ledger.transactions.reverse',
+    label: 'Undo payments',
+    description: 'Undo a payment: the money goes back exactly as it came, tax included. Needs a reason.',
+    riskTier: 'critical',
+  },
   logsRead: {
     node: 'system.telemetry.events.read',
     label: 'See server logs',
@@ -66,11 +85,35 @@ export const CONTROL_PLANE_SECTIONS = {
   doctor: { label: 'Doctor', node: CONTROL_PLANE_PERMISSIONS.doctorRead.node },
   players: { label: 'Players', node: CONTROL_PLANE_PERMISSIONS.sessionsRead.node },
   logs: { label: 'Logs', node: CONTROL_PLANE_PERMISSIONS.logsRead.node },
+  money: { label: 'Money', node: CONTROL_PLANE_PERMISSIONS.moneyRead.node },
   roles: { label: 'Roles', node: CONTROL_PLANE_PERMISSIONS.rolesRead.node },
   config: { label: 'Config', node: null },
 } as const;
 export type ControlPlaneSection = keyof typeof CONTROL_PLANE_SECTIONS;
+
+/** Buttons inside sections, each shown only to holders of its node (the server checks it again on every call). */
+export const CONTROL_PLANE_ACTIONS = {
+  moneyAdjust: CONTROL_PLANE_PERMISSIONS.moneyAdjust.node,
+  moneyUndo: CONTROL_PLANE_PERMISSIONS.moneyUndo.node,
+} as const;
+export type ControlPlaneAction = keyof typeof CONTROL_PLANE_ACTIONS;
+const ACTION_IDS = Object.keys(CONTROL_PLANE_ACTIONS) as [ControlPlaneAction, ...ControlPlaneAction[]];
 const SECTION_IDS = Object.keys(CONTROL_PLANE_SECTIONS) as [ControlPlaneSection, ...ControlPlaneSection[]];
+
+const ledgerAccountSchema = z.object({
+  id: z.number(),
+  owner: z.string(),
+  kind: z.enum(LEDGER_ACCOUNT_KINDS),
+  currency: z.string(),
+  balance: z.number(),
+  overdraftLimit: z.number(),
+  frozen: z.boolean(),
+});
+/** What a money change posted: the transaction and the account's balance after it. */
+const moneyOutcome = z.union([
+  z.object({ ok: z.literal(true), value: z.object({ transactionId: z.number(), balance: z.number() }) }),
+  z.object({ ok: z.literal(false), reason: z.string(), message: z.optional(z.string()) }),
+]);
 
 /** A page of stored events, newest first, for Activity and Logs. */
 const eventPageSchema = z.union([
@@ -205,7 +248,11 @@ export const CONTROL_PLANE_RPCS = {
   /** The sections this player may see (empty: no access) and who they are. */
   sections: defineRpc('controlPlane:sections', {
     input: z.optional(z.null()),
-    output: z.object({ sections: z.array(z.enum(SECTION_IDS)), viewer: z.string() }),
+    output: z.object({
+      sections: z.array(z.enum(SECTION_IDS)),
+      actions: z.array(z.enum(ACTION_IDS)),
+      viewer: z.string(),
+    }),
     rateLimit: { perSecond: 2, burst: 4 },
   }),
   /** Every live session with its character, for the Players section. */
@@ -292,6 +339,83 @@ export const CONTROL_PLANE_RPCS = {
     rateLimit: { perSecond: 2, burst: 4 },
   }),
   /** A player page's Activity: their events, newest first, 50 at a time. */
+  /** Money section: accounts, newest first, 50 at a time. `search`: an account number, an owner (`character:4`) or a kind. */
+  moneyAccounts: defineRpc('controlPlane:moneyAccounts', {
+    input: z.object({
+      search: z.nullable(
+        z.string().check(z.regex(/^([0-9]{1,18}|[a-z]+:[A-Za-z0-9_-]{1,64}|[a-z_]{3,16})$/)),
+      ),
+      before: z.nullable(z.int().check(z.gte(1))),
+    }),
+    output: z.union([
+      z.object({
+        ok: z.literal(true),
+        value: z.object({ accounts: z.array(ledgerAccountSchema), more: z.boolean() }),
+      }),
+      z.object({ ok: z.literal(false), reason: z.string() }),
+    ]),
+    permission: CONTROL_PLANE_PERMISSIONS.moneyRead.node,
+    rateLimit: { perSecond: 2, burst: 6 },
+  }),
+  /** One account and its statement, newest first, 50 lines at a time (`before` an entry id). */
+  moneyStatement: defineRpc('controlPlane:moneyStatement', {
+    input: z.object({ accountId: z.int().check(z.gte(1)), before: z.nullable(z.int().check(z.gte(1))) }),
+    output: z.union([
+      z.object({
+        ok: z.literal(true),
+        value: z.object({
+          account: ledgerAccountSchema,
+          lines: z.array(
+            z.object({
+              entryId: z.number(),
+              transactionId: z.number(),
+              category: z.enum(TRANSACTION_CATEGORIES),
+              delta: z.number(),
+              balanceAfter: z.number(),
+              gross: z.number(),
+              tax: z.number(),
+              taxRuleId: z.nullable(z.string()),
+              memo: z.nullable(z.string()),
+              actor: z.string(),
+              correlationId: z.string(),
+              reverses: z.nullable(z.number()),
+              reversedBy: z.nullable(z.number()),
+              others: z.array(
+                z.object({ accountId: z.number(), owner: z.string(), kind: z.string(), delta: z.number() }),
+              ),
+              at: z.number(),
+            }),
+          ),
+          more: z.boolean(),
+        }),
+      }),
+      z.object({ ok: z.literal(false), reason: z.string() }),
+    ]),
+    permission: CONTROL_PLANE_PERMISSIONS.moneyRead.node,
+    rateLimit: { perSecond: 2, burst: 6 },
+  }),
+  /** Add, remove or set an account's money; `amount` in cents. The kernel posts mint.admin / sink.admin. */
+  moneyAdjust: defineRpc('controlPlane:moneyAdjust', {
+    input: z.object({
+      accountId: z.int().check(z.gte(1)),
+      adjustment: z.enum(MONEY_ADJUSTMENTS),
+      amount: z.int().check(z.gte(0), z.lte(Number.MAX_SAFE_INTEGER)),
+      reason: z.string().check(z.minLength(3), z.maxLength(200)),
+    }),
+    output: moneyOutcome,
+    permission: CONTROL_PLANE_PERMISSIONS.moneyAdjust.node,
+    rateLimit: { perSecond: 1, burst: 3 },
+  }),
+  /** Undo a payment (a reversal transaction). */
+  moneyUndo: defineRpc('controlPlane:moneyUndo', {
+    input: z.object({
+      transactionId: z.int().check(z.gte(1)),
+      reason: z.string().check(z.minLength(3), z.maxLength(200)),
+    }),
+    output: moneyOutcome,
+    permission: CONTROL_PLANE_PERMISSIONS.moneyUndo.node,
+    rateLimit: { perSecond: 1, burst: 3 },
+  }),
   events: defineRpc('controlPlane:events', {
     input: z.object({
       stream: z.nullable(z.enum(TELEMETRY_STREAMS)),

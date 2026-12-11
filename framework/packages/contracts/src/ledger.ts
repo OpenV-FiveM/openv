@@ -30,6 +30,45 @@ export const LEDGER_ACCOUNT_KINDS = [
 ] as const;
 export type LedgerAccountKind = (typeof LEDGER_ACCOUNT_KINDS)[number];
 
+/** What staff see for each kind of account. */
+export const LEDGER_ACCOUNT_KIND_LABELS: Record<LedgerAccountKind, string> = {
+  cash: 'Cash',
+  bank: 'Bank account',
+  society: 'Business account',
+  treasury: 'Treasury',
+  escrow: 'Held money',
+  system_mint: 'Money source (staff-created money)',
+  system_sink: 'Money drain (removed money)',
+};
+
+/** One line of an account's statement (the Control Plane's Money section). */
+export interface StatementLine {
+  /** Entry id: statements page by it. */
+  entryId: number;
+  transactionId: number;
+  category: TransactionCategory;
+  /** Signed: what this account gained or lost. */
+  delta: number;
+  balanceAfter: number;
+  gross: number;
+  tax: number;
+  taxRuleId: string | null;
+  memo: string | null;
+  actor: string;
+  correlationId: string;
+  /** The transaction this one undid, if it is a reversal. */
+  reverses: number | null;
+  /** The reversal that undid this one, if any. */
+  reversedBy: number | null;
+  /** The other accounts in the transaction. */
+  others: { accountId: number; owner: string; kind: string; delta: number }[];
+  at: number;
+}
+
+/** How staff change an account's money: add (from the money source), remove (to the drain), or set it to an amount. */
+export const MONEY_ADJUSTMENTS = ['add', 'remove', 'set'] as const;
+export type MoneyAdjustment = (typeof MONEY_ADJUSTMENTS)[number];
+
 /** Every transaction carries exactly one category. New categories are added here first, with docs. */
 export const TRANSACTION_CATEGORIES = [
   'transfer.p2p',

@@ -11,7 +11,10 @@ Tiers and roles: [Permissions Reference](/reference/permissions/).
 
 | Node | Name staff see | Risk tier | What it allows |
 | :--- | :--- | :--- | :--- |
+| `economy.ledger.accounts.read` | See bank accounts | `low` | Open the Money section: every account’s balance and its full history of payments. |
+| `economy.ledger.money.adjust` | Add or remove money | `critical` | Give money to an account or take it away. Every change needs a reason and is logged. |
 | `economy.ledger.taxes.publish` | Edit tax rules | `critical` | Change the taxes taken from payments. |
+| `economy.ledger.transactions.reverse` | Undo payments | `critical` | Undo a payment: the money goes back exactly as it came, tax included. Needs a reason. |
 | `players.access.rules.publish` | Edit whitelist and join queue | `critical` | Turn the whitelist on or off and change the join queue. |
 | `players.access.server.join` | Join while the whitelist is on | `low` | Join the server while only whitelisted players may. |
 | `players.characters.afk.exempt` | Never kicked for idling | `low` | Never kicked for staying too long on the character screen. |
