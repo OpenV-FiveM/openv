@@ -14,6 +14,12 @@ None.
 
 ## 2026-12-11
 
+- **Phase 4 inventory, vehicles (owner):** "We should near on fully port the sandbox-vehicles to openV and of course
+  fix, improve and advance it as we are building it." Every `sandbox-vehicles` behaviour is rebuilt in
+  `openv-vehicles` (TypeScript, not its Lua). Approved: OpenV's own minigames (lockpick, hack, skill bar) checked on
+  the server; self-service dealership sales until dealership jobs exist in Phase 5. Fuel: Sandbox's fuelling,
+  improved with whip_fuel's ideas (LGPL, ideas only): pump screens (DUI), nozzles, hose and tear-off, partial fills
+  with refunds, spills, jerry cans, push an empty car, live settings. Electric charging still open.
 - **Phase 4 inventory, finance and shops (owner):** approved: keep all transaction history (the bank screen shows 30
   days with "show older"); bills stored, dismissed after 7 days; crypto balances as ledger accounts in their own unit;
   NPC shop prices leave the economy (system sink) with sales tax to the treasury, business-owned shops pay the
