@@ -58,6 +58,7 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 | `session:ended` | `world_activity` | a player leaves or `openv-core` stops | `name`, `reason`, `minutes`, `dropMessage` |
 | `rpc:rejected` | `security_telemetry` | a call is refused ([RPC Reference](/reference/rpc/)) | `failure`, `suppressed`; `subject` is the call name |
 | `state:reverted` | `security_telemetry` | a player's game changed guarded state ([Replicated State](/reference/state/)) | `subject` is `<bag> <key>` |
+| `ui:progressRejected` | `security_telemetry` | a player's game reported a server-started progress action done before the server's clock allowed; `actor` is the calling resource | `source`, `label`, `durationMs`, `elapsedMs` |
 | `state:refused` | `security_telemetry` | a second resource tried to write a key it doesn't own | `resource`; `subject` is the key |
 
 Rejections are recorded at most once per 10 seconds per player, failure and call name; `suppressed` counts the ones in

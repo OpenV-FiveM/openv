@@ -157,6 +157,40 @@ True only when the player accepts; false when they decline or close it.
 confirm: (options: ConfirmOptions) => Promise<boolean>
 ```
 
+### `Ui.progress`
+
+Sandbox's progress: `done`, `cancel` (cancel key, death, logout, this resource stopping) or `fail` (left the vehicle, another action running). A client-side timer: for anything that must be trusted, start it from the server (`Ui.progress(source, options)` in the server SDK) or check it with a timed action.
+
+```ts
+progress: (options: ProgressOptions, callbacks?: ProgressCallbacks) => Promise<ProgressResult>
+```
+
+### `Ui.progressCancel`
+
+Cancels a cancelable action (any action when `force`).
+
+```ts
+progressCancel: (force?: boolean) => void
+```
+
+### `Ui.progressFail`
+
+```ts
+progressFail: () => void
+```
+
+### `Ui.progressFinish`
+
+```ts
+progressFinish: () => void
+```
+
+### `Ui.progressCurrent`
+
+```ts
+progressCurrent: () => string | null
+```
+
 ### `Ui.reset`
 
 Closes every view and notification and releases the cursor (Sandbox's UI reset).

@@ -45,3 +45,4 @@ What each event records: [Telemetry Reference](/reference/telemetry/).
 | `session:started` | `world_activity` |
 | `state:refused` | `security_telemetry` |
 | `state:reverted` | `security_telemetry` |
+| `ui:progressRejected` | `security_telemetry` |

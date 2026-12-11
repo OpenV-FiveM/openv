@@ -38,6 +38,7 @@ export const TELEMETRY_EVENTS = {
   'access:banned': 'security_telemetry',
   'access:unbanned': 'security_telemetry',
   'access:refused': 'security_telemetry',
+  'ui:progressRejected': 'security_telemetry',
   'jobs:created': 'config_audit',
   'jobs:changed': 'config_audit',
   'jobs:given': 'world_activity',

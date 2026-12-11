@@ -90,7 +90,7 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | Design tokens and component kit | one token file (colour, radius, spacing, type scale), buttons, inputs, lists, sheets; CEF-safe rules (no `backdrop-filter`), rem scale from the game resolution, reduced motion, bundled fonts with licences | `openv-ui` | In progress |
 | Dev preview | the page in a browser with mock data, over a `design/ui-backdrops/` image loaded from the owner's disk (never bundled) | `openv-ui` | In progress |
 | Notifications | Sandbox: success, warn, error, info, standard, custom (icon, style), duration (2.5 s default), persistent by id with remove, clear all; client and server | `openv-ui` + SDK | In progress |
-| Progress | Sandbox: label, duration, cancelable (on the cancel key release), not while dead, disarm, control disables, animation or scenario, props; start and tick callbacks; fail, cancel, finish; server-started progress checked against the server's clock | `openv-ui` + SDK | Planned |
+| Progress | Sandbox: label, duration, cancelable (on the cancel key release), not while dead, disarm, control disables, animation or scenario, props; start and tick callbacks; fail, cancel, finish; server-started progress checked against the server's clock | `openv-ui` + SDK | In progress |
 | Confirm dialog | Sandbox: title, description, yes/no labels, with sounds | `openv-ui` + SDK | In progress |
 | Input dialog | Sandbox: text, number, multiline, select fields (in-page select, never native) | `openv-ui` + SDK | Planned |
 | List menu | Sandbox: items with submenus, back and close | `openv-ui` + SDK | Planned |

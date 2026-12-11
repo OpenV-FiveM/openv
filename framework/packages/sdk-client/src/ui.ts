@@ -1,4 +1,12 @@
-import { UI_RESOURCE, type ConfirmOptions, type NotifyOptions, type UiClientExports } from '@openv/contracts';
+import {
+  UI_RESOURCE,
+  type ConfirmOptions,
+  type NotifyOptions,
+  type ProgressCallbacks,
+  type ProgressOptions,
+  type ProgressResult,
+  type UiClientExports,
+} from '@openv/contracts';
 import { INSTANCE } from './core.ts';
 
 let greeted = false;
@@ -26,6 +34,18 @@ export const Ui = {
   notifyClear: (): void => ui()?.notifyClear(),
   /** True only when the player accepts; false when they decline or close it. */
   confirm: async (options: ConfirmOptions): Promise<boolean> => (await ui()?.confirm(options)) ?? false,
+  /**
+   * Sandbox's progress: `done`, `cancel` (cancel key, death, logout, this resource stopping) or `fail` (left the
+   * vehicle, another action running). A client-side timer: for anything that must be trusted, start it from the
+   * server (`Ui.progress(source, options)` in the server SDK) or check it with a timed action.
+   */
+  progress: async (options: ProgressOptions, callbacks?: ProgressCallbacks): Promise<ProgressResult> =>
+    (await ui()?.progress(options, callbacks ?? null)) ?? 'fail',
+  /** Cancels a cancelable action (any action when `force`). */
+  progressCancel: (force = false): void => ui()?.progressCancel(force),
+  progressFail: (): void => ui()?.progressFail(),
+  progressFinish: (): void => ui()?.progressFinish(),
+  progressCurrent: (): string | null => ui()?.progressCurrent() ?? null,
   /** Closes every view and notification and releases the cursor (Sandbox's UI reset). */
   reset: (): void => ui()?.reset(),
 };

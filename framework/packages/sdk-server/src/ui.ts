@@ -1,4 +1,11 @@
-import { UI_EVENTS, UI_RPCS, type ConfirmOptions, type NotifyOptions } from '@openv/contracts';
+import {
+  UI_EVENTS,
+  UI_RPCS,
+  type ConfirmOptions,
+  type NotifyOptions,
+  type ProgressOptions,
+  type ProgressResult,
+} from '@openv/contracts';
 import type { RegisterFailure, Result, RpcFailure } from '@openv/contracts';
 import { core } from './core.ts';
 
@@ -15,5 +22,24 @@ export const Ui = {
     const result = await core().rpcCall(UI_RPCS.confirm.name, source, options);
     if (!result.ok) return { ok: false, reason: result.error };
     return { ok: true, value: Boolean((result.data as { accepted?: unknown }).accepted) };
+  },
+  /**
+   * Runs a progress action on the player. `done` only when their game reports it finished **and** the full duration
+   * passed on this server's clock; a report that comes early is `fail` and recorded as `ui:progressRejected`.
+   */
+  async progress(source: number, options: ProgressOptions): Promise<Result<ProgressResult, RpcFailure>> {
+    const started = Date.now();
+    const result = await core().rpcCall(UI_RPCS.progress.name, source, options);
+    if (!result.ok) return { ok: false, reason: result.error };
+    const reported = (result.data as { result: ProgressResult }).result;
+    const elapsedMs = Date.now() - started;
+    if (reported === 'done' && elapsedMs < options.duration) {
+      core().telemetryRecord('ui:progressRejected', {
+        subject: UI_RPCS.progress.name,
+        data: { source, label: options.label, durationMs: options.duration, elapsedMs },
+      });
+      return { ok: true, value: 'fail' };
+    }
+    return { ok: true, value: reported };
   },
 };

@@ -435,3 +435,11 @@ The player's answer; a failure when they can't be asked (offline, no openv-ui, t
 ```ts
 confirm(source: number, options: ConfirmOptions): Promise<Result<boolean, RpcFailure>>
 ```
+
+### `Ui.progress`
+
+Runs a progress action on the player. `done` only when their game reports it finished **and** the full duration passed on this server's clock; a report that comes early is `fail` and recorded as `ui:progressRejected`.
+
+```ts
+progress(source: number, options: ProgressOptions): Promise<Result<ProgressResult, RpcFailure>>
+```

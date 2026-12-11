@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-11
 
+- **Notifications always have a heading (owner):** message-only notifications looked different from titled ones; a
+  notification without a title now shows its type's heading (Success, Warning, Error, Info, Notice) so all match.
+- **Progress (Sandbox):** `Ui.progress` follows `sandbox-hud` progress (cancel on cancel-key release, death, logout;
+  disarm; control groups; animation or scenario; two props; vehicle-only; start/tick callbacks; fail/finish/current).
+  Server-started progress (`ui:progress`) counts as done only after the full duration on the server's clock; early
+  reports are `ui:progressRejected`. `Progress:Modifier` waits on buffs (sandbox-parity).
+
 - **UI stack (owner: "whatever you think is best"):** `openv-ui` is React 19 built with Vite, as Framework-V's
   `fv-ui`; no state library until a screen needs one. Fonts Barlow Condensed and Inter (OFL, `@fontsource`), icons
   Lucide (ISC), bundled with their licences.

@@ -75,6 +75,7 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `ui:notify` (event) | server → client | `openv-ui`: show a notification ([UI](/reference/ui/)) |
 | `ui:notifyRemove` (event) | server → client | `openv-ui`: remove a persistent notification by `id` |
 | `ui:notifyClear` (event) | server → client | `openv-ui`: remove every notification |
+| `ui:progress` | server → client | `openv-ui`: run a progress action; answers `{ result }`; the server SDK checks the duration on its own clock ([UI](/reference/ui/#progress)) |
 | `ui:confirm` | server → client | `openv-ui`: ask the player; answers `{ accepted }` (false when declined or closed); times out after 2 minutes |
 | `kernel:clientError` (event) | client → server | a player's script error, logged at `error` (Discord `error` channel in production); 5 per minute, burst 5 |
 

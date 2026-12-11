@@ -97,6 +97,64 @@ export const confirmOptionsSchema = z.object({
 });
 export type ConfirmOptions = z.input<typeof confirmOptionsSchema>;
 
+// ---------------------------------------------------------------- progress
+
+const vector = z.object({ x: z.number(), y: z.number(), z: z.number() });
+const GAME_NAME = /^[A-Za-z0-9_@.-]{1,128}$/;
+
+/** A prop held during the action (Sandbox's `prop` / `propTwo`), on a ped bone (default 60309, left hand). */
+export const progressPropSchema = z.object({
+  model: z.string().check(z.regex(GAME_NAME)),
+  bone: z.optional(z.int().check(z.nonnegative())),
+  offset: z.optional(vector),
+  rotation: z.optional(vector),
+});
+
+/** Sandbox's control groups (movement, car movement, mouse look, combat). */
+export const progressControlsSchema = z.object({
+  movement: z.optional(z.boolean()),
+  carMovement: z.optional(z.boolean()),
+  mouse: z.optional(z.boolean()),
+  combat: z.optional(z.boolean()),
+});
+
+/** Sandbox's `Progress:Progress` options. Defaults: cancelable, disarms, not while dead. */
+export const progressOptionsSchema = z.object({
+  /** Sandbox's action name (`CurrentAction`). */
+  name: z.optional(z.string().check(z.regex(/^[a-z0-9:_-]{1,64}$/))),
+  label: z.string().check(z.minLength(1), z.maxLength(64)),
+  duration: z.int().check(z.gte(100), z.lte(600_000)),
+  canCancel: z.optional(z.boolean()),
+  useWhileDead: z.optional(z.boolean()),
+  disarm: z.optional(z.boolean()),
+  /** The player must be in a vehicle the whole time (it fails when they leave). */
+  vehicle: z.optional(z.boolean()),
+  controls: z.optional(progressControlsSchema),
+  animation: z.optional(
+    z.union([
+      z.object({
+        dict: z.string().check(z.regex(GAME_NAME)),
+        clip: z.string().check(z.regex(GAME_NAME)),
+        flags: z.optional(z.int()),
+      }),
+      z.object({ scenario: z.string().check(z.regex(GAME_NAME)) }),
+    ]),
+  ),
+  props: z.optional(z.array(progressPropSchema).check(z.maxLength(2))),
+});
+export type ProgressOptions = z.input<typeof progressOptionsSchema>;
+
+export const PROGRESS_RESULTS = ['done', 'cancel', 'fail'] as const;
+export type ProgressResult = (typeof PROGRESS_RESULTS)[number];
+
+/** Client-side callbacks (Sandbox's `ProgressWithStartEvent` / `ProgressWithTickEvent`). */
+export interface ProgressCallbacks {
+  onStart?: () => void;
+  onTick?: () => void;
+  /** Milliseconds between ticks; every frame when omitted. */
+  tickRate?: number;
+}
+
 // ---------------------------------------------------------------- server → client
 
 export const UI_EVENTS = {
@@ -117,6 +175,12 @@ export const UI_RPCS = {
     output: z.object({ accepted: z.boolean() }),
     timeoutMs: 120_000,
   }),
+  /** Server → client: run a progress action; the server SDK also checks the duration on its own clock. */
+  progress: defineRpc('ui:progress', {
+    input: progressOptionsSchema,
+    output: z.object({ result: z.enum(PROGRESS_RESULTS) }),
+    timeoutMs: 630_000,
+  }),
 } as const;
 
 // ---------------------------------------------------------------- client exports
@@ -130,6 +194,15 @@ export interface UiClientExports {
   notifyClear(): void;
   /** Resolves when the player answers; false if declined, closed or the caller stops. */
   confirm(options: ConfirmOptions): Promise<boolean>;
+  /** Resolves with how it ended; a second action while one runs is refused (`fail`). */
+  progress(options: ProgressOptions, callbacks: ProgressCallbacks | null): Promise<ProgressResult>;
+  /** Sandbox: cancels only a cancelable action unless forced. */
+  progressCancel(force: boolean): void;
+  progressFail(): void;
+  /** The action counts as done now. */
+  progressFinish(): void;
+  /** The running action's `name`, or null. */
+  progressCurrent(): string | null;
   /** Sandbox's UI reset: closes every view and notification and releases focus. */
   reset(): void;
 }
@@ -140,5 +213,10 @@ export const UI_CLIENT_EXPORTS = [
   'notifyRemove',
   'notifyClear',
   'confirm',
+  'progress',
+  'progressCancel',
+  'progressFail',
+  'progressFinish',
+  'progressCurrent',
   'reset',
 ] as const satisfies readonly (keyof UiClientExports)[];

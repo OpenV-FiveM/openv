@@ -61,6 +61,40 @@ From the server, `Ui.confirm(source, options)` returns `Result<boolean>` (RPC `u
 | `description` | up to 512 characters |
 | `accept`, `deny` | 1–24 characters |
 
+## Progress
+
+Sandbox's progress actions: a bar at the bottom centre while the player does something.
+
+```ts
+// client: a local action
+const result = await Ui.progress({ label: 'Repairing engine', duration: 8000, controls: { movement: true } });
+// server: an action the server can trust
+const done = await Ui.progress(source, { label: 'Picking lock', duration: 6000 });
+```
+
+| Option | Rules |
+| :--- | :--- |
+| `label` | 1–64 characters |
+| `duration` | 100–600 000 ms |
+| `name` | optional id, read back with `progressCurrent()` (Sandbox's `CurrentAction`) |
+| `canCancel` | default `true`: releasing the cancel key (`cancel_action`, Escape) cancels, and Escape doesn't open the pause menu |
+| `useWhileDead` | default `false`: dying cancels it, and it can't start while dead |
+| `disarm` | default `true`: holsters the weapon |
+| `vehicle` | the player must be in a vehicle; leaving it fails the action |
+| `controls` | `movement`, `carMovement`, `mouse`, `combat`: Sandbox's control groups, disabled while it runs |
+| `animation` | `{ dict, clip, flags? }` (restarted if interrupted) or `{ scenario }` (not in a vehicle) |
+| `props` | up to 2 `{ model, bone?, offset?, rotation? }` held on a ped bone (default 60309); created networked, so a `strict` routing bucket refuses them |
+
+It ends `done`, `cancel` (cancel key, death, logout, the starting resource stopping, `Ui.reset()`) or `fail`
+(left the vehicle, or another action is already running: "Already Doing An Action"). `progressCancel(force?)`
+(cancelable ones only unless forced), `progressFail()` and `progressFinish()` end it from code. The client SDK also
+takes `{ onStart, onTick, tickRate? }` callbacks (Sandbox's start and tick events).
+
+**Server-started** (`ui:progress`): `Ui.progress(source, options)` returns `done` only when the player's game
+reports it finished **and** the full duration has passed on the server's clock; a report that comes early returns
+`fail` and is recorded as `ui:progressRejected` (`security_telemetry`). A client-started action is UX only:
+anything that matters is started from the server or checked with a timed action ([RPC](/reference/rpc/)).
+
 ## Design tokens
 
 One file, `ui/src/tokens.css`; views never hard-code colours. The look comes from the owner's moodboard (mood
@@ -91,7 +125,7 @@ Client → page pushes (`SendNUIMessage`, queued until the page is ready) and pa
 
 | Push | Request |
 | :--- | :--- |
-| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `ui:reset` | `ui:ready` (with the page's user agent), `views:answer`, `views:escape` |
+| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `ui:reset` | `ui:ready` (with the page's user agent), `views:answer`, `views:escape` |
 
 ## Dev preview
 
@@ -100,10 +134,10 @@ pnpm ui:dev
 ```
 
 serves the page in a browser with a mock client and a toolbar (each notification type, persistent, clear,
-confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
+progress and cancel, confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
 never built, bundled or committed.
 
 ## Not built yet
 
-The rest of the Phase 3 kit (progress, input, list and settings menus, action prompts, info overlay), module
+The rest of the Phase 3 kit (input, list and settings menus, action prompts, info overlay), module
 views (`Ui.open`), character screens and UI sounds: [Feature catalogue](/feature-catalogue/).

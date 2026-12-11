@@ -327,3 +327,51 @@ output: {
   accepted: boolean;
 }
 ```
+
+## `ui:progress`
+
+- Rate limit (per session, when a client calls): 10/s, burst 10 (default)
+- Timeout: 630000 ms
+
+```ts
+input: {
+  name?: string;
+  label: string;
+  duration: number;
+  canCancel?: boolean;
+  useWhileDead?: boolean;
+  disarm?: boolean;
+  vehicle?: boolean;
+  controls?: {
+    movement?: boolean;
+    carMovement?: boolean;
+    mouse?: boolean;
+    combat?: boolean;
+  };
+  animation?: {
+    dict: string;
+    clip: string;
+    flags?: number;
+  } | {
+    scenario: string;
+  };
+  props?: {
+    model: string;
+    bone?: number;
+    offset?: {
+      x: number;
+      y: number;
+      z: number;
+    };
+    rotation?: {
+      x: number;
+      y: number;
+      z: number;
+    };
+  }[];
+}
+
+output: {
+  result: "done" | "cancel" | "fail";
+}
+```

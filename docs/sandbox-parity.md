@@ -48,3 +48,9 @@ From `sandbox-jobs` (`server/component.lua` `Duty`, `server/threads.lua`) and `s
 From `sandbox-hud` (`client/confirm.lua`, `client/list.lua`): the confirm dialog and menus play the game's
 frontend select and back sounds. Needs the frontend-sound native verified in `docs/reference/fxserver-apis.md`
 first; then `openv-ui` plays them for confirm, list and settings menus.
+
+## Waiting on buffs and status (Phase 4)
+
+From `sandbox-hud` (`client/progress.lua`, `client/buffs.lua`): `Progress:Modifier(percent, ms)` speeds up or slows
+down progress actions for a while (one modifier at a time) and shows the `prog_mod` buff for its duration. Built with
+the buffs HUD.

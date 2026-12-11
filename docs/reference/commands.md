@@ -335,9 +335,11 @@ example me                                F8: the character in play (Characters.
 example notify [type] [text]              F8: a notification through Ui.notify (types: success warn error info standard)
 example persist [off]                     F8: a persistent notification, or remove it
 example confirm                           F8: a confirm dialog through Ui.confirm; prints the answer
+example progress [ms]                     F8: a cancelable progress action (default 5000 ms) with an animation; prints how it ended
 example pay <from> <to> <amount>          console: a ledger transfer through @openv/sdk-server
 example room <server id>                  console: moves a player into the module's auto-release bucket
 example ask <server id>                   console: asks the player with Ui.confirm (server SDK), then notifies them
+example work <server id>                  console: a server-started progress action (Ui.progress, checked on the server's clock)
 example tick                              console: pauses or resumes a once-a-minute cron job (Scheduler)
 example greeters                          console: the top greeters (module DB)
 example greeting                          console: the published example.settings greeting

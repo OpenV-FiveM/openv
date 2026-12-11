@@ -49,6 +49,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | :--- | :--- |
 | `SetNuiFocus`, `SetNuiFocusKeepInput` | `resources/[core]/fv-ui/src/client/nui/services/focus.ts` (**`openv-ui` only**) |
 | `SendNUIMessage`, `RegisterNuiCallback` | `resources/[core]/fv-ui/src/client/nui/services/bridge.ts` (**`openv-ui` only**) |
+| `DisableControlAction`, `DisablePlayerFiring`, `IsEntityDead`, `IsPedInAnyVehicle`, `SetCurrentPedWeapon`, `RequestAnimDict`, `HasAnimDictLoaded`, `IsEntityPlayingAnim`, `TaskPlayAnim`, `StopAnimTask`, `TaskStartScenarioInPlace`, `ClearPedTasks`, `CreateObject`, `GetPedBoneIndex`, `AttachEntityToEntity`, `DeleteEntity`, `DoesEntityExist` (client), `setTick` / `clearTick` (client) | `resources/[core]/fv-ui/src/client/progress/service.ts` (progress actions) |
 | `ui_page` manifest directive with the page's files listed in `files` | `tooling/src/manifest.ts` (Framework-V's generator; OpenV emits it for `openv-ui` only) |
 | NUI page: `window.GetParentResourceName()`, `fetch('https://<resource>/<callback>', { method: 'POST' })` answered by `RegisterNuiCallback`, pushes as `message` events | `resources/[core]/fv-ui/ui/src/lib/nui.ts` |
 | `onNet` | `resources/[core]/fv-core/src/client/events/controllers/net.ts` (**`openv-core` RPC module only**) |
