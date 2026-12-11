@@ -30,7 +30,11 @@ From `sandbox-jobs` (`server/component.lua` `Duty`, `server/threads.lua`) and `s
 - **Organisation bank access:** a job's account is used through Sandbox's flags `BANK_ACCOUNT_BALANCE`,
   `BANK_ACCOUNT_TRANSACTIONS`, `BANK_ACCOUNT_DEPOSIT`, `BANK_ACCOUNT_WITHDRAW` and `BANK_ACCOUNT_MANAGE`
   (`HasBankAccountPermission`). The State Account is used by the government workplaces `doj` and `mayoroffice`.
-  `openv-gov` stores the flags; the banking screens and ATM/bank flows arrive with finance.
+  `openv-gov` stores the flags; the banking screens and ATM/bank flows arrive with finance. A member paying or
+  withdrawing from a job account, checked against their grade's flag, is built here (moved from the Phase 2 exit
+  criteria, owner 2026-12-11).
+- **Department accounts:** Sandbox seeded government department accounts (`police`, `police-lspd`, … with starting
+  balances) and the State Account (account 100000, $500,000, `STATE_ACCOUNT_*` flags for `doj` and `mayoroffice`).
 
 ## Waiting on the phone and MDT (Phase 6 / Phase 5)
 

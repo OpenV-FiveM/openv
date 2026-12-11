@@ -67,14 +67,15 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
    `characters:*` hooks for modules) — headless, devtest-driven. Pattern: Framework-V `fv-core`
    (`migrations/0007_create_characters.sql`, `src/server/characters/`).
 3. `openv-gov` (headless): government principal and treasury accounts, tax policy management on top of the kernel's
-   tax mechanism, jobs/societies (Sandbox's jobs: workplaces, grades, permission flags, members, accounts).
+   tax mechanism (the kernel's `economy.taxRules` records and `config` commands; Sandbox had no taxes, so
+   `openv-gov` adds no wrapper), jobs/societies (Sandbox's jobs: workplaces, grades, permission flags, members, accounts).
 4. Guides: "Create a module", "Using the ledger", "Declaring permissions", "Config records", "Testing".
 
 **Exit criteria**
-- [ ] A sample module built only on the SDK (no kernel imports) passes `pnpm check` and works in game.
-- [ ] A player-to-society purchase and a society-account payment by a member with the right grade flag run through
-      the ledger with correct taxes into the treasury (payroll waits on duty, Phase 5; owner 2026-12-11).
-- [ ] Tax policy change published and rolled back from the console, with `config_audit` entries.
+- [x] A sample module built only on the SDK (no kernel imports) passes `pnpm check` and works in game (`openv-example`, tested by the owner 2026-12-10).
+- [x] A player-to-society purchase runs through the ledger with correct taxes into the treasury (console, 2026-12-11).
+      Payroll waits on duty (Phase 5) and member payments from a job account on finance (Phase 4); owner 2026-12-11.
+- [x] Tax policy change published and rolled back from the console, with `config_audit` entries (2026-12-11).
 - [ ] SDK reference generated and complete.
 
 ## Phase 3 — `openv-ui` & `openv-control-plane`

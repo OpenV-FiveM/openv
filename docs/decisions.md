@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-11
 
+- **Phase 2 money criteria (owner):** the member job-account payment moves to finance (Phase 4) and is logged in the
+  Sandbox Parity Log. Tax policy stays the kernel's `economy.taxRules` records and `config` commands (Sandbox had
+  no taxes; `openv-gov` adds no wrapper). Both remaining money criteria passed on the console: 8 % → 10 % → rollback
+  to 8 %, each purchase taxing the exact amount into the treasury, `ledger verify` OK.
+
 - **More UI reference (owner):** `design/moodboard-new/` holds more reference images for the UI (Phase 3+), same rule
   as `moodboard/`: look, never copy, never pushed. Every guard (`.gitignore`, the pre-commit hook, the
   `moodboard-private` invariant) now covers any `design/moodboard*` folder.
