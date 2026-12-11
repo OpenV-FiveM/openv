@@ -77,7 +77,13 @@ All code paths in this file (`packages/…`, `resources/…`, `apps/docs`) are r
    migration patterns, and (with its `docs/sandbox/` inventories) the checklist of what the owner's previous server
    did. Cite the exact file. OpenV builds every catalogue system with its own design: never copy gameplay code, UI or
    look from Framework-V or the previous server.
-5. **WHIPFX (`github.com/WHIPFX`, `whipfx.net/docs`)**: reference for *behaviour, workflows and UX only*. Never copy
+5. **`E:\FiveM\Sandbox-Ox-Componant`** (the owner's previous server, `server/resources/[sandbox]/sandbox-*`): the
+   **main lookup guide for how every gameplay system behaves** (owner, 2026-12-11). Before designing a system, read
+   how Sandbox does it and follow that behaviour (limits, formulas, flows, permission flags, ids). Do not invent a
+   different behaviour or an interim variant: when Sandbox's way depends on a system OpenV hasn't built yet, build
+   only what fits and log the rest in `docs/sandbox-parity.md` under the system it waits on. Read behaviour only:
+   never copy its code, UI or assets.
+6. **WHIPFX (`github.com/WHIPFX`, `whipfx.net/docs`)**: reference for *behaviour, workflows and UX only*. Never copy
    code, markup, CSS or assets (see §6).
 
 If two sources disagree, **stop and ask**. Never resolve a conflict silently.

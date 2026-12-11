@@ -7,3 +7,6 @@
 [submodule "framework/resources/[modules]/openv-example"]
 	path = framework/resources/[modules]/openv-example
 	url = https://github.com/OpenV-FiveM/openv-example.git
+[submodule "framework/resources/[modules]/openv-gov"]
+	path = framework/resources/[modules]/openv-gov
+	url = https://github.com/OpenV-FiveM/openv-gov.git

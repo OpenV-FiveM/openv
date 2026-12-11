@@ -67,12 +67,13 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
    `characters:*` hooks for modules) — headless, devtest-driven. Pattern: Framework-V `fv-core`
    (`migrations/0007_create_characters.sql`, `src/server/characters/`).
 3. `openv-gov` (headless): government principal and treasury accounts, tax policy management on top of the kernel's
-   tax mechanism, societies (principals with accounts, members, grades, permissions).
+   tax mechanism, jobs/societies (Sandbox's jobs: workplaces, grades, permission flags, members, accounts).
 4. Guides: "Create a module", "Using the ledger", "Declaring permissions", "Config records", "Testing".
 
 **Exit criteria**
 - [ ] A sample module built only on the SDK (no kernel imports) passes `pnpm check` and works in game.
-- [ ] Society payroll and a player-to-society purchase run through the ledger with correct taxes into the treasury.
+- [ ] A player-to-society purchase and a society-account payment by a member with the right grade flag run through
+      the ledger with correct taxes into the treasury (payroll waits on duty, Phase 5; owner 2026-12-11).
 - [ ] Tax policy change published and rolled back from the console, with `config_audit` entries.
 - [ ] SDK reference generated and complete.
 

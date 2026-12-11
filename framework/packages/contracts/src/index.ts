@@ -19,3 +19,4 @@ export * from './hooks.ts';
 export * from './characters.ts';
 export * from './access.ts';
 export * from './keybinds.ts';
+export * from './gov.ts';

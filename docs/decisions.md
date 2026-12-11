@@ -14,6 +14,17 @@ None.
 
 ## 2026-12-11
 
+- **Sandbox is the main behaviour guide (owner):** the previous server `E:\FiveM\Sandbox-Ox-Componant` is the main
+  lookup for how gameplay systems work. Follow its behaviour; never invent an interim variant. What depends on an
+  unbuilt system is logged in `docs/sandbox-parity.md` (AGENTS.md §1).
+- **Societies are Sandbox's jobs (owner):** `openv-gov` owns jobs/societies: type Government or Company, optional
+  workplaces, grades with level and permission flags (Sandbox's flag ids), several jobs per character with one
+  entry per job. `openv-jobs` (Phase 5) adds duty and job gameplay on top.
+- **Wages (owner):** government jobs are paid from the state treasury, companies from their own society account
+  (Sandbox minted wages; OpenV modules can't mint). Payroll itself follows Sandbox (on-duty minutes, pending pay
+  collected at the bank) and waits on duty in Phase 5; logged in `docs/sandbox-parity.md`. The Phase 2 exit
+  criterion moves from society payroll to a society-account payment.
+
 - **Module database access:** modules migrate and query their own `ov_<module>_*` tables through SDK `Db`
   (kernel exports `db*`), so all SQL still runs through `openv-core`'s timed adapter. Following Framework-V
   `packages/core-server/src/db.ts` (`Db.migrate()` called by the module), with two OpenV additions: the kernel

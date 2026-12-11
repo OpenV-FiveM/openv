@@ -16,7 +16,8 @@ import type { BucketOptions, RoutingFailure } from './routing.ts';
 import type { Vec3 } from './spatial.ts';
 import type { StateFailure, StateTarget } from './state.ts';
 import type { ConfigFailure } from './config.ts';
-import type { ModuleDbFailure, SqlParam, SqlStatement, SqlStatementResult } from './db.ts';
+import type { Character } from './characters.ts';
+import type { DbFailure, ModuleDbFailure, SqlParam, SqlStatement, SqlStatementResult } from './db.ts';
 import type { LogLevel, TelemetryEventName } from './telemetry.ts';
 
 /**
@@ -117,6 +118,13 @@ export interface KernelServerExports {
   stateSet(target: StateTarget, key: string, value: unknown): Result<true, StateFailure>;
   telemetryRecord(name: TelemetryEventName, input: ModuleTelemetry): Result<true, TelemetryFailure>;
   logWrite(level: LogLevel, scope: string, message: string, fields: Record<string, unknown> | null): void;
+  /** The character a player is playing (spawned), or null. */
+  charactersGet(source: number): Character | null;
+  /** The server id playing a state id, or null. */
+  charactersSourceOf(stateId: number): number | null;
+  charactersOnline(): { source: number; character: Character }[];
+  /** Any live character by state id, online or not. */
+  charactersFind(stateId: number): Promise<Result<Character | null, DbFailure>>;
   /** Applies this resource's pending migrations; resolves to the files newly applied. */
   dbMigrate(): Promise<Result<string[], ModuleDbFailure>>;
   dbQuery(
@@ -202,6 +210,10 @@ export const KERNEL_SERVER_EXPORTS = [
   'stateSet',
   'telemetryRecord',
   'logWrite',
+  'charactersGet',
+  'charactersSourceOf',
+  'charactersOnline',
+  'charactersFind',
   'dbMigrate',
   'dbQuery',
   'dbSingle',

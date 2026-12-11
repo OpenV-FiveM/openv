@@ -66,7 +66,7 @@ Inventoried 2026-12-10 from `docs/05-roadmap.md`, Framework-V (`packages/core-se
 | Keybinds registry | rebindable key mappings, only while a character is loaded, disable/enable, key name for prompts | `openv-core` client + SDK | In progress |
 | Government and treasury | government principal and treasury accounts | `openv-gov` | Planned |
 | Tax policy | rates and rules managed by `openv-gov`, published through the kernel's `economy.taxRules` | `openv-gov` | Planned |
-| Societies | principals with accounts, members, grades and permissions; payroll through the scheduler | `openv-gov` | Planned |
+| Jobs (societies) | Sandbox's jobs: Government or Company, workplaces, grades with level and permission flags, several per character; company accounts, government jobs on the treasury | `openv-gov` | In progress |
 | Guides | create a module, using the ledger, declaring permissions, config records, testing | `docs/guides/modules/` | Planned |
 | SDK reference | generated from the SDK packages and checked by `docs:check` | `docs/reference/generated/` | Planned |
 
@@ -121,7 +121,7 @@ starter items (inventory, Phase 4), jail and ICU spawns (Phase 5), reputation (l
 
 | System | Resource | Status |
 | :--- | :--- | :--- |
-| Jobs, ranks, duty, payroll | `openv-jobs` | Planned |
+| Duty and payroll (on top of `openv-gov` jobs; see [Sandbox Parity Log](/sandbox-parity/)) | `openv-jobs` | Planned |
 | Police: cuffs, escort, search, seize, radar, speed gun, armoury | `openv-gov` | Planned |
 | Evidence, CCTV, mugshots | `openv-gov` | Planned |
 | Fines, tickets, jail, community service | `openv-gov` | Planned |

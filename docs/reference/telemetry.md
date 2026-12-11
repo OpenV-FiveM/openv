@@ -46,6 +46,10 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 | `access:banned` | `security_telemetry` | a ban was issued; `subject` is the account or the identifier | `banId`, `reason`, `expiresAt`, `identifiers` |
 | `access:unbanned` | `security_telemetry` | bans were lifted | `banIds` |
 | `access:refused` | `security_telemetry` | a connection was refused; `subject` is the license | `name`, `reason` (`banned`, `whitelist`), `banId` |
+| `jobs:created` | `config_audit` | `openv-gov` created a job; `subject` is `society:<job>` | `job`, `type`, `name`, `salary` |
+| `jobs:changed` | `config_audit` | a job's name, salary, tier, owner, workplace, grade or flag changed; `subject` is `society:<job>` | `job`, `change`, and what changed |
+| `jobs:given` | `world_activity` | a character was given a job (or a new grade); `subject` is the character | `stateId`, `job`, `workplace`, `grade` |
+| `jobs:removed` | `world_activity` | a character lost a job | `stateId`, `job` |
 | `example:greeted` | `world_activity` | `openv-example` answered `example:greet`; `actor` is `resource:openv-example` | `zones`, `note` |
 | `diagnostics:bugReported` | `world_activity` | a player files a bug report; `subject` is `bug:<number>` | `length` |
 | `session:started` | `world_activity` | a player joins | `name` |

@@ -26,6 +26,10 @@ What each event records: [Telemetry Reference](/reference/telemetry/).
 | `diagnostics:bugReported` | `world_activity` |
 | `diagnostics:bundleCreated` | `world_activity` |
 | `example:greeted` | `world_activity` |
+| `jobs:changed` | `config_audit` |
+| `jobs:created` | `config_audit` |
+| `jobs:given` | `world_activity` |
+| `jobs:removed` | `world_activity` |
 | `ledger:accountOpened` | `ledger` |
 | `ledger:taxed` | `ledger` |
 | `ledger:transferred` | `ledger` |

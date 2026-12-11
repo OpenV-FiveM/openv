@@ -1,5 +1,7 @@
 import type {
   BucketOptions,
+  Character,
+  DbFailure,
   RoutingFailure,
   LedgerAccount,
   ModuleReversal,
@@ -78,4 +80,14 @@ export const Telemetry = {
   /** The name must be in TELEMETRY_EVENTS; its stream comes from the contract. */
   record: (name: TelemetryEventName, input: ModuleTelemetry = {}): Result<true, TelemetryFailure> =>
     core().telemetryRecord(name, input),
+};
+
+/** Who each player is playing; openv-core is the source of truth. */
+export const Characters = {
+  /** The spawned character of a player, or null (selecting, or not in play). */
+  get: (source: number): Character | null => core().charactersGet(source),
+  sourceOf: (stateId: number): number | null => core().charactersSourceOf(stateId),
+  online: (): { source: number; character: Character }[] => core().charactersOnline(),
+  /** Any live character by state id, online or offline. */
+  find: (stateId: number): Promise<Result<Character | null, DbFailure>> => core().charactersFind(stateId),
 };

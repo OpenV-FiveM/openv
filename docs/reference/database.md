@@ -74,6 +74,42 @@ Modules create their own tables through `Db.migrate()` ([SDK: Database](/referen
 | `greetings` | `INT UNSIGNED` | How many times |
 | `last_at` | `DATETIME(3)` | Last greeting (UTC) |
 
+### `ov_gov_jobs` (`openv-gov`, migration `0001_create_jobs.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `VARCHAR(32)` | Primary key, e.g. `police`; ledger principal `society:<id>` |
+| `type` | `ENUM` | `government` or `company` |
+| `name` | `VARCHAR(64)` | Shown to players |
+| `salary` | `BIGINT` | Minor units, per job (not per grade) |
+| `salary_tier` | `INT UNSIGNED` | Multiplier, default 1 |
+| `owner_state_id` | `INT UNSIGNED` | A company's owner, or `NULL` |
+| `created_at`, `updated_at` | `DATETIME(3)` | UTC |
+
+### `ov_gov_workplaces` (`openv-gov`, migration `0001_create_jobs.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `job_id`, `id` | `VARCHAR(32)` | Primary key; deleted with the job |
+| `name` | `VARCHAR(64)` | e.g. "Los Santos Police Department" |
+
+### `ov_gov_grades` (`openv-gov`, migration `0001_create_jobs.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `job_id`, `workplace_id`, `id` | `VARCHAR(32)` | Primary key; `workplace_id` is `''` for a job without workplaces |
+| `name` | `VARCHAR(64)` | e.g. "Chief of Police" |
+| `level` | `SMALLINT UNSIGNED` | 0–100 |
+| `permissions` | `TEXT` | JSON array of `JOB_PERMISSIONS` flags |
+
+### `ov_gov_members` (`openv-gov`, migration `0001_create_jobs.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `state_id`, `job_id` | | Primary key: one entry per job per character |
+| `workplace_id`, `grade_id` | `VARCHAR(32)` | Where and at which grade |
+| `joined_at` | `DATETIME(3)` | UTC |
+
 ## Tables owned by `openv-core`
 
 ### `ov_schema_migrations`

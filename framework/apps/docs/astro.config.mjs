@@ -20,7 +20,10 @@ export default defineConfig({
       editLink: { baseUrl: 'https://github.com/OpenV-FiveM/openv/edit/main/docs/' },
       lastUpdated: false,
       sidebar: [
-        { label: 'Introduction', items: [{ slug: 'index', label: 'Welcome' }, 'feature-catalogue'] },
+        {
+          label: 'Introduction',
+          items: [{ slug: 'index', label: 'Welcome' }, 'feature-catalogue', 'sandbox-parity'],
+        },
         {
           label: 'Architecture',
           items: [

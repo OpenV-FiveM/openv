@@ -54,6 +54,7 @@ Pattern: Framework-V `fv-core/src/server/api/install.ts` and `packages/core-serv
 | Scheduler | `Scheduler.cron(name, expression, fn)`, `Scheduler.every(name, ms, fn)`, `Scheduler.after(name, ms, fn)` | none: runs in the module |
 | Telemetry | `Telemetry.record(name, input)` | `telemetryRecord` |
 | Logs | `createLogger(scope)` | `logWrite` |
+| Characters | `Characters.get(source)`, `Characters.sourceOf(stateId)`, `Characters.online()`, `Characters.find(stateId)` (online or offline) | `charactersGet`, `charactersSourceOf`, `charactersOnline`, `charactersFind` |
 | Database | `Db.migrate()`, `Db.query(sql, params)`, `Db.single`, `Db.scalar`, `Db.insert`, `Db.update`, `Db.transaction(statements)` ([Database](#database)) | `dbMigrate`, `dbQuery`, `dbSingle`, `dbScalar`, `dbInsert`, `dbUpdate`, `dbTransaction` |
 
 Rules the kernel enforces on module calls:
