@@ -125,6 +125,9 @@ describe('moodboard-private', () => {
     expect(checkMoodboard(['design/moodboard-new/hud.jpg']).map((v) => v.rule)).toEqual([
       'moodboard-private',
     ]);
+    expect(checkMoodboard(['design/ui-backdrops/city.jpg']).map((v) => v.rule)).toEqual([
+      'moodboard-private',
+    ]);
   });
 });
 

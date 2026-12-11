@@ -287,11 +287,13 @@ const IGNORED = ['**/node_modules/**', '**/dist/**'];
  * every `design/moodboard*` folder (`moodboard/`, `moodboard-new/`, …).
  */
 export const MOODBOARD_DIR = 'design/moodboard';
+/** Local-only image folders: every `design/moodboard*` folder and the UI dev backdrops. */
+const PRIVATE_DIRS = [MOODBOARD_DIR, 'design/ui-backdrops'];
 const MOODBOARD_TRACKED = new Set(['design/moodboard/README.md', 'design/moodboard/notes.md']);
 
 export function checkMoodboard(trackedFiles: readonly string[]): Violation[] {
   return trackedFiles
-    .filter((f) => f.startsWith(MOODBOARD_DIR) && !MOODBOARD_TRACKED.has(f))
+    .filter((f) => PRIVATE_DIRS.some((d) => f.startsWith(d)) && !MOODBOARD_TRACKED.has(f))
     .map((file) => ({
       rule: 'moodboard-private',
       file,
@@ -303,10 +305,14 @@ export function checkMoodboard(trackedFiles: readonly string[]): Violation[] {
 /** Files git tracks or has staged under the moodboard; empty when git is unavailable (e.g. a source tarball). */
 function trackedMoodboardFiles(): string[] {
   try {
-    const out = execFileSync('git', ['ls-files', '--cached', '--', `${MOODBOARD_DIR}*`], {
-      cwd: REPO_ROOT,
-      encoding: 'utf8',
-    });
+    const out = execFileSync(
+      'git',
+      ['ls-files', '--cached', '--', `${MOODBOARD_DIR}*`, 'design/ui-backdrops'],
+      {
+        cwd: REPO_ROOT,
+        encoding: 'utf8',
+      },
+    );
     return out.split('\n').filter(Boolean);
   } catch {
     return [];

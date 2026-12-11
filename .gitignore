@@ -45,3 +45,5 @@ design/moodboard/*
 !design/moodboard/README.md
 !design/moodboard/notes.md
 design/moodboard-*/
+# UI dev-mode backdrops (owner's local images behind UI previews): never published
+design/ui-backdrops/

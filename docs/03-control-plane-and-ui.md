@@ -75,7 +75,9 @@ FiveM renders NUI in an embedded Chromium; the exact Chromium version must be re
 ### A.6 `moodboard/` rule
 
 The hub's `design/moodboard/` and `design/moodboard-new/` (any `design/moodboard*` folder) hold reference images
-for **mood and feel only**; the owner added `moodboard-new` on 2026-12-11 as further reference for the UI. The images are gitignored: they
+for **mood and feel only**; the owner added `moodboard-new` on 2026-12-11 as further reference for the UI. `design/ui-backdrops/` holds
+images used only as **backdrops behind UI previews in dev mode** (owner, 2026-12-11): loaded from the owner's disk by
+the dev preview, never bundled into a resource and never published, under the same guards. The images are gitignored: they
 stay on the owner's machine and are never published, since they are usually other people's work (only its
 `README.md` and an optional `notes.md` are committed). Look, never copy: no tracing,
 no slicing, no extracting assets, colours sampled only as inspiration for our own tokens, and nothing in `moodboard/`
