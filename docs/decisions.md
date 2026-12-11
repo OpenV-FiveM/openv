@@ -12,6 +12,15 @@ Entries marked **Proposed** are agent proposals awaiting the owner's sign-off.
 
 None.
 
+## 2026-12-11
+
+- **Bans and whitelist (queue part 1):** `ov_bans` / `ov_ban_identifiers` (migration 0009) following Framework-V
+  `migrations/0005_create_identity.sql` and `identity/services/bans.ts`: a ban copies every identifier and hardware
+  token of the account and is checked on connect before the account loads. Whitelist = `access.rules` record +
+  node `players.access.server.join`. Console commands `ban`, `unban`, `bans` until the Phase 4 staff panel. No
+  warnings table or masked bans yet (those belong to `openv-admin` / anticheat, Phase 4). If the ban check can't
+  reach the database the player is refused ("try again"), never let in unchecked.
+
 ## 2026-12-10
 
 - **Characters part 2c:** staff tools are console commands until the Phase 4 staff panel (`characters playing`,

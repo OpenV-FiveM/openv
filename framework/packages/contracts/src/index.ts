@@ -17,3 +17,4 @@ export * from './example.ts';
 export * from './routing.ts';
 export * from './hooks.ts';
 export * from './characters.ts';
+export * from './access.ts';

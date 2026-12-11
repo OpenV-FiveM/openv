@@ -229,6 +229,18 @@ char logout
 
 Drives the [character RPCs](/reference/characters/) until the character screen exists.
 
+## `ban`, `unban`, `bans`
+
+```text
+ban <account id> <duration|perm> <reason…>         durations: 30m, 12h, 7d, 2w
+ban identifier <value> <duration|perm> <reason…>
+unban <ban id>
+unban account <account id>
+bans [account id]
+```
+
+Details: [Access Reference](/reference/access/).
+
 ## `events`
 
 ```text

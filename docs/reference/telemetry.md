@@ -43,6 +43,9 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 | `characters:spawned` | `world_activity` | a character entered play | `stateId`, `spawn` |
 | `characters:loggedOut` | `world_activity` | a character left play; `actor` is the player, a staff account, the console or `system:characters` | `stateId`, `reason` |
 | `characters:afkKicked` | `world_activity` | a player idled on character selection too long and was kicked; `subject` is the account | `minutes` |
+| `access:banned` | `security_telemetry` | a ban was issued; `subject` is the account or the identifier | `banId`, `reason`, `expiresAt`, `identifiers` |
+| `access:unbanned` | `security_telemetry` | bans were lifted | `banIds` |
+| `access:refused` | `security_telemetry` | a connection was refused; `subject` is the license | `name`, `reason` (`banned`, `whitelist`), `banId` |
 | `example:greeted` | `world_activity` | `openv-example` answered `example:greet`; `actor` is `resource:openv-example` | `zones`, `note` |
 | `diagnostics:bugReported` | `world_activity` | a player files a bug report; `subject` is `bug:<number>` | `length` |
 | `session:started` | `world_activity` | a player joins | `name` |

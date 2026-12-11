@@ -61,6 +61,8 @@ OpenV starts with:
 | `moderator` | | none yet |
 | `admin` | `moderator` | `economy.ledger.taxes.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back boundary tax rules (economy.taxRules config records). |
 | `world.spatial.zones.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back zones (spatial.zones config records). |
+| `players.access.server.join` | `low` | `openv-core` | Join the server while the whitelist (access.rules) is on. |
+| `players.access.rules.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back access rules (access.rules: the whitelist switch). |
 | `players.characters.rules.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back character rules (characters.rules config records). |
 | `players.characters.spawns.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back default spawn points (characters.spawnPoints config records). |
 | `players.characters.afk.exempt` | `low` | `openv-core` | Never be kicked for idling on character selection. |

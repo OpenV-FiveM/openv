@@ -35,6 +35,9 @@ export const TELEMETRY_EVENTS = {
   'rpc:rejected': 'security_telemetry',
   'state:reverted': 'security_telemetry',
   'state:refused': 'security_telemetry',
+  'access:banned': 'security_telemetry',
+  'access:unbanned': 'security_telemetry',
+  'access:refused': 'security_telemetry',
 } as const satisfies Record<string, TelemetryStream>;
 export type TelemetryEventName = keyof typeof TELEMETRY_EVENTS;
 

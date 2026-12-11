@@ -61,8 +61,8 @@ Inventoried 2026-12-10 from `docs/05-roadmap.md`, Framework-V (`packages/core-se
 | Characters: staff commands | list, logout a player, logout all | `openv-core` | Done |
 | Characters: AFK at selection | warn, then kick; staff exempt; on/off as config | `openv-core` | Done |
 | Connect queue | priority (crash grace, temporary, role priority, capped), saved position, live position text, held slots, close for restart | `openv-core` | Planned |
-| Whitelist | a permission node to join, on/off as config | `openv-core` | Planned |
-| Bans | by identifier and hardware token, temporary or permanent, revoke, checked on connect | `openv-core` | Planned |
+| Whitelist | a permission node to join, on/off as config | `openv-core` | In progress |
+| Bans | by identifier and hardware token, temporary or permanent, revoke, checked on connect | `openv-core` | In progress |
 | Keybinds registry | rebindable key mappings, only while a character is loaded, disable/enable, key name for prompts | `openv-core` client + SDK | Planned |
 | Government and treasury | government principal and treasury accounts | `openv-gov` | Planned |
 | Tax policy | rates and rules managed by `openv-gov`, published through the kernel's `economy.taxRules` | `openv-gov` | Planned |

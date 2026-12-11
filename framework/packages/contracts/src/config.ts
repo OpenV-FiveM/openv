@@ -61,4 +61,6 @@ export const KERNEL_CONFIG_NAMESPACES = {
   characterRules: 'characters.rules',
   /** One record per default spawn point; the key is its id. */
   spawnPoints: 'characters.spawnPoints',
+  /** One record, `default`: the whitelist switch (docs/reference/access.md). */
+  access: 'access.rules',
 } as const;

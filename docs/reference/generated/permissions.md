@@ -12,6 +12,8 @@ Tiers and roles: [Permissions Reference](/reference/permissions/).
 | Node | Risk tier | What it allows |
 | :--- | :--- | :--- |
 | `economy.ledger.taxes.publish` | `critical` | Draft, publish, discard and roll back boundary tax rules (economy.taxRules config records). |
+| `players.access.rules.publish` | `critical` | Draft, publish, discard and roll back access rules (access.rules: the whitelist switch). |
+| `players.access.server.join` | `low` | Join the server while the whitelist (access.rules) is on. |
 | `players.characters.afk.exempt` | `low` | Never be kicked for idling on character selection. |
 | `players.characters.limit.bypass` | `low` | Have up to 100 characters instead of the characters.rules limit. |
 | `players.characters.rules.publish` | `critical` | Draft, publish, discard and roll back character rules (characters.rules config records). |

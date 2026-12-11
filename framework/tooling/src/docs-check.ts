@@ -23,6 +23,12 @@ export function checkFrontmatter(file: string, content: string): DocIssue[] {
     if (!new RegExp(`^${key}:\\s*\\S`, 'm').test(match[1]!))
       issues.push({ file, message: `frontmatter has no ${key}` });
   }
+  // An unquoted value containing ": " is not valid YAML, and the site build fails on it.
+  for (const line of match[1]!.split(/\r?\n/)) {
+    const value = /^[a-z]+:\s*(.*)$/.exec(line)?.[1] ?? '';
+    if (value.includes(': ') && !/^(['"]).*\1$/.test(value))
+      issues.push({ file, message: `frontmatter value needs quotes: ${line.trim()}` });
+  }
   return issues;
 }
 

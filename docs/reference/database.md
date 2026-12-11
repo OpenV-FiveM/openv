@@ -273,3 +273,23 @@ Append-only history of [config records](/reference/config/). A row's payload nev
 | `created_at` | `DATETIME(3)` | UTC |
 | `last_played_at` | `DATETIME(3) NULL` | Last spawn |
 | `deleted_at` | `DATETIME(3) NULL` | Soft delete |
+
+### `ov_bans` (migration `0009_create_bans.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `BIGINT UNSIGNED` | Auto-increment primary key: the ban number players quote |
+| `account_id` | `BIGINT UNSIGNED NULL` | The banned account; null for a ban on a raw identifier |
+| `reason` | `VARCHAR(255)` | Shown to the player |
+| `issued_by` | `VARCHAR(80)` | Principal, e.g. `system:console` |
+| `correlation_id` | `CHAR(26)` | Also on `access:banned` |
+| `created_at` | `DATETIME(3)` | UTC |
+| `expires_at` | `DATETIME(3) NULL` | Null = permanent |
+| `revoked_at`, `revoked_by` | `DATETIME(3) NULL`, `VARCHAR(80) NULL` | Set when lifted; bans are never deleted |
+
+### `ov_ban_identifiers` (migration `0009_create_bans.sql`)
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `ban_id` | `BIGINT UNSIGNED` | Part of the primary key; foreign key to `ov_bans` |
+| `value` | `VARCHAR(160)` | An identifier or hardware token the ban matches; indexed |

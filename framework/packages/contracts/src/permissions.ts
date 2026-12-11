@@ -26,6 +26,16 @@ export const KERNEL_PERMISSIONS = {
     description: 'Draft, publish, discard and roll back zones (spatial.zones config records).',
     riskTier: 'critical',
   },
+  accessJoin: {
+    node: 'players.access.server.join',
+    description: 'Join the server while the whitelist (access.rules) is on.',
+    riskTier: 'low',
+  },
+  accessRulesPublish: {
+    node: 'players.access.rules.publish',
+    description: 'Draft, publish, discard and roll back access rules (access.rules: the whitelist switch).',
+    riskTier: 'critical',
+  },
   characterRulesPublish: {
     node: 'players.characters.rules.publish',
     description: 'Draft, publish, discard and roll back character rules (characters.rules config records).',

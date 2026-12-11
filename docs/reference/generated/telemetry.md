@@ -11,6 +11,9 @@ What each event records: [Telemetry Reference](/reference/telemetry/).
 
 | Event | Stream |
 | :--- | :--- |
+| `access:banned` | `security_telemetry` |
+| `access:refused` | `security_telemetry` |
+| `access:unbanned` | `security_telemetry` |
 | `characters:afkKicked` | `world_activity` |
 | `characters:created` | `world_activity` |
 | `characters:deleted` | `world_activity` |

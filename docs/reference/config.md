@@ -74,6 +74,11 @@ channel in production ([Telemetry Reference](/reference/telemetry/)).
 One record per zone; the key is the zone id. Permission: `world.spatial.zones.publish` (critical). Fields and
 shapes: [Zones Reference](/reference/spatial/).
 
+### `access.rules`
+
+One record, key `default`: `whitelist` (default `false`). Permission: `players.access.rules.publish` (critical).
+See the [Access Reference](/reference/access/).
+
 ### `characters.rules`
 
 One record, key `default`: character limit, first state id and age range. Defaults ship in code. Permission:

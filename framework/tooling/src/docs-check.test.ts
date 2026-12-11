@@ -8,6 +8,8 @@ describe('docs-check', () => {
       'frontmatter has no description',
     ]);
     expect(checkFrontmatter('a.md', '# A')).toHaveLength(1);
+    expect(checkFrontmatter('a.md', '---\ntitle: A\ndescription: x: y\n---\n')).toHaveLength(1);
+    expect(checkFrontmatter('a.md', '---\ntitle: A\ndescription: "x: y"\n---\n')).toEqual([]);
   });
 
   it('collects internal links outside code', () => {

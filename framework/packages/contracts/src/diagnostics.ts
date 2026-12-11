@@ -54,6 +54,12 @@ export const KERNEL_COMMANDS = {
   characters: 'characters',
   /** Console: `logout <server id>`, `logout state <state id>`, `logout all`: take characters out of play. */
   logout: 'logout',
+  /** Console: `ban <account id> <duration|perm> <reason…>`, `ban identifier <value> <duration|perm> <reason…>`. */
+  ban: 'ban',
+  /** Console: `unban <ban id>` or `unban account <account id>`. */
+  unban: 'unban',
+  /** Console: `bans [account id]`: active bans, or every ban of one account. */
+  bans: 'bans',
 } as const;
 
 /** Resources that must never run in production; `doctor` fails when one is started there. */
