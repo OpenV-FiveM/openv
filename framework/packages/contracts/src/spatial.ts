@@ -1,4 +1,5 @@
 import { z } from 'zod/mini';
+import { fieldInfo } from './config.ts';
 import { defineEvent, defineRpc } from './rpc.ts';
 
 // docs/02-core-kernel-spec.md §5, docs/reference/spatial.md.
@@ -65,11 +66,23 @@ export type ZoneShape = z.infer<typeof zoneShapeSchema>;
 
 /** Payload of a `spatial.zones` config record; the record key is the zone id. */
 export const zoneDefinitionSchema = z.strictObject({
-  label: z.string().check(z.minLength(1), z.maxLength(64)),
-  shape: zoneShapeSchema,
+  label: z.string().check(z.minLength(1), z.maxLength(64), fieldInfo({ title: 'Name' })),
+  shape: zoneShapeSchema.check(
+    fieldInfo({ title: 'Shape', description: 'Where the zone is on the map.', inWorld: true }),
+  ),
   /** Routing bucket the zone exists in; `null` = every bucket. */
-  bucket: z.nullable(z.number().check(z.int(), z.minimum(0))),
-  enabled: z.boolean(),
+  bucket: z.nullable(
+    z.number().check(
+      z.int(),
+      z.minimum(0),
+      fieldInfo({
+        title: 'World instance',
+        description: 'Instance 0 is the normal world. Other instances are private copies, like apartments.',
+        empty: 'Every instance',
+      }),
+    ),
+  ),
+  enabled: z.boolean().check(fieldInfo({ title: 'Switched on' })),
 });
 export type ZoneDefinition = z.infer<typeof zoneDefinitionSchema>;
 

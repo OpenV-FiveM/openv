@@ -67,6 +67,7 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `controlPlane:configPublish` | client → server | publishes a config key's draft, with a reason |
 | `controlPlane:configRollback` | client → server | publishes a config key's earlier version again, with a reason |
 | `controlPlane:configDiscard` | client → server | discards a config key's draft |
+| `controlPlane:treasuries` | client → server | treasury ledger accounts (`{ id, owner }[]`) a tax rule can pay into; needs `economy.ledger.taxes.publish` |
 | `controlPlane:activity` | client → server | a player's activity, newest first, 50 at a time (`before` an event id; optional `stream`); needs `system.players.activity.read` |
 | `controlPlane:characters` | client → server | every character on an account, deleted ones included (a player page's Overview); needs `system.players.sessions.read` |
 | `controlPlane:roles` | client → server | every role with its parent and patterns; needs `system.rbac.roles.read` |

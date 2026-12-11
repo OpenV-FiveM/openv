@@ -1,5 +1,7 @@
 import { z } from 'zod/mini';
+import { fieldInfo } from './config.ts';
 import {
+  PRINCIPAL_TYPE_LABELS,
   PRINCIPAL_TYPES,
   type Brand,
   type CorrelationId,
@@ -41,6 +43,19 @@ export const TRANSACTION_CATEGORIES = [
   'reversal',
 ] as const;
 export type TransactionCategory = (typeof TRANSACTION_CATEGORIES)[number];
+
+/** What staff see for each kind of payment. */
+export const TRANSACTION_CATEGORY_LABELS: Record<TransactionCategory, string> = {
+  'transfer.p2p': 'Payments between players',
+  'purchase.retail': 'Shop purchases',
+  'payroll.wage': 'Wages',
+  'tax.collected': 'Tax payments',
+  'fee.service': 'Service fees',
+  'fine.government': 'Government fines',
+  'mint.admin': 'Money added by staff',
+  'sink.admin': 'Money removed by staff',
+  reversal: 'Reversed payments',
+};
 
 export interface LedgerAccount {
   id: LedgerAccountId;
@@ -144,13 +159,59 @@ const nonNegativeCents = z.number().check(z.int(), z.minimum(0), z.maximum(Numbe
 
 /** Payload of an `economy.taxRules` config record; the record key is the rule id. */
 export const taxRulePayloadSchema = z.strictObject({
-  category: z.enum(TRANSACTION_CATEGORIES),
-  payerType: z.optional(z.enum(PRINCIPAL_TYPES)),
-  payeeType: z.optional(z.enum(PRINCIPAL_TYPES)),
-  rateBps: basisPointsSchema,
-  minTax: z.optional(nonNegativeCents),
-  maxTax: z.optional(nonNegativeCents),
-  treasury: z.number().check(z.int(), z.minimum(1)),
-  enabled: z.boolean(),
+  category: z.enum(TRANSACTION_CATEGORIES).check(
+    fieldInfo({
+      title: 'Which payments',
+      description: 'The kind of payment this tax is taken from.',
+      options: TRANSACTION_CATEGORY_LABELS,
+    }),
+  ),
+  payerType: z.optional(
+    z
+      .enum(PRINCIPAL_TYPES)
+      .check(fieldInfo({ title: 'Only when paid by', options: PRINCIPAL_TYPE_LABELS, empty: 'Anyone' })),
+  ),
+  payeeType: z.optional(
+    z
+      .enum(PRINCIPAL_TYPES)
+      .check(fieldInfo({ title: 'Only when paid to', options: PRINCIPAL_TYPE_LABELS, empty: 'Anyone' })),
+  ),
+  rateBps: basisPointsSchema.check(
+    fieldInfo({
+      title: 'Tax rate',
+      description: 'The share of each payment taken as tax. It comes out of the payment, never on top of it.',
+      unit: 'percent',
+    }),
+  ),
+  minTax: z.optional(
+    nonNegativeCents.check(
+      fieldInfo({
+        title: 'Smallest tax',
+        description: 'Never take less than this.',
+        unit: 'money',
+        empty: 'No minimum',
+      }),
+    ),
+  ),
+  maxTax: z.optional(
+    nonNegativeCents.check(
+      fieldInfo({
+        title: 'Largest tax',
+        description: 'Never take more than this.',
+        unit: 'money',
+        empty: 'No limit',
+      }),
+    ),
+  ),
+  treasury: z.number().check(
+    z.int(),
+    z.minimum(1),
+    fieldInfo({
+      title: 'Paid into',
+      description: 'The treasury that receives the tax.',
+      picker: 'treasury',
+    }),
+  ),
+  enabled: z.boolean().check(fieldInfo({ title: 'Switched on' })),
 });
 export type TaxRulePayload = z.infer<typeof taxRulePayloadSchema>;

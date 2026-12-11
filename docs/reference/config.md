@@ -68,6 +68,29 @@ skipped (its seed default applies instead), logged, and reported by `doctor`.
 `config:discarded` are recorded in the `config_audit` stream. Publishes and discards also go to the Discord `admin`
 channel in production ([Telemetry Reference](/reference/telemetry/)).
 
+## Field names
+
+Staff never see schema field names. Each field gets plain words with `fieldInfo` from `@openv/contracts`, attached
+as a check; the kernel's JSON Schema carries them to the [Control Plane](/reference/control-plane/#config):
+
+```ts
+rateBps: basisPointsSchema.check(
+  fieldInfo({ title: 'Tax rate', description: 'The share of each payment taken as tax.', unit: 'percent' }),
+),
+```
+
+| Key | What the Control Plane does with it |
+| :--- | :--- |
+| `title` | The field's name (required) |
+| `description` | A help line under the name |
+| `options` | Names for each choice of an enum: `{ 'payroll.wage': 'Wages' }` |
+| `unit` | `money` (stored in cents, typed in dollars), `percent` (stored in basis points, typed as %), `minutes`, `metres`, `degrees` |
+| `picker` | Pick the value from a list instead of typing an id: `treasury` (treasury accounts), `role` (roles; on a map, its keys) |
+| `empty` | What leaving an optional or nullable field empty means, e.g. "Anyone", "No limit" |
+| `inWorld` | The value is drawn in the world with **Edit in world**, not typed |
+
+`fieldInfo` changes nothing about validation or what is stored.
+
 ## Module namespaces
 
 A module declares its namespace in `@openv/contracts` with `defineConfigNamespace`: name, owning resource, schema,
@@ -137,12 +160,12 @@ publishes a rule. Permission: `economy.ledger.taxes.publish` (critical). Arithme
 
 | Field | Type | Notes |
 | :--- | :--- | :--- |
-| `category` | `TransactionCategory` | Which transfers the rule taxes |
-| `payerType` | principal type, optional | e.g. `character`; omitted matches any payer |
-| `payeeType` | principal type, optional | omitted matches any payee |
-| `rateBps` | integer 0–10 000 | Basis points: 500 = 5 % |
-| `minTax`, `maxTax` | cents, optional | Clamp the computed tax |
-| `treasury` | ledger account id | Must be a `treasury` account (the state treasury is seeded at boot) |
+| `category` "Which payments" | `TransactionCategory` | Which transfers the rule taxes (`TRANSACTION_CATEGORY_LABELS` names them) |
+| `payerType` "Only when paid by" | principal type, optional | e.g. `character`; omitted ("Anyone") matches any payer |
+| `payeeType` "Only when paid to" | principal type, optional | omitted matches any payee |
+| `rateBps` "Tax rate" | integer 0–10 000 | Basis points: 500 = 5 %; typed as a percent |
+| `minTax`, `maxTax` "Smallest / Largest tax" | cents, optional | Clamp the computed tax; typed in dollars |
+| `treasury` "Paid into" | ledger account id | Must be a `treasury` account (the state treasury is seeded at boot); picked from `controlPlane:treasuries` |
 | `enabled` | boolean | Disabled rules never apply |
 
 Example (console):

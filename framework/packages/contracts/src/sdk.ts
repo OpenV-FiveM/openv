@@ -179,6 +179,8 @@ export interface KernelServerExports {
   ledgerReverse(request: ModuleReversal): Promise<Result<TransferReceipt, TransferFailure>>;
   ledgerOpenAccount(owner: string, kind: string): Promise<Result<LedgerAccount, string>>;
   ledgerAccounts(owner: string): Promise<Result<LedgerAccount[], string>>;
+  /** Every treasury account, for the Control Plane's tax rules (openv-control-plane only; needs the tax rules node). */
+  ledgerTreasuries(source: number): Promise<Result<{ id: number; owner: string }[], 'forbidden' | DbFailure>>;
   /** Published values (defaults merged) as `[key, value]` pairs. */
   configPublished(namespace: string): Result<[string, unknown][], ConfigFailure>;
   /** Sent once per resource instance by the SDK, so a restart releases the previous instance's registrations. */
@@ -308,6 +310,7 @@ export const KERNEL_SERVER_EXPORTS = [
   'ledgerReverse',
   'ledgerOpenAccount',
   'ledgerAccounts',
+  'ledgerTreasuries',
   'sdkHello',
   'configPublished',
   'configRegister',

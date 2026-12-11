@@ -1,5 +1,5 @@
 import { z } from 'zod/mini';
-import { defineConfigNamespace } from './config.ts';
+import { defineConfigNamespace, fieldInfo } from './config.ts';
 import { defineKeybind } from './keybinds.ts';
 import type { PermissionDefinition } from './rbac.ts';
 import { defineRpc } from './rpc.ts';
@@ -49,7 +49,15 @@ export const EXAMPLE_CONFIG = {
   settings: defineConfigNamespace('example.settings', {
     owner: 'openv-example',
     info: { group: 'Example module', label: 'Greeting', description: "The example module's greeting text." },
-    schema: z.object({ greeting: z.string().check(z.minLength(1), z.maxLength(64)) }),
+    schema: z.object({
+      greeting: z
+        .string()
+        .check(
+          z.minLength(1),
+          z.maxLength(64),
+          fieldInfo({ title: 'Greeting', description: 'What `example greeting` replies with.' }),
+        ),
+    }),
     schemaVersion: 1,
     permission: EXAMPLE_PERMISSIONS.settingsPublish,
     defaults: { default: { greeting: 'Hello from openv-example' } },

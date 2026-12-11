@@ -40,7 +40,9 @@ The `owner` role holds `*`, so it sees every section. To let a role see one, add
 ## Doctor
 
 The [`doctor`](/reference/commands/) console command as a screen: the overall status, counts, and one row per
-check (status, area, message), failures and warnings first. Selecting a check shows its id, message and **How to
+check, problems first. Each check has a plain name and status (**Good**, **Check**, **Problem**) and its area in words
+(`DOCTOR_CHECK_INFO` and `DOCTOR_AREA_LABELS` in contracts, e.g. `ledger.balance` → "Money adds up" under
+**Money**). Selecting a check shows what it looks at, **What the server found** (the console's message) and **How to
 fix**. **Run again** reruns the checks (`controlPlane:doctor`, at most one call a second).
 
 ## Players
@@ -115,17 +117,22 @@ breadcrumb under the title goes back to any step.
    `default` (nothing published, the built-in default applies), and `draft` when a draft is open. **Add a new entry**
    starts one that doesn't exist yet. Areas made of one built-in entry (Character rules, Whitelist, Join queue) skip this
    step; areas of named entries, such as Zones, always list them so you can add another.
-3. **Change the settings.** The form is generated from the area's schema (its JSON Schema), with field names in words
-   (`maxCharacters` → "Max characters"): text, numbers with their limits, On / Off, choices, lists, nested groups,
-   optional fields and values that can be unset. A line under the title says where the entry stands and what to do
-   next. Each field that differs from what is live is marked with its live value ("was 10"). Shapes the form can't
-   draw are edited as JSON; **Edit as JSON** switches the whole value to raw JSON. Leaving with unsaved changes asks
-   first.
-4. **Save draft** sends the whole value. The server checks it and names the field if it fails (`invalid_payload`).
-   Nothing changes for players. **Undo changes** returns to the saved draft; **Discard draft** throws it away.
-5. **Review & publish** lists each change (`Rate 10 → 12`). **Publish draft** needs a reason; while it can't be
+3. **Change the settings.** The form is generated from the area's schema, in plain words: each field shows the name
+   and help line its schema gives it (see [field names](/reference/config/#field-names)), choices show their names
+   ("Wages", not `payroll.wage`), money is typed in dollars and percentages as percent, times say "minutes", and ids
+   such as a treasury account or a role are picked from a list. Fields without a name fall back to the schema name in
+   words (`maxCharacters` → "Max characters"). A line under the title says where the entry stands and what to do
+   next. Each field that differs from what is live is marked with its live value ("was 8%"). Shapes drawn in the
+   world say so and point to **Edit in world**; anything else the form can't draw is edited as JSON. **Advanced:
+   JSON** switches the whole value to raw JSON. Leaving with unsaved changes asks first.
+   **Tax rules** also show one sentence on what the rule does, e.g. "**5%** of every payment under “Wages” to
+   characters goes to **State treasury**".
+4. **Save draft** sends the whole value. The server checks it; failures are shown in words, with field names swapped
+   for their plain names. Nothing changes for players. **Undo changes** returns to the saved draft; **Discard
+   draft** throws it away.
+5. **Review & publish** lists each change in words (`Tax rate 8% → 10%`). **Publish draft** needs a reason; while it can't be
    pressed, the line under it says why. The area's own checks run, then the new version applies at once.
-6. **History** lists every published version with its author, time (UTC) and reason; the live one is marked.
+6. **History** lists every published version with who published it, the time (UTC) and the reason; the live one is marked.
    **Go back to this version** asks for its own reason, then publishes a new version equal to it.
 
 Area names come from contracts: `KERNEL_CONFIG_INFO` for openv-core's namespaces, and the `info` field (`group`,

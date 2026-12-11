@@ -77,6 +77,8 @@ export const Ledger = {
   openAccount: (owner: string, kind: string): Promise<Result<LedgerAccount, string>> =>
     core().ledgerOpenAccount(owner, kind),
   accounts: (owner: string): Promise<Result<LedgerAccount[], string>> => core().ledgerAccounts(owner),
+  /** Every treasury account (openv-control-plane only; needs `economy.ledger.taxes.publish`). */
+  treasuries: (source: number) => core().ledgerTreasuries(source),
 };
 
 export const Config = {

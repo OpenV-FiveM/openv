@@ -72,6 +72,36 @@ export const KERNEL_CONFIG_NAMESPACES = {
   roles: 'rbac.roles',
 } as const;
 
+/** How a value is shown and typed in the Control Plane; it is stored as written in the schema. */
+export const CONFIG_FIELD_UNITS = ['money', 'percent', 'minutes', 'metres', 'degrees'] as const;
+export type ConfigFieldUnit = (typeof CONFIG_FIELD_UNITS)[number];
+
+/** Lists the Control Plane fills a field from instead of asking staff to type an id. */
+export const CONFIG_FIELD_PICKERS = ['treasury', 'role'] as const;
+export type ConfigFieldPicker = (typeof CONFIG_FIELD_PICKERS)[number];
+
+/**
+ * Plain words for one config field (docs/reference/config.md#field-names). The Control Plane shows `title` and
+ * `description` instead of the field name, `options` instead of raw choice values, and converts `unit`s:
+ * `money` is stored in cents and typed in dollars, `percent` is stored in basis points (500 = 5%).
+ */
+export interface ConfigFieldInfo {
+  title: string;
+  description?: string;
+  /** Choice value → what staff see. */
+  options?: Record<string, string>;
+  unit?: ConfigFieldUnit;
+  /** For a single value: pick it from a list. For a map: pick its keys from the list. */
+  picker?: ConfigFieldPicker;
+  /** Set where the value is drawn in the world (`Edit in world`), not typed. */
+  inWorld?: boolean;
+  /** For an optional or nullable field: what leaving it empty means, e.g. "Anyone". */
+  empty?: string;
+}
+
+/** Attach plain words to a schema field: `z.int().check(z.minimum(0), fieldInfo({ title: 'Tax rate' }))`. */
+export const fieldInfo = (info: ConfigFieldInfo) => z.meta(info as unknown as Record<string, unknown>);
+
 /** How the Control Plane names a namespace for staff: a menu group, a plain name and one line on what it holds. */
 export interface ConfigNamespaceInfo {
   group: string;
@@ -88,7 +118,7 @@ export const KERNEL_CONFIG_INFO: Record<string, ConfigNamespaceInfo> = {
   [KERNEL_CONFIG_NAMESPACES.taxRules]: {
     group: 'Economy',
     label: 'Tax rules',
-    description: 'Taxes the ledger takes from payments, one rule per tax.',
+    description: 'Taxes taken from payments: how much, from which payments, and where the money goes.',
   },
   [KERNEL_CONFIG_NAMESPACES.zones]: {
     group: 'World',

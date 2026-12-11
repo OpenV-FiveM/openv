@@ -200,6 +200,17 @@ openAccount: (owner: string, kind: string) => Promise<Result<LedgerAccount, stri
 accounts: (owner: string) => Promise<Result<LedgerAccount[], string>>
 ```
 
+### `Ledger.treasuries`
+
+Every treasury account (openv-control-plane only; needs `economy.ledger.taxes.publish`).
+
+```ts
+treasuries: (source: number) => Promise<Result<{
+    id: number;
+    owner: string;
+}[], "forbidden" | DbFailure>>
+```
+
 ## `Permissions`
 
 ### `Permissions.has`

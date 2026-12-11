@@ -14,6 +14,12 @@ None.
 
 ## 2026-12-11
 
+- **Settings in plain words (owner):** "the tax rules page has the same issue the perms had, nothing is plain
+  english … check everything so far in the UI for the control panel". Every config field carries plain words in its
+  schema with `fieldInfo` (title, help, choice names, units, pickers); the Control Plane types money in dollars and
+  rates in percent, picks treasuries and roles from lists, and shows changes, history, errors and doctor checks in
+  words. Tax rules show a one-line summary. Tax rule validation messages were reworded for staff. New:
+  `controlPlane:treasuries` and `Ledger.treasuries` (kernel export `ledgerTreasuries`).
 - **Player activity (agent):** a player's page has an Activity tab: their telemetry, newest first, behind the new
   `system.players.activity.read` (low). It matches the account and its characters as actor, as subject outside the
   ledger stream (ledger accounts also use `account:<id>`), and everything in the account's sessions. Every event and

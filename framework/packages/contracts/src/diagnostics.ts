@@ -66,3 +66,62 @@ export const KERNEL_COMMANDS = {
 
 /** Resources that must never run in production; `doctor` fails when one is started there. */
 export const DEV_RESOURCES = ['openv-devtest'] as const;
+
+/** How staff screens name doctor areas. */
+export const DOCTOR_AREA_LABELS: Record<string, string> = {
+  convars: 'Server settings',
+  database: 'Database',
+  migrations: 'Database updates',
+  telemetry: 'Logs',
+  ledger: 'Money',
+  rbac: 'Permissions',
+  config: 'Settings',
+  dev: 'Developer tools',
+};
+
+/** How staff screens name each doctor check, and what it looks at. Migration checks are `migrations.<resource>`. */
+export const DOCTOR_CHECK_INFO: Record<string, { title: string; about: string }> = {
+  'convars.security': {
+    title: 'Server security settings',
+    about: 'The server runs the game itself so players can’t cheat by changing things on their side.',
+  },
+  'database.connection': {
+    title: 'Database connection',
+    about: 'The server can reach the database and it answers quickly.',
+  },
+  'database.clock': {
+    title: 'Clocks agree',
+    about: 'The server and database agree on the time, so logs and timers line up.',
+  },
+  'database.timezone': {
+    title: 'Database time zone',
+    about: 'The database stores times in UTC, as the server does.',
+  },
+  'database.charset': {
+    title: 'Text encoding',
+    about: 'The database can store any text, including emoji and accents.',
+  },
+  'database.breaker': {
+    title: 'Database health',
+    about:
+      'Whether the database has been slow or failing. If it is, money transfers and publishing stop until it recovers.',
+  },
+  'telemetry.storage': { title: 'Saving logs', about: 'Logs and events are being written to the database.' },
+  'telemetry.discord': {
+    title: 'Discord alerts',
+    about: 'Important events are posted to your Discord channels.',
+  },
+  'ledger.balance': {
+    title: 'Money adds up',
+    about: 'Every bank account’s balance matches its history, so no money appeared or vanished.',
+  },
+  'rbac.roles': { title: 'Staff roles', about: 'Roles are loaded and someone holds the owner role.' },
+  'config.records': {
+    title: 'Published settings',
+    about: 'Every published setting still fits its area and is in use.',
+  },
+  'dev.resources': {
+    title: 'Developer tools',
+    about: 'Test-only resources are not running on a live server.',
+  },
+};

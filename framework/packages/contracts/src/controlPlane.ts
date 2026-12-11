@@ -1,4 +1,5 @@
 import { z } from 'zod/mini';
+import { KERNEL_PERMISSIONS } from './permissions.ts';
 import { CONFIG_FAILURES, configKeySchema, configNamespaceSchema } from './config.ts';
 import { defineKeybind } from './keybinds.ts';
 import {
@@ -243,6 +244,19 @@ export const CONTROL_PLANE_RPCS = {
       z.object({ ok: z.literal(false), reason: z.string() }),
     ]),
     permission: CONTROL_PLANE_PERMISSIONS.sessionsRead.node,
+    rateLimit: { perSecond: 2, burst: 4 },
+  }),
+  /** Treasury accounts a tax rule can pay into. */
+  treasuries: defineRpc('controlPlane:treasuries', {
+    input: z.optional(z.null()),
+    output: z.union([
+      z.object({
+        ok: z.literal(true),
+        value: z.array(z.object({ id: z.number(), owner: z.string() })),
+      }),
+      z.object({ ok: z.literal(false), reason: z.string() }),
+    ]),
+    permission: KERNEL_PERMISSIONS.ledgerTaxesPublish.node,
     rateLimit: { perSecond: 2, burst: 4 },
   }),
   /** A player page's Activity: their events, newest first, 50 at a time. */

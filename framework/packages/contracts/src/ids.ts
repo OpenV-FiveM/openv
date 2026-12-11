@@ -28,6 +28,18 @@ export const PRINCIPAL_TYPES = [
 ] as const;
 export type PrincipalType = (typeof PRINCIPAL_TYPES)[number];
 
+/** What staff see for each kind of payer or owner. */
+export const PRINCIPAL_TYPE_LABELS: Record<PrincipalType, string> = {
+  account: 'Players',
+  character: 'Characters',
+  society: 'Jobs and businesses',
+  government: 'The government',
+  vehicle: 'Vehicles',
+  property: 'Properties',
+  system: 'The server',
+  resource: 'Server scripts',
+};
+
 /** `<type>:<id>`, e.g. `character:42`, `government:state`, `system:mint`. */
 export type PrincipalId = `${PrincipalType}:${string}`;
 

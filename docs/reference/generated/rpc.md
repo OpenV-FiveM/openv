@@ -579,6 +579,26 @@ output: {
 }[]
 ```
 
+## `controlPlane:treasuries`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+- Permission: `economy.ledger.taxes.publish`
+
+```ts
+input: null
+
+output: {
+  ok: true;
+  value: {
+    id: number;
+    owner: string;
+  }[];
+} | {
+  ok: false;
+  reason: string;
+}
+```
+
 ## `example:greet`
 
 - Rate limit (per session, when a client calls): 10/s, burst 10 (default)

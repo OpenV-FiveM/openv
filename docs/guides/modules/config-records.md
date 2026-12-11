@@ -29,6 +29,14 @@ export const EXAMPLE_CONFIG = {
 Add it to `MODULE_CONFIG_NAMESPACES` in `packages/contracts/src/registry.ts` and document it in
 `docs/reference/config.md`. The kernel keeps the schema; only `owner` may register the namespace.
 
+Give every field plain words with `fieldInfo`, so staff never see its schema name: a `title`, a `description` when
+it needs one, `options` for each choice, and a `unit` for money, percentages and times. The keys are listed in
+[field names](/reference/config/#field-names).
+
+```ts
+greeting: z.string().check(z.minLength(1), z.maxLength(64), fieldInfo({ title: 'Greeting' })),
+```
+
 ## 2. Register it and react to changes
 
 ```ts

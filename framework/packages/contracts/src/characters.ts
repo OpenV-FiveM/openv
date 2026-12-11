@@ -1,4 +1,5 @@
 import { z } from 'zod/mini';
+import { fieldInfo } from './config.ts';
 import { defineEvent, defineRpc } from './rpc.ts';
 
 /** Characters (docs/reference/characters.md). Pattern: Framework-V `fv-core/src/shared/characters/`. */
@@ -61,12 +62,12 @@ export type SpawnPoint = z.output<typeof spawnPointSchema>;
 
 /** A `characters.spawnPoints` record; the key is the spawn point id. */
 export const spawnPointRecordSchema = z.object({
-  label: z.string().check(z.minLength(1), z.maxLength(64)),
-  x: z.number(),
-  y: z.number(),
-  z: z.number(),
-  heading: z.number(),
-  enabled: z.boolean(),
+  label: z.string().check(z.minLength(1), z.maxLength(64), fieldInfo({ title: 'Name players see' })),
+  x: z.number().check(fieldInfo({ title: 'Position east–west', unit: 'metres', inWorld: true })),
+  y: z.number().check(fieldInfo({ title: 'Position north–south', unit: 'metres', inWorld: true })),
+  z: z.number().check(fieldInfo({ title: 'Height', unit: 'metres', inWorld: true })),
+  heading: z.number().check(fieldInfo({ title: 'Facing', unit: 'degrees', inWorld: true })),
+  enabled: z.boolean().check(fieldInfo({ title: 'Offered to players' })),
 });
 export type SpawnPointRecord = z.output<typeof spawnPointRecordSchema>;
 
@@ -173,19 +174,62 @@ export const CHARACTER_RULES_KEY = 'default';
 
 export const characterRulesSchema = z.object({
   /** Per account; `players.characters.limit.bypass` raises it to `CHARACTER_LIMIT_BYPASS`. */
-  maxCharacters: z.int().check(z.minimum(1), z.maximum(20)),
+  maxCharacters: z.int().check(
+    z.minimum(1),
+    z.maximum(20),
+    fieldInfo({
+      title: 'Characters per player',
+      description: 'People with “Make extra characters” can go past this.',
+    }),
+  ),
   /** The first state id handed out; raising it only affects new characters. */
-  stateIdStart: z.int().check(z.minimum(1), z.maximum(9_999_999)),
-  minAge: z.int().check(z.minimum(16), z.maximum(30)),
-  maxAge: z.int().check(z.minimum(40), z.maximum(120)),
+  stateIdStart: z.int().check(
+    z.minimum(1),
+    z.maximum(9_999_999),
+    fieldInfo({
+      title: 'First state id',
+      description: 'The number the first new character gets. Raising it only affects characters made after.',
+    }),
+  ),
+  minAge: z.int().check(z.minimum(16), z.maximum(30), fieldInfo({ title: 'Youngest character age' })),
+  maxAge: z.int().check(z.minimum(40), z.maximum(120), fieldInfo({ title: 'Oldest character age' })),
   /** Offer "Last location" when the character has one. */
-  lastLocation: z.boolean(),
+  lastLocation: z.boolean().check(
+    fieldInfo({
+      title: 'Offer “Last location”',
+      description: 'Let players spawn where their character left off.',
+    }),
+  ),
   /** How often characters in play are saved (also on logout and drop). */
-  saveIntervalMinutes: z.int().check(z.minimum(1), z.maximum(60)),
+  saveIntervalMinutes: z.int().check(
+    z.minimum(1),
+    z.maximum(60),
+    fieldInfo({
+      title: 'Save characters every',
+      description: 'Characters are also saved when the player logs out or leaves.',
+      unit: 'minutes',
+    }),
+  ),
   /** Kick players idle on character selection after this long; 0 turns it off. */
-  afkKickMinutes: z.int().check(z.minimum(0), z.maximum(120)),
+  afkKickMinutes: z.int().check(
+    z.minimum(0),
+    z.maximum(120),
+    fieldInfo({
+      title: 'Kick idle players after',
+      description: 'Players left on character selection are kicked after this long. 0 never kicks.',
+      unit: 'minutes',
+    }),
+  ),
   /** Warn this long before the AFK kick. */
-  afkWarnMinutes: z.int().check(z.minimum(0), z.maximum(60)),
+  afkWarnMinutes: z.int().check(
+    z.minimum(0),
+    z.maximum(60),
+    fieldInfo({
+      title: 'Warn them first',
+      description: 'How long before the kick they are warned.',
+      unit: 'minutes',
+    }),
+  ),
 });
 export type CharacterRules = z.output<typeof characterRulesSchema>;
 
