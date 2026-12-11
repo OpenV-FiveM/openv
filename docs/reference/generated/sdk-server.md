@@ -202,6 +202,21 @@ The player's live permissions (roles and overrides); always false for a player w
 has: (source: number, node: string) => Promise<boolean>
 ```
 
+### `Permissions.edit`
+
+Roles and overrides for a player (openv-control-plane only; the player's own permissions apply).
+
+```ts
+edit: {
+    roles: (source: number) => Promise<Result<RoleView[], RbacFailure>>;
+    account: (source: number, target: string) => Promise<Result<AccountAccess, RbacFailure>>;
+    explain: (source: number, accountId: number, node: string) => Promise<Result<PermissionDecision, RbacFailure>>;
+    setRole: (source: number, accountId: number, role: string, member: boolean, correlationId: CorrelationId) => Promise<Result<true, "already_expired" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "duration_exceeded" | "escalation" | "forbidden" | "invalid_pattern" | "not_found" | "reason_required" | "reserved_pattern" | "unknown_account" | "unknown_node" | "unknown_role">>;
+    grant: (source: number, request: GrantRequest, correlationId: CorrelationId) => Promise<Result<true, "already_expired" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "duration_exceeded" | "escalation" | "forbidden" | "invalid_pattern" | "not_found" | "reason_required" | "reserved_pattern" | "unknown_account" | "unknown_node" | "unknown_role">>;
+    revoke: (source: number, accountId: number, pattern: string, reason: string, correlationId: CorrelationId) => Promise<Result<true, "already_expired" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "duration_exceeded" | "escalation" | "forbidden" | "invalid_pattern" | "not_found" | "reason_required" | "reserved_pattern" | "unknown_account" | "unknown_node" | "unknown_role">>;
+}
+```
+
 ## `Routing`
 
 Routing buckets (separate worlds). Buckets belong to the resource that made them and are released when it stops; players inside go back to the world (bucket 0) and leftover entities are deleted.

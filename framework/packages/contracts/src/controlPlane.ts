@@ -1,7 +1,12 @@
 import { z } from 'zod/mini';
 import { CONFIG_FAILURES, configKeySchema, configNamespaceSchema } from './config.ts';
 import { defineKeybind } from './keybinds.ts';
-import type { PermissionDefinition } from './rbac.ts';
+import {
+  PERMISSION_GRANT_PATTERN,
+  PERMISSION_NODE_PATTERN,
+  RBAC_FAILURES,
+  type PermissionDefinition,
+} from './rbac.ts';
 import { defineRpc } from './rpc.ts';
 import { SESSION_STATES } from './session.ts';
 import { defineView } from './ui.ts';
@@ -18,6 +23,12 @@ export const CONTROL_PLANE_PERMISSIONS = {
     description: 'See the Doctor section of the Control Plane (the doctor checks).',
     riskTier: 'low',
   },
+  rolesRead: {
+    node: 'system.rbac.roles.read',
+    description:
+      'See the Roles section: roles, and the roles and personal overrides of any account. Changing them needs the RBAC nodes as well.',
+    riskTier: 'low',
+  },
   sessionsRead: {
     node: 'system.players.sessions.read',
     description: 'See the Players section: who is online, their account, character and session (read-only).',
@@ -32,6 +43,7 @@ export const CONTROL_PLANE_PERMISSIONS = {
 export const CONTROL_PLANE_SECTIONS = {
   doctor: { label: 'Doctor', node: CONTROL_PLANE_PERMISSIONS.doctorRead.node },
   players: { label: 'Players', node: CONTROL_PLANE_PERMISSIONS.sessionsRead.node },
+  roles: { label: 'Roles', node: CONTROL_PLANE_PERMISSIONS.rolesRead.node },
   config: { label: 'Config', node: null },
 } as const;
 export type ControlPlaneSection = keyof typeof CONTROL_PLANE_SECTIONS;
@@ -74,6 +86,40 @@ const configOutcome = <T extends z.ZodMiniType>(value: T) =>
   z.union([z.object({ ok: z.literal(true), value }), configFailed]);
 
 const recordRef = { namespace: configNamespaceSchema, key: configKeySchema };
+
+const rbacOutcome = <T extends z.ZodMiniType>(value: T) =>
+  z.union([
+    z.object({ ok: z.literal(true), value }),
+    z.object({ ok: z.literal(false), reason: z.enum(RBAC_FAILURES) }),
+  ]);
+const accountIdSchema = z.int().check(z.gte(1));
+const grantSchema = z.object({ pattern: z.string(), effect: z.enum(['allow', 'deny']) });
+const roleViewSchema = z.object({
+  name: z.string(),
+  label: z.string(),
+  parent: z.nullable(z.string()),
+  grants: z.array(grantSchema),
+});
+const accountAccessSchema = z.object({
+  accountId: z.number(),
+  name: z.nullable(z.string()),
+  roles: z.array(z.string()),
+  overrides: z.array(
+    z.object({
+      pattern: z.string(),
+      effect: z.enum(['allow', 'deny']),
+      expiresAt: z.nullable(z.number()),
+      grantedBy: z.string(),
+      reason: z.string(),
+    }),
+  ),
+});
+const decisionSchema = z.object({
+  allowed: z.boolean(),
+  source: z.enum(['console', 'personal_deny', 'personal_allow', 'role_deny', 'role_allow', 'default_deny']),
+  matched: z.nullable(z.string()),
+});
+const ROLE_READ = CONTROL_PLANE_PERMISSIONS.rolesRead.node;
 const reasonSchema = z.string().check(z.trim(), z.minLength(1), z.maxLength(200));
 const changeSchema = z.object({ path: z.string(), before: z.unknown(), after: z.unknown() });
 const changedSchema = z.object({ version: z.number(), changes: z.array(changeSchema) });
@@ -111,6 +157,59 @@ export const CONTROL_PLANE_RPCS = {
     output: z.array(playerRowSchema),
     permission: CONTROL_PLANE_PERMISSIONS.sessionsRead.node,
     rateLimit: { perSecond: 1, burst: 3 },
+  }),
+  /** Roles section (docs/reference/control-plane.md): reads need `system.rbac.roles.read`; changes are checked by the
+   *  kernel against the player's own permissions, as the `role` / `perm` console commands are. */
+  roles: defineRpc('controlPlane:roles', {
+    input: z.optional(z.null()),
+    output: rbacOutcome(z.array(roleViewSchema)),
+    permission: ROLE_READ,
+    rateLimit: { perSecond: 1, burst: 3 },
+  }),
+  /** `target` is a server id or `account:<id>`, as in the console. */
+  access: defineRpc('controlPlane:access', {
+    input: z.object({ target: z.string().check(z.regex(/^(d{1,10}|account:d{1,18})$/)) }),
+    output: rbacOutcome(accountAccessSchema),
+    permission: ROLE_READ,
+    rateLimit: { perSecond: 2, burst: 4 },
+  }),
+  permCheck: defineRpc('controlPlane:permCheck', {
+    input: z.object({ accountId: accountIdSchema, node: z.string().check(z.regex(PERMISSION_NODE_PATTERN)) }),
+    output: rbacOutcome(decisionSchema),
+    permission: ROLE_READ,
+    rateLimit: { perSecond: 2, burst: 5 },
+  }),
+  roleSet: defineRpc('controlPlane:roleSet', {
+    input: z.object({
+      accountId: accountIdSchema,
+      role: z.string().check(z.regex(/^[a-z][a-z0-9_]{0,31}$/)),
+      member: z.boolean(),
+    }),
+    output: rbacOutcome(z.literal(true)),
+    permission: ROLE_READ,
+    rateLimit: EDIT,
+  }),
+  permGrant: defineRpc('controlPlane:permGrant', {
+    input: z.object({
+      accountId: accountIdSchema,
+      pattern: z.string().check(z.regex(PERMISSION_GRANT_PATTERN)),
+      effect: z.enum(['allow', 'deny']),
+      durationMs: z.nullable(z.int().check(z.gte(60_000), z.lte(366 * 86_400_000))),
+      reason: reasonSchema,
+    }),
+    output: rbacOutcome(z.literal(true)),
+    permission: ROLE_READ,
+    rateLimit: EDIT,
+  }),
+  permRevoke: defineRpc('controlPlane:permRevoke', {
+    input: z.object({
+      accountId: accountIdSchema,
+      pattern: z.string().check(z.regex(PERMISSION_GRANT_PATTERN)),
+      reason: reasonSchema,
+    }),
+    output: rbacOutcome(z.literal(true)),
+    permission: ROLE_READ,
+    rateLimit: EDIT,
   }),
   /** Runs the doctor checks. */
   doctor: defineRpc('controlPlane:doctor', {

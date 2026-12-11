@@ -30,6 +30,7 @@ server** (the RPC declares the permission in contracts), so a modified client ga
 | Section | Node | Risk tier | What it shows |
 | :--- | :--- | :--- | :--- |
 | Doctor | `system.diagnostics.doctor.read` | `low` | Every `doctor` check, problems first, with the fix for each |
+| Roles | `system.rbac.roles.read` | `low` | Roles and their patterns; any account's roles and personal overrides, and changing them under the RBAC rules |
 | Players | `system.players.sessions.read` | `low` | Who is online: server id, name, character, how long; read-only |
 | Config | each namespace's own node | per namespace | The [config records](/reference/config/) of every namespace the player may edit |
 
@@ -50,6 +51,24 @@ character) and how long they have been on. It updates every 15 seconds; **Refres
 character, server id or state id. Selecting a player shows their account, character and state id, when they joined
 (UTC), the session id and the session's **correlation id**, which ties together everything that session did in the
 logs. Read-only: kicking, banning and the other staff actions come with the staff panel (Phase 4).
+
+## Roles
+
+The [`role` and `perm`](/reference/commands/) console commands as a screen. The right side lists every role on the
+server with what it inherits and its patterns. Look someone up by **server id** (while they are online) or
+**`account:<id>`** to see and change:
+
+- **Roles:** **Add** or **Remove** each one (`controlPlane:roleSet`).
+- **Personal overrides:** each with its end time, who granted it and why. **Remove** asks for a reason. To add one,
+  enter a node or `prefix.*` wildcard, choose **Allow** or **Deny**, how long it lasts (30 minutes to 2 weeks, or
+  never) and a reason.
+- **Check a node:** allowed or denied for that account, and what decided it (a role, a personal override, or nothing).
+
+Seeing the section needs `system.rbac.roles.read`. Every change is then checked by the kernel against **your own**
+permissions, exactly as at the console: `system.rbac.roles.assign` for roles, `system.rbac.grants.manage` for
+overrides, and you can only give or take away what you hold yourself (refusals are listed in the
+[Permissions Reference](/reference/permissions/#granting-personal-overrides)). Every change lands in `config_audit`.
+Editing a role's own patterns is not here yet.
 
 ## Config
 

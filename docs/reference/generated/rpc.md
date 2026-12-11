@@ -142,6 +142,36 @@ output: {
 }
 ```
 
+## `controlPlane:access`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+- Permission: `system.rbac.roles.read`
+
+```ts
+input: {
+  target: string;
+}
+
+output: {
+  ok: true;
+  value: {
+    accountId: number;
+    name: unknown;
+    roles: string[];
+    overrides: {
+      pattern: string;
+      effect: "allow" | "deny";
+      expiresAt: unknown;
+      grantedBy: string;
+      reason: string;
+    }[];
+  };
+} | {
+  ok: false;
+  reason: "unknown_account" | "unknown_role" | "unknown_node" | "reserved_pattern" | "not_found" | "invalid_pattern" | "forbidden" | "escalation" | "reason_required" | "duration_exceeded" | "already_expired" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+}
+```
+
 ## `controlPlane:configDiscard`
 
 - Rate limit (per session, when a client calls): 2/s, burst 5
@@ -337,6 +367,120 @@ output: {
 }
 ```
 
+## `controlPlane:permCheck`
+
+- Rate limit (per session, when a client calls): 2/s, burst 5
+- Permission: `system.rbac.roles.read`
+
+```ts
+input: {
+  accountId: number;
+  node: string;
+}
+
+output: {
+  ok: true;
+  value: {
+    allowed: boolean;
+    source: "console" | "personal_deny" | "personal_allow" | "role_deny" | "role_allow" | "default_deny";
+    matched: unknown;
+  };
+} | {
+  ok: false;
+  reason: "unknown_account" | "unknown_role" | "unknown_node" | "reserved_pattern" | "not_found" | "invalid_pattern" | "forbidden" | "escalation" | "reason_required" | "duration_exceeded" | "already_expired" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+}
+```
+
+## `controlPlane:permGrant`
+
+- Rate limit (per session, when a client calls): 2/s, burst 5
+- Permission: `system.rbac.roles.read`
+
+```ts
+input: {
+  accountId: number;
+  pattern: string;
+  effect: "allow" | "deny";
+  durationMs: number | null;
+  reason: string;
+}
+
+output: {
+  ok: true;
+  value: true;
+} | {
+  ok: false;
+  reason: "unknown_account" | "unknown_role" | "unknown_node" | "reserved_pattern" | "not_found" | "invalid_pattern" | "forbidden" | "escalation" | "reason_required" | "duration_exceeded" | "already_expired" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+}
+```
+
+## `controlPlane:permRevoke`
+
+- Rate limit (per session, when a client calls): 2/s, burst 5
+- Permission: `system.rbac.roles.read`
+
+```ts
+input: {
+  accountId: number;
+  pattern: string;
+  reason: string;
+}
+
+output: {
+  ok: true;
+  value: true;
+} | {
+  ok: false;
+  reason: "unknown_account" | "unknown_role" | "unknown_node" | "reserved_pattern" | "not_found" | "invalid_pattern" | "forbidden" | "escalation" | "reason_required" | "duration_exceeded" | "already_expired" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+}
+```
+
+## `controlPlane:roles`
+
+- Rate limit (per session, when a client calls): 1/s, burst 3
+- Permission: `system.rbac.roles.read`
+
+```ts
+input: null
+
+output: {
+  ok: true;
+  value: {
+    name: string;
+    label: string;
+    parent: unknown;
+    grants: {
+      pattern: string;
+      effect: "allow" | "deny";
+    }[];
+  }[];
+} | {
+  ok: false;
+  reason: "unknown_account" | "unknown_role" | "unknown_node" | "reserved_pattern" | "not_found" | "invalid_pattern" | "forbidden" | "escalation" | "reason_required" | "duration_exceeded" | "already_expired" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+}
+```
+
+## `controlPlane:roleSet`
+
+- Rate limit (per session, when a client calls): 2/s, burst 5
+- Permission: `system.rbac.roles.read`
+
+```ts
+input: {
+  accountId: number;
+  role: string;
+  member: boolean;
+}
+
+output: {
+  ok: true;
+  value: true;
+} | {
+  ok: false;
+  reason: "unknown_account" | "unknown_role" | "unknown_node" | "reserved_pattern" | "not_found" | "invalid_pattern" | "forbidden" | "escalation" | "reason_required" | "duration_exceeded" | "already_expired" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+}
+```
+
 ## `controlPlane:sections`
 
 - Rate limit (per session, when a client calls): 2/s, burst 4
@@ -345,7 +489,7 @@ output: {
 input: null
 
 output: {
-  sections: ("doctor" | "players" | "config")[];
+  sections: ("doctor" | "players" | "roles" | "config")[];
   viewer: string;
 }
 ```

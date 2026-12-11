@@ -13,6 +13,7 @@ import type { CallResult } from './rpc.ts';
 import type { HookFailure } from './hooks.ts';
 import type { DoctorReport } from './diagnostics.ts';
 import type { SessionSummary } from './session.ts';
+import type { AccountAccess, GrantRequest, PermissionDecision, RbacFailure, RoleView } from './rbac.ts';
 import type { KeyEdge } from './keybinds.ts';
 import type { BucketOptions, RoutingFailure } from './routing.ts';
 import type { Vec3 } from './spatial.ts';
@@ -141,6 +142,34 @@ export interface KernelServerExports {
     key: string,
     correlationId: CorrelationId,
   ): Promise<Result<true, ConfigFailure>>;
+  // Roles and overrides for a player (openv-control-plane only; the player's own permissions apply).
+  rbacRoles(source: number): Promise<Result<RoleView[], RbacFailure>>;
+  /** `target` is a server id or `account:<id>`. */
+  rbacAccount(source: number, target: string): Promise<Result<AccountAccess, RbacFailure>>;
+  rbacExplain(
+    source: number,
+    accountId: number,
+    node: string,
+  ): Promise<Result<PermissionDecision, RbacFailure>>;
+  rbacSetRole(
+    source: number,
+    accountId: number,
+    role: string,
+    member: boolean,
+    correlationId: CorrelationId,
+  ): Promise<Result<true, RbacFailure>>;
+  rbacGrant(
+    source: number,
+    request: GrantRequest,
+    correlationId: CorrelationId,
+  ): Promise<Result<true, RbacFailure>>;
+  rbacRevoke(
+    source: number,
+    accountId: number,
+    pattern: string,
+    reason: string,
+    correlationId: CorrelationId,
+  ): Promise<Result<true, RbacFailure>>;
   ledgerTransfer(request: ModuleTransfer): Promise<Result<TransferReceipt, ModuleTransferFailure>>;
   ledgerReverse(request: ModuleReversal): Promise<Result<TransferReceipt, TransferFailure>>;
   ledgerOpenAccount(owner: string, kind: string): Promise<Result<LedgerAccount, string>>;
@@ -261,6 +290,12 @@ export const KERNEL_SERVER_EXPORTS = [
   'configPublish',
   'configRollback',
   'configDiscard',
+  'rbacRoles',
+  'rbacAccount',
+  'rbacExplain',
+  'rbacSetRole',
+  'rbacGrant',
+  'rbacRevoke',
   'ledgerTransfer',
   'ledgerReverse',
   'ledgerOpenAccount',

@@ -67,6 +67,12 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `controlPlane:configPublish` | client → server | publishes a config key's draft, with a reason |
 | `controlPlane:configRollback` | client → server | publishes a config key's earlier version again, with a reason |
 | `controlPlane:configDiscard` | client → server | discards a config key's draft |
+| `controlPlane:roles` | client → server | every role with its parent and patterns; needs `system.rbac.roles.read` |
+| `controlPlane:access` | client → server | one account's roles and personal overrides (`target`: server id or `account:<id>`); needs `system.rbac.roles.read` |
+| `controlPlane:permCheck` | client → server | allow or deny for one account and node, and why; needs `system.rbac.roles.read` |
+| `controlPlane:roleSet` | client → server | adds an account to a role or removes it; needs `system.rbac.roles.read`, then the kernel's `role` rules |
+| `controlPlane:permGrant` | client → server | grants a personal override; needs `system.rbac.roles.read`, then the kernel's `perm grant` rules |
+| `controlPlane:permRevoke` | client → server | removes a personal override (reason required); needs `system.rbac.roles.read`, then the kernel's `perm revoke` rules |
 | `kernel:permissionProbe` | client → server | answers `{ allowed: true }` only to holders of `system.kernel.diagnostics.probe` |
 | `characters:list` | client → server | your characters and limit ([Characters](/reference/characters/)) |
 | `characters:create` | client → server | create a character; name, date of birth and limit rules apply ([Characters](/reference/characters/)) |

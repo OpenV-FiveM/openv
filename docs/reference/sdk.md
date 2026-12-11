@@ -51,6 +51,7 @@ Pattern: Framework-V `fv-core/src/server/api/install.ts` and `packages/core-serv
 | RPC | `Rpc.register(def, handler)`, `Rpc.on(def, handler)`, `Rpc.call(def, source, input)`, `Rpc.emit(def, source, payload)` | `rpcRegister`, `rpcOn`, `rpcCall`, `rpcEmit` |
 | Timed actions | `ctx.startTimedAction(key, ms)`, `ctx.completeTimedAction(key)` inside a handler | `rpcStartTimedAction`, `rpcCompleteTimedAction` |
 | Permissions | `Permissions.has(source, node)` | `permHas` |
+| Permission editing | `Permissions.edit.roles/account/explain/setRole/grant/revoke(source, …)`: roles and personal overrides for a player, with that player's permissions (they need `system.rbac.roles.read`, then the same rules as the `role` and `perm` commands). Only `openv-control-plane` may call them (others get `forbidden`) | `rbacRoles`, `rbacAccount`, `rbacExplain`, `rbacSetRole`, `rbacGrant`, `rbacRevoke` |
 | Diagnostics | `Diagnostics.doctor()` → the doctor report (as the `doctor` command) | `diagnosticsDoctor` |
 | Sessions | `Sessions.list()` → every live session: `source`, `sessionId`, `accountId`, `name`, `state`, `startedAt`, `characterId`, `correlationId` (as the `sessions` command; the licence is left out) | `sessionsList` |
 | Ledger | `Ledger.transfer(request)`, `Ledger.reverse(request)`, `Ledger.openAccount(owner, kind)`, `Ledger.accounts(owner)` | `ledgerTransfer`, `ledgerReverse`, `ledgerOpenAccount`, `ledgerAccounts` |

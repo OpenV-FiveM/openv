@@ -63,7 +63,9 @@ OpenV starts with:
 | `owner` | `admin` | `*` (everything) |
 
 Adding or removing someone needs `system.rbac.roles.assign` and every pattern the role (with its parents) gives.
-`doctor` warns while nobody holds `owner`. Roles move to versioned config records with the Control Plane.
+`doctor` warns while nobody holds `owner`. The Control Plane's [Roles section](/reference/control-plane/#roles) does
+the same as the `role` and `perm` commands, under the same rules. Editing what a role itself holds is still done in
+the database; it moves to versioned config records later in Phase 3.
 
 ## Personal overrides
 
@@ -101,5 +103,6 @@ the caller's account doesn't hold the node ([RPC Reference](/reference/rpc/)).
 | `players.characters.limit.bypass` | `low` | `openv-core` | Have up to 100 characters instead of the characters.rules limit. |
 | `system.kernel.diagnostics.probe` | `low` | `openv-core` | Call kernel:permissionProbe (used by openv-devtest to prove permission checks on RPCs). |
 | `system.diagnostics.doctor.read` | `low` | `openv-control-plane` | See the Doctor section of the Control Plane (the doctor checks). |
+| `system.rbac.roles.read` | `low` | `openv-control-plane` | See the Roles section: roles, and the roles and personal overrides of any account. Changing them needs the RBAC nodes as well. |
 | `system.players.sessions.read` | `low` | `openv-control-plane` | See the Players section: who is online, their account, character and session (read-only). |
 | `world.example.settings.publish` | `elevated` | `openv-example` | Draft, publish and roll back openv-example settings (example.settings). |

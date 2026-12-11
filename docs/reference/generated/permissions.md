@@ -24,5 +24,6 @@ Tiers and roles: [Permissions Reference](/reference/permissions/).
 | `system.rbac.grants.critical` | `critical` | Grant critical-tier overrides longer than the configured maximum duration, or permanently. |
 | `system.rbac.grants.manage` | `critical` | Grant and revoke personal permission overrides (only for nodes you hold yourself). |
 | `system.rbac.roles.assign` | `critical` | Add people to roles and remove them (only roles whose nodes you hold yourself). |
+| `system.rbac.roles.read` | `low` | See the Roles section: roles, and the roles and personal overrides of any account. Changing them needs the RBAC nodes as well. |
 | `world.example.settings.publish` | `elevated` | Draft, publish and roll back openv-example settings (example.settings). |
 | `world.spatial.zones.publish` | `critical` | Draft, publish, discard and roll back zones (spatial.zones config records). |

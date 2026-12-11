@@ -1,5 +1,10 @@
 import type {
+  AccountAccess,
   BucketOptions,
+  GrantRequest,
+  PermissionDecision,
+  RbacFailure,
+  RoleView,
   ConfigNamespaceDefinition,
   CorrelationId,
   Character,
@@ -32,6 +37,33 @@ export const Diagnostics = {
 export const Permissions = {
   /** The player's live permissions (roles and overrides); always false for a player without a session. */
   has: (source: number, node: string): Promise<boolean> => core().permHas(source, node),
+  /** Roles and overrides for a player (openv-control-plane only; the player's own permissions apply). */
+  edit: {
+    roles: (source: number): Promise<Result<RoleView[], RbacFailure>> => core().rbacRoles(source),
+    account: (source: number, target: string): Promise<Result<AccountAccess, RbacFailure>> =>
+      core().rbacAccount(source, target),
+    explain: (
+      source: number,
+      accountId: number,
+      node: string,
+    ): Promise<Result<PermissionDecision, RbacFailure>> => core().rbacExplain(source, accountId, node),
+    setRole: (
+      source: number,
+      accountId: number,
+      role: string,
+      member: boolean,
+      correlationId: CorrelationId,
+    ) => core().rbacSetRole(source, accountId, role, member, correlationId),
+    grant: (source: number, request: GrantRequest, correlationId: CorrelationId) =>
+      core().rbacGrant(source, request, correlationId),
+    revoke: (
+      source: number,
+      accountId: number,
+      pattern: string,
+      reason: string,
+      correlationId: CorrelationId,
+    ) => core().rbacRevoke(source, accountId, pattern, reason, correlationId),
+  },
 };
 
 /** Money only moves through here. This resource is the actor; mint and sink are refused. */

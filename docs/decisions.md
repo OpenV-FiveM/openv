@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-11
 
+- **Roles section (agent):** the `role` and `perm` console commands as a Control Plane screen, behind the new
+  `system.rbac.roles.read` (low). Changes go through the same kernel functions as the console, acting as the player,
+  so the existing RBAC nodes and the no-escalation rule apply unchanged. New SDK calls `Permissions.edit.*` (kernel
+  exports `rbac*`) are limited to `openv-control-plane`, like `Config.edit`. Editing a role's own patterns waits for
+  roles to become versioned config records.
 - **Players section (agent):** the `sessions` console command as a read-only Control Plane screen, behind the new
   `system.players.sessions.read` (low). A new SDK call, `Sessions.list()` (kernel export `sessionsList`), gives
   modules the same list without the licence identifier. Staff actions on players (kick, ban, spectate, teleport)

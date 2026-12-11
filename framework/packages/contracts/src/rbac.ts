@@ -59,18 +59,47 @@ export const RBAC_CONVARS = {
   maxCriticalOverrideHours: { name: 'openv_rbac_max_critical_override_hours', default: 24 },
 } as const;
 
-export type RbacFailure =
-  | 'unknown_account'
-  | 'unknown_role'
-  | 'unknown_node'
-  | 'reserved_pattern'
-  | 'not_found'
-  | 'invalid_pattern'
-  | 'forbidden'
-  | 'escalation'
-  | 'reason_required'
-  | 'duration_exceeded'
-  | 'already_expired'
-  | 'db_unavailable'
-  | 'db_timeout_unknown'
-  | 'db_error';
+export const RBAC_FAILURES = [
+  'unknown_account',
+  'unknown_role',
+  'unknown_node',
+  'reserved_pattern',
+  'not_found',
+  'invalid_pattern',
+  'forbidden',
+  'escalation',
+  'reason_required',
+  'duration_exceeded',
+  'already_expired',
+  'db_unavailable',
+  'db_timeout_unknown',
+  'db_error',
+] as const;
+export type RbacFailure = (typeof RBAC_FAILURES)[number];
+
+/** A role as the Control Plane shows it. */
+export interface RoleView {
+  name: string;
+  label: string;
+  parent: string | null;
+  grants: RoleGrant[];
+}
+
+/** One account's roles and personal overrides (`perm list`). */
+export interface AccountAccess {
+  accountId: number;
+  /** The player's name while they are online; null otherwise. */
+  name: string | null;
+  roles: string[];
+  overrides: (PersonalOverride & { grantedBy: string; reason: string })[];
+}
+
+/** A personal override to grant from the Control Plane; the server checks it against the granter. */
+export interface GrantRequest {
+  accountId: number;
+  pattern: string;
+  effect: GrantEffect;
+  /** ms from now, or null for never. */
+  durationMs: number | null;
+  reason: string;
+}
