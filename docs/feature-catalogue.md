@@ -95,12 +95,13 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | Input dialog | Sandbox: text, number, multiline, select fields (in-page select, never native) | `openv-ui` + SDK | In progress |
 | List menu | Sandbox: items with submenus, back and close | `openv-ui` + SDK | In progress |
 | Settings menu | Sandbox `sandbox-menu`: button, advanced button, slider, ticker, checkbox, colour picker, colour list, input, number, select, text, submenu; live item updates | `openv-ui` + SDK | In progress |
+| Light and dark themes | every colour a token; a light palette beside the dark default; switched by the player in game once player settings exist | `openv-ui` | In progress |
 | Action prompts | Sandbox: show/hide by id with the key name from the keybinds registry, all hidden on logout | `openv-ui` + SDK | In progress |
 | Info overlay | Sandbox: title and description panel, show/close | `openv-ui` + SDK | In progress |
 | Character select, create, spawn screens | over the Phase 2 character service: list, create (names, date of birth, gender, rules from `characters.rules`), delete, play, spawn picker from `characters.spawnPoints`, AFK warning; the 3D selection scene waits on appearance (Phase 4) | `openv-ui` | In progress |
 | Control Plane shell | sections hidden unless the viewer holds their node; server re-checks every request | `openv-control-plane` | In progress |
 | Config editor | every registered namespace: forms generated from the schema, Draft → Validate → Diff → Publish → Rollback, change sets, history | `openv-control-plane` | In progress |
-| 3D builders | translate/rotate gizmos, polygon and box/sphere zones, points with heading, snap to ground, published vs draft ghosts, cursor/fly toggle with key hints; zones live for all players on publish | `openv-control-plane` | Planned |
+| 3D builders | translate/rotate gizmos, polygon and box/sphere zones, points with heading, snap to ground, published vs draft ghosts, cursor/fly toggle with key hints; zones live for all players on publish | `openv-control-plane` | In progress |
 | Overview, players and sessions, roles and overrides, taxes, ledger explorer | the console's `doctor`, `sessions`, `role`/`perm`, tax rules and `ledger` as screens | `openv-control-plane` | In progress |
 | Live monitor and correlation search | `security_telemetry` live, all four streams by `correlationId` | `openv-control-plane` | Planned |
 | Owner guides for the Control Plane | `docs/guides/owners/` | docs | Planned |
@@ -113,6 +114,7 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | Character select scene, spawn selection, logout points | `openv-player` | Planned |
 | Appearance: creator, clothing, barber, tattoos, surgery, outfits | `openv-player` | Planned |
 | HUD: health, armour, needs, voice, vehicle, compass, crosshair | `openv-ui` + `openv-player` | Planned |
+| Pause menu and player settings: HUD options, light / dark theme. The owner wants to use cortex-pause here (see decisions, 2026-12-11) | `openv-ui` (+ cortex-pause) | Planned |
 | Chat, chat commands, OOC / proximity, templates | `openv-core` | Planned |
 | Staff panel: players, kick/ban, spectate, teleport, noclip, reports, logs, world tools | `openv-admin` | Planned |
 | Anticheat (god mode, noclip, invisibility, weapons, explosions, honeypots, AFK) | `openv-admin` | Planned |

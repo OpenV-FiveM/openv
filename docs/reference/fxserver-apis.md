@@ -64,6 +64,9 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `GetGameTimer` | `resources/[core]/fv-core/src/client/characters/services/view.ts` (UX timing only; never authoritative) |
 | `IsScreenFadedOut`, `DoScreenFadeOut`, `DoScreenFadeIn`, `ShutdownLoadingScreen`, `ShutdownLoadingScreenNui`, `PlayerId`, `FreezeEntityPosition`, `SetEntityVisible`, `SetPlayerInvincible`, `GetHashKey`, `IsModelInCdimage`, `RequestModel`, `HasModelLoaded`, `SetPlayerModel`, `SetModelAsNoLongerNeeded`, `SetPedDefaultComponentVariation`, `RequestCollisionAtCoord`, `NetworkResurrectLocalPlayer`, `SetEntityCoordsNoOffset`, `SetEntityHeading`, `ClearPedTasksImmediately`, `HasCollisionLoadedAroundEntity`, `SetEntityHealth`, `SetPedArmour` | `resources/[core]/fv-core/src/client/characters/services/view.ts` (spawn and the hidden selection screen; Framework-V ran without `spawnmanager`, see its `server-data/config/resources.cfg`) |
 | `setTick`, `clearTick` | `resources/[core]/fv-core/src/client/zones/managers/registry.ts` (only inside managed threads) |
+| `DrawLine`, `DrawPoly`, `DrawMarker` | `packages/core-client/src/zones.ts` (zone walls and outlines every frame; `DrawMarker` type 28 is a sphere, the texture arguments are `null`) |
+| `GetGameplayCamRot` (rotation order 2), `GetGameplayCamCoord`, `StartExpensiveSynchronousShapeTestLosProbe`, `GetShapeTestResult` | `resources/[domains]/fv-admin/src/client/admin/developer.ts` (aim ray from the camera; flags `-1`, ignore the player's ped, options `4`; the result is `[status, hit, end, normal, entity]` and `hit` may be `1` or `true`) |
+| `IsControlPressed`, `IsControlJustPressed`, `IsDisabledControlPressed`, `IsDisabledControlJustPressed`, `BlockWeaponWheelThisFrame` | `resources/[core]/fv-core/src/client/zones/managers/creation.ts` (zone creation keys: arrows 27/173/174/175, Ctrl 36, Alt 19, Shift 21, Z 20, scroll 81/99 disabled first) |
 
 ## FXServer events
 
@@ -120,7 +123,8 @@ order), and avoid a follow-up read when the write already returns what you need 
 - `sv_resourceFileDownloadTimeout` (mentioned in `whipfx.net/docs/running-whip`, but WHIP is not a verification source)
 - `oxmysql` `prepare`, `transaction`, `rawExecute`, slow-query convars
 - `RegisterNetEvent`, `TriggerClientEvent`, `TriggerServerEvent` (not needed: the transport uses `onNet` / `emitNet`)
-- Any native for 3D gizmo rendering (Phase 3)
+- Fly-camera natives for the builders (`CreateCam`, `SetCamActive`, `RenderScriptCams`, `SetCamCoord`, `SetCamRot`,
+  `DestroyCam`, focus position): verify before the fly mode is built
 - Node `fs` writes outside a resource folder under FXServer
 - NUI Chromium version (Phase 3, before relying on newer CSS): `openv-ui` logs the page's user agent on start
   (`[openv-ui] page ready: …` in the client log); until it is recorded here the page is built for `es2020`.

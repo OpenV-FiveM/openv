@@ -151,6 +151,22 @@ export const CONTROL_PLANE_KEYBINDS = {
     pad: 'keyboard',
     description: 'Staff: open the Control Plane',
   }),
+  /** Zone builder, while moving in the world (docs/reference/control-plane.md). */
+  builderPlace: defineKeybind('builder_place', {
+    key: 'e',
+    pad: 'keyboard',
+    description: 'Staff builder: place a point or move the shape here',
+  }),
+  builderUndo: defineKeybind('builder_undo', {
+    key: 'back',
+    pad: 'keyboard',
+    description: 'Staff builder: remove the last point',
+  }),
+  builderForm: defineKeybind('builder_form', {
+    key: 'tab',
+    pad: 'keyboard',
+    description: 'Staff builder: back to the form',
+  }),
 } as const;
 
 export const CONTROL_PLANE_VIEWS = {

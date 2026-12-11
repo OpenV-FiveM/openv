@@ -23,6 +23,9 @@ declared (`unknown_name`).
 | `cancel_action` | Escape | `openv-core` | Global: cancel a progress or prompt |
 | `ui_menu_look` | Left Shift | `openv-ui` | In a menu that allows it, takes the menu back after Shift handed the camera to the game |
 | `admin_menu` | Home | `openv-control-plane` | Opens the Control Plane (Sandbox's id) |
+| `builder_place` | E | `openv-control-plane` | Zone builder, moving in the world: add a polygon point, or move the shape, where you aim |
+| `builder_undo` | Backspace | `openv-control-plane` | Zone builder: remove the last polygon point |
+| `builder_form` | Tab | `openv-control-plane` | Zone builder: take the cursor back to the form |
 | `example_greet` | K | `openv-example` | Calls `example:greet` (the sample module) |
 
 The three global ids are kept from the owner's previous server, so players' saved rebinds carry over.

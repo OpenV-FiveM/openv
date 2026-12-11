@@ -6,8 +6,9 @@ description: Zone shapes, how OpenV decides who is inside a zone, and how zones 
 # Zones Reference
 
 > **Status:** Phase 1. Zone shapes, the server registry, the client mirror and the `zone` / `zones` commands are
-> built. Other resources query zones through the SDK in Phase 2; drawing zones with gizmos comes with the Control
-> Plane in Phase 3. Design: [Core Kernel Specification §5](/02-core-kernel-spec/).
+> built; other resources query zones through the SDK (Phase 2). Zones can be drawn in the game with the Control
+> Plane's [zone builder](/reference/control-plane/#zone-builder) (Phase 3). Design:
+> [Core Kernel Specification §5](/02-core-kernel-spec/).
 
 Zones are [config records](/reference/config/) in the namespace `spatial.zones`; the record key is the zone id.
 Publishing needs `world.spatial.zones.publish` (critical) and a reason, and every change is versioned and can be

@@ -441,6 +441,8 @@ export interface UiClientExports {
   /** Sends a message to an open view this resource opened. */
   viewPush(key: number, type: string, payload: unknown): boolean;
   viewClose(key: number): void;
+  /** Hands the cursor and keyboard back to the game while the view stays on screen (`false` takes them back). */
+  viewSuspend(key: number, suspended: boolean): void;
   /** Shows (or replaces) the action prompt; false if the message is refused. */
   actionShow(id: string, message: string): boolean;
   /** Hides the prompt only if `id` is the one showing. */
@@ -501,4 +503,5 @@ export const UI_CLIENT_EXPORTS = [
   'viewOpen',
   'viewPush',
   'viewClose',
+  'viewSuspend',
 ] as const satisfies readonly (keyof UiClientExports)[];

@@ -288,6 +288,8 @@ interface UiView {
     key: number;
     /** Sends a message the view hears through `onMessage`. */
     push(type: string, payload?: unknown): boolean;
+    /** Gives the game the cursor and keys while the view stays shown; `suspend(false)` takes them back. */
+    suspend(suspended: boolean): void;
     close(): void;
 }
 ```

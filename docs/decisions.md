@@ -14,6 +14,28 @@ None.
 
 ## 2026-12-11
 
+- **Light mode (owner, from a friend's suggestion):** `openv-ui` gets a light theme beside the dark default. Every
+  colour is now a token (the last hard-coded ones in the character screen, menus and Control Plane moved into
+  `tokens.css`); `data-theme="light"` on `#root` swaps the palette. Built and previewable now; the in-game switch
+  waits for player settings.
+- **Player settings in a pause menu, later (owner):** the owner wants
+  [cortex-pause](https://github.com/IEver3st/cortex-pause) as the pause menu, with HUD options such as the theme
+  living in it. Logged in the catalogue (Phase 4). To settle before it is built: it is under its own EULA, not an open
+  licence (no redistribution, no reverse engineering), so it can't ship inside OpenV's repos or recipe and stays an
+  optional install by each server owner; it needs `cortex-lib` and targets Qbox / QBCore / standalone; its documented
+  exports (`open`, `openSettings`, `close`, `isOpen`, places) and events (`cortex-pause:lookChanged`) don't include
+  adding a settings tab, so how OpenV's options appear in it is unknown; and it runs its own NUI focus beside
+  `openv-ui`'s focus stack, which has to be checked against invariant 3.
+- **Zone builder, first part (agent, following docs/03 §B.4):** the Control Plane view itself docks to a sheet and
+  suspends its focus (new `viewSuspend` / `UiView.suspend`) instead of opening a second view, so the unsaved draft and
+  place in the menu carry over. Keys and steps are Sandbox's zone creation (`sandbox-polyzone/creation`, via
+  Framework-V `fv-core/src/client/zones/managers/creation.ts`); aiming with E to place points or move the shape, and
+  the draft (green) / live (white) outlines, are OpenV's. Fly camera, point builder, placements and routes follow, the
+  fly camera after its natives are verified.
+- **Config areas of named entries always list them:** an area skips its list only when its one entry has a built-in
+  default (Character rules); Zones with one zone still lists it, so a second can be added.
+- **Discord Notifications role (owner, 2026-12-11):** the onboarding ping role is now **Notifications** ("Ping me for
+  announcements"); the old Updates role was renamed in place, so members keep it. Announcements ping it.
 - **Loading screen stays in Phase 4:** the owner kept the order. The 3D zone builder finishes Phase 3 first; the
   interactive loading screen brief (real load stages, character pre-selection, music) is built when Phase 4 opens,
   scoped to the systems that exist then, with its loading APIs verified into the ledger first.

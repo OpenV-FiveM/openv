@@ -55,7 +55,8 @@ breadcrumb under the title goes back to any step.
    line on what it holds. **Search settings** filters them. An area with open drafts says how many.
 2. **Pick an entry**, for areas that hold several (one tax rule each in Tax rules). Each shows its live version or
    `default` (nothing published, the built-in default applies), and `draft` when a draft is open. **Add a new entry**
-   starts one that doesn't exist yet. Areas with a single entry (Character rules, Whitelist, Join queue) skip this step.
+   starts one that doesn't exist yet. Areas made of one built-in entry (Character rules, Whitelist, Join queue) skip this
+   step; areas of named entries, such as Zones, always list them so you can add another.
 3. **Change the settings.** The form is generated from the area's schema (its JSON Schema), with field names in words
    (`maxCharacters` → "Max characters"): text, numbers with their limits, On / Off, choices, lists, nested groups,
    optional fields and values that can be unset. A line under the title says where the entry stands and what to do
@@ -72,6 +73,34 @@ breadcrumb under the title goes back to any step.
 Area names come from contracts: `KERNEL_CONFIG_INFO` for openv-core's namespaces, and the `info` field (`group`,
 `label`, `description`) a module gives `defineConfigNamespace`. Without one, the namespace id is shown under
 **Other**.
+
+### Zone builder
+
+Zones (**World › Zones**) can be drawn in the game instead of typed. On a zone's page, **Edit in world** shrinks the
+panel to a sheet on the right so the world shows, and draws two things around you every frame: your draft in green
+(red in height mode) and what is live now in white.
+
+- **In the sheet:** pick the shape (Box, Sphere, Cylinder, Polygon; switching puts a new one at your feet, keeping its
+  size) and type its numbers. A blank Bottom or Top means no height limit.
+- **Move in the world** hands you the game back, with the keys shown along the bottom of the screen. Aim with the
+  camera and press **E** to move the shape to that spot, or to add a polygon point there; **Backspace** removes the
+  last point. The other keys are Sandbox's zone creation keys:
+
+| Key | Box | Sphere | Cylinder | Polygon |
+| :--- | :--- | :--- | :--- | :--- |
+| Arrows (Ctrl: fine) | Move, relative to the camera | Move | Move | Move the last point |
+| Scroll | Turn 5° (Ctrl 1°) | Radius | Radius | |
+| Shift + Scroll | Length | | | |
+| Alt + Scroll | Width | Raise / lower | | |
+| Z | Height mode: Scroll raises or lowers the band, Alt + Scroll its bottom, Shift + Scroll its top | | Height mode | Height mode |
+
+- **Tab** brings the cursor back to the sheet. **Save draft** saves the zone as it is; **Done** returns to the full
+  form, where your changes wait to be saved and published like any other.
+
+The builder only edits your unsaved draft: the server checks the zone again when you save and publish it (a polygon
+needs three points), and players see nothing until you publish. E, Backspace and Tab are rebindable
+([keybinds](/reference/keybinds/)). A combo zone is drawn but edited in the full form. Flying the camera is not built
+yet; walk or drive to the zone.
 
 A draft sent from the panel can be at most 32 KB (the RPC payload limit), below the engine's own 65 536-character
 limit.

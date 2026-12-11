@@ -46,8 +46,10 @@ Another resource shows its own screens as **module views** (docs/03 §A.2): one 
 
 A component receives `{ props, request(name, payload), onMessage(handler), close() }`. `request` reaches your
 `onRequest` (answer with plain data; ask the server for anything that matters, since the page is player input);
-`view.push(type, payload)` reaches `onMessage`. Only the owning resource may open, message or close its views, and
-they close when it stops. Props are at most 64 KB of JSON.
+`view.push(type, payload)` reaches `onMessage`. `view.suspend(true)` keeps the view on screen but gives the game the
+cursor and keys back (the Control Plane's zone builder uses it); `view.suspend(false)` takes them again, from one of
+your keybinds, since the page has no keyboard while suspended. Only the owning resource may open, message, suspend or
+close its views, and they close when it stops. Props are at most 64 KB of JSON.
 
 ## Notifications
 
@@ -233,6 +235,12 @@ only, docs/03 §A.6): flat near-black surfaces, square corners, hairline borders
 over a plain sans body, one teal accent; amber warns, coral is danger; a selected item turns light with dark text;
 key prompts are light key caps.
 
+**Themes.** Dark is the default; `data-theme="light"` on the page's `#root` swaps every colour token for the light
+palette (light surfaces, dark text, a deeper teal so it reads on white). Sizes, type and layout never change. Text
+that sits straight on the game world (menu titles) stays light in both themes. In the preview, **Light mode** /
+**Dark mode** at the bottom of the menu switches it. Players can't pick a theme in game yet: that comes with the
+player settings (see the [Feature catalogue](/feature-catalogue/)).
+
 | Token | Use |
 | :--- | :--- |
 | `--ov-surface`, `--ov-surface-2`, `--ov-surface-3` | panels, items, hover |
@@ -276,4 +284,4 @@ game screen sits to its right so the menu never covers a view; **Hide** folds it
 
 ## Not built yet
 
-The 3D character scene and UI sounds: [Feature catalogue](/feature-catalogue/).
+The 3D character scene, UI sounds and an in-game theme switch: [Feature catalogue](/feature-catalogue/).
