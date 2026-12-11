@@ -8,7 +8,8 @@ description: OpenV is a public, MIT-licensed, server-authoritative FiveM framewo
 OpenV is a public, MIT-licensed FiveM framework written in TypeScript, and the complete roleplay server built on it.
 The server is the authority: clients only send requests, and the server checks every one of them.
 
-> **Status:** Phase 1 (core kernel) in progress. Nothing is released or playable yet.
+> **Status:** Phases 1 (core kernel) and 2 (SDKs, characters, jobs) signed off; Phase 3 (UI and Control Plane)
+> in progress. Nothing is released or playable yet.
 
 ## What is built
 

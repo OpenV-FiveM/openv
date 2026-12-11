@@ -7,10 +7,12 @@ complete roleplay server built on it: characters, jobs, police and EMS, vehicles
 Run it as shipped, or turn modules off and bring your own. Every planned system is in the
 [Feature Catalogue](docs/feature-catalogue.md).
 
-> **Status:** Phase 1 (core kernel) signed off. Now: Phase 2, SDKs, characters and the government module.
+> **Status:** Phases 1 (core kernel) and 2 (SDKs, characters, jobs) signed off. Now: Phase 3, the UI and the
+> Control Plane.
 > Built: database layer and migrations, sessions, RPC guardrails, telemetry with Discord logs, the state-bag guard,
 > the double-entry ledger, permissions, versioned config records with live tax rules, zones, `doctor`,
-> `support-bundle`, `/bug`, the `openv-devtest` cheating-client checks and the docs site
+> `support-bundle`, `/bug`, the `openv-devtest` cheating-client checks, the server and client SDKs, characters, the
+> connect queue, whitelist and bans, keybinds, jobs (`openv-gov`), module guides and the docs site
 > (<https://openv-fivem.github.io/openv/>).
 > Nothing is released or playable yet. Console commands: [`docs/reference/commands.md`](docs/reference/commands.md).
 

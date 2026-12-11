@@ -151,8 +151,16 @@ export const CHARACTER_EVENTS = {
   }),
 } as const;
 
-/** Player state key the kernel writes while a character is in play: `{ id, stateId, firstName, lastName }`. */
+/** Player state key the kernel writes while a character is in play. */
 export const CHARACTER_STATE_KEY = 'characters:active';
+
+/** What `CHARACTER_STATE_KEY` holds (null when no character is in play). */
+export interface ActiveCharacter {
+  id: number;
+  stateId: number;
+  firstName: string;
+  lastName: string;
+}
 
 /** The one record in `characters.rules`. */
 export const CHARACTER_RULES_KEY = 'default';

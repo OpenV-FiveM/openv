@@ -58,7 +58,7 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
 - [x] Trial balance is zero after a scripted stress run of concurrent transfers.
 - [x] Zero `UNVERIFIED` APIs in code.
 
-## Phase 2 — SDKs & Foundational Modules
+## Phase 2 — SDKs & Foundational Modules (signed off 2026-12-11)
 
 **Deliverables**
 1. `@openv/sdk-server`, `@openv/sdk-client`: typed wrappers over kernel exports (RPC, ledger, RBAC, spatial, config,
@@ -79,7 +79,7 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
 - [x] SDK reference generated and complete (`pnpm docs:gen` → `reference/generated/sdk-*.md`; `docs:check` fails on a
       kernel export missing from `sdk.md`; 2026-12-11).
 
-## Phase 3 — `openv-ui` & `openv-control-plane`
+## Phase 3 — `openv-ui` & `openv-control-plane` (active since 2026-12-11)
 
 **Deliverables**
 1. `openv-ui`: single NUI host, view registry, focus stack, cleanup, design tokens, component kit, notifications,

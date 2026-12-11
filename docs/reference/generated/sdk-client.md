@@ -114,3 +114,13 @@ The player's key for a bind, for prompts ("Press G"), or null.
 ```ts
 keyOf: (def: KeybindDefinition) => string | null
 ```
+
+## `Characters`
+
+### `Characters.local`
+
+The character this player is playing (from the kernel's player state), or null while selecting.
+
+```ts
+local: () => ActiveCharacter | null
+```

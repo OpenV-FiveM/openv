@@ -1,5 +1,7 @@
 // @openv/sdk-client: the only API a module's client code uses (docs/reference/sdk.md).
+import { CHARACTER_STATE_KEY } from '@openv/contracts';
 import type {
+  ActiveCharacter,
   CallResult,
   KeybindDefinition,
   KeyEdge,
@@ -78,4 +80,10 @@ export const Keybinds = {
   enable: (): void => core().keybindsEnable(),
   /** The player's key for a bind, for prompts ("Press G"), or null. */
   keyOf: (def: KeybindDefinition): string | null => core().keybindKey(def.id),
+};
+
+export const Characters = {
+  /** The character this player is playing (from the kernel's player state), or null while selecting. */
+  local: (): ActiveCharacter | null =>
+    (LocalPlayer.state[CHARACTER_STATE_KEY] as ActiveCharacter | null) ?? null,
 };

@@ -50,7 +50,7 @@ Inventoried 2026-12-10 from `docs/05-roadmap.md`, Framework-V (`packages/core-se
 | :--- | :--- | :--- | :--- |
 | Kernel exports | one typed export surface on `openv-core` that every SDK call goes through; per-resource teardown | `openv-core` | Done |
 | Server SDK | RPC and events, ledger, permissions, zones, config records, telemetry, state, routing buckets, module database (own tables and migrations) | `@openv/sdk-server` | Done |
-| Client SDK | RPC and events, zones, state, keybinds, the local character | `@openv/sdk-client` | In progress |
+| Client SDK | RPC and events, zones, state, keybinds, the local character | `@openv/sdk-client` | Done |
 | Hooks | named hooks modules join with priorities (`characters:created`, `characters:spawnOverride`, …); a failing handler is logged and skipped | `openv-core` + SDK | Done |
 | Scheduler | cron and interval jobs with pause, resume and skip, on the shared UTC cron | SDK | Done |
 | Module template | `pnpm new <name> --group modules`: SDK only, no kernel imports (enforced by `pnpm check`) | tooling | Done |
@@ -60,15 +60,15 @@ Inventoried 2026-12-10 from `docs/05-roadmap.md`, Framework-V (`packages/core-se
 | Characters: spawn | last location, default spawn points as config records, `characters:spawnPoints` / `spawnOverride` hooks (jail, ICU later) | `openv-core` | Done |
 | Characters: staff commands | list, logout a player, logout all | `openv-core` | Done |
 | Characters: AFK at selection | warn, then kick; staff exempt; on/off as config | `openv-core` | Done |
-| Connect queue | priority (crash grace, temporary, role priority, capped), saved position, live position text, held slots, close for restart | `openv-core` | In progress |
-| Whitelist | a permission node to join, on/off as config | `openv-core` | In progress |
-| Bans | by identifier and hardware token, temporary or permanent, revoke, checked on connect | `openv-core` | In progress |
-| Keybinds registry | rebindable key mappings, only while a character is loaded, disable/enable, key name for prompts | `openv-core` client + SDK | In progress |
-| Government and treasury | government principal and treasury accounts | `openv-gov` | Planned |
-| Tax policy | rates and rules managed by `openv-gov`, published through the kernel's `economy.taxRules` | `openv-gov` | Planned |
-| Jobs (societies) | Sandbox's jobs: Government or Company, workplaces, grades with level and permission flags, several per character; company accounts, government jobs on the treasury | `openv-gov` | In progress |
-| Guides | create a module, using the ledger, declaring permissions, config records, testing | `docs/guides/modules/` | Planned |
-| SDK reference | generated from the SDK packages and checked by `docs:check` | `docs/reference/generated/` | Planned |
+| Connect queue | priority (crash grace, temporary, role priority, capped), saved position, live position text, held slots, close for restart | `openv-core` | Done |
+| Whitelist | a permission node to join, on/off as config | `openv-core` | Done |
+| Bans | by identifier and hardware token, temporary or permanent, revoke, checked on connect | `openv-core` | Done |
+| Keybinds registry | rebindable key mappings, only while a character is loaded, disable/enable, key name for prompts | `openv-core` client + SDK | Done |
+| Government and treasury | government principal and treasury accounts (the kernel's `government:state` treasury; government jobs pay from it) | `openv-gov` | Done |
+| Tax policy | rates and rules as the kernel's `economy.taxRules` records (Sandbox had no taxes, so `openv-gov` adds no wrapper) | `openv-gov` | Done |
+| Jobs (societies) | Sandbox's jobs: Government or Company, workplaces, grades with level and permission flags, several per character; company accounts, government jobs on the treasury (what waits on later systems: `sandbox-parity.md`) | `openv-gov` | Done |
+| Guides | create a module, using the ledger, declaring permissions, config records, testing | `docs/guides/modules/` | Done |
+| SDK reference | generated from the SDK packages and checked by `docs:check` | `docs/reference/generated/` | Done |
 
 Not in Phase 2 (later rows): appearance and the selection scene (Phase 4), phone numbers (`openv-phone`, Phase 6),
 starter items (inventory, Phase 4), jail and ICU spawns (Phase 5), reputation (later).

@@ -13,8 +13,8 @@ every task, and obey it on every turn.** If anything here conflicts with a reque
 | :--- | :--- | :--- |
 | **Gate S0 — Architecture sign-off** | **SIGNED OFF 2026-12-10** | `docs/00`–`docs/05` accepted by the owner. |
 | **Phase 1 — Core Kernel & Runtime Foundation** | **SIGNED OFF 2026-12-10** | All exit criteria met; maintenance and fixes only. |
-| **Phase 2 — SDKs & Foundational Modules** | **ACTIVE** | See below. |
-| **Phase 3 — `openv-ui` & `openv-control-plane`** | LOCKED until Phase 2 exit criteria pass | See below. |
+| **Phase 2 — SDKs & Foundational Modules** | **SIGNED OFF 2026-12-11** | All exit criteria met; maintenance and fixes only. |
+| **Phase 3 — `openv-ui` & `openv-control-plane`** | **ACTIVE** | See below. |
 | **Phase 4 — Playable Base** | LOCKED until Phase 3 exit criteria pass | See below. |
 | **Phase 5 — Services & Jobs** | LOCKED until Phase 4 exit criteria pass | See below. |
 | **Phase 6 — The Living City** | LOCKED until Phase 5 exit criteria pass | See below. |
@@ -27,12 +27,12 @@ the double-entry ledger engine and tax rules, RBAC engine, 4-stream telemetry, d
 `support-bundle`), `resources/[dev]/openv-devtest` (console/F8 test commands only), and `apps/docs`.
 **Forbidden in Phase 1: any NUI page, React, CSS, `ui_page`, `SetNuiFocus`, any `openv-ui` screen, any gameplay module.**
 
-**Phase 2 — SDKs & Foundational Modules (ACTIVE since 2026-12-10).** `packages/sdk-server`, `packages/sdk-client`, the module template, and
+**Phase 2 — SDKs & Foundational Modules (signed off 2026-12-11).** `packages/sdk-server`, `packages/sdk-client`, the module template, and
 headless foundational modules (`openv-gov`: treasury, tax policy, societies) and the character service inside
 `openv-core` (as Framework-V's `fv-core` owns characters). Driven by
 console and `openv-devtest` commands. Still no NUI.
 
-**Phase 3 — `openv-ui` & `openv-control-plane`.** `resources/[ui]/openv-ui` (component kit, focus stack, HUD
+**Phase 3 — `openv-ui` & `openv-control-plane` (ACTIVE since 2026-12-11).** `resources/[ui]/openv-ui` (component kit, focus stack, HUD
 primitives), `resources/[core]/openv-control-plane` (Draft → Publish, 3D gizmos, versioned config records, 1-click
 rollback), screens for Phase 1–2 systems. The hub's `design/moodboard/` and `design/moodboard-new/` (images gitignored, local only) are **visual
 inspiration only — look, never copy**.

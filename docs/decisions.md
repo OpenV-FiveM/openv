@@ -14,6 +14,14 @@ None.
 
 ## 2026-12-11
 
+- **Phase 2 signed off, Phase 3 unlocked (owner):** asked to confirm Phase 2 complete and Phase 3 unlocked, the owner
+  answered "im sure its fine, Carry on with the next step". All four Phase 2 exit criteria were ticked; every Phase 2
+  catalogue row is Done (Jobs' Sandbox parity that waits on later systems stays in `sandbox-parity.md`). Phase 3
+  (`openv-ui`, `openv-control-plane`) is active; its catalogue rows are inventoried before any code.
+
+- **Client SDK local character:** `Characters.local()` reads the kernel's `characters:active` player state
+  (`ActiveCharacter` in contracts), the last item of the catalogue's Client SDK row; `example me` shows it.
+
 - **Module guides:** `docs/guides/modules/` (Create a module, Using the ledger, Declaring permissions, Config
   records, Testing), a "Module developers" sidebar group; every snippet is copied from the tested `openv-example` /
   `openv-gov` files (docs/04 §3).
