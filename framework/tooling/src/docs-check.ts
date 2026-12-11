@@ -239,10 +239,10 @@ async function runContractChecks(): Promise<DocIssue[]> {
   }
   // A resource repo's CI checks out the hub without openv-core's submodule: no migrations, nothing to compare.
   if (created.length > 0) {
-    created.push('ov_schema_migrations');
     const resources = new Set(
       (await glob(['resources/*/*/resource.config.ts'], { cwd: ROOT })).map((f) => f.split('/')[2]!),
     );
+    if (resources.has('openv-core')) created.push('ov_schema_migrations');
     issues.push(...checkTables(created, await read('reference/database.md'), (r) => resources.has(r)));
   }
 
