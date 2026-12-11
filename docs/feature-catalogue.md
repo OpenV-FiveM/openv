@@ -92,8 +92,8 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | Notifications | Sandbox: success, warn, error, info, standard, custom (icon, style), duration (2.5 s default), persistent by id with remove, clear all; client and server | `openv-ui` + SDK | In progress |
 | Progress | Sandbox: label, duration, cancelable (on the cancel key release), not while dead, disarm, control disables, animation or scenario, props; start and tick callbacks; fail, cancel, finish; server-started progress checked against the server's clock | `openv-ui` + SDK | In progress |
 | Confirm dialog | Sandbox: title, description, yes/no labels, with sounds | `openv-ui` + SDK | In progress |
-| Input dialog | Sandbox: text, number, multiline, select fields (in-page select, never native) | `openv-ui` + SDK | Planned |
-| List menu | Sandbox: items with submenus, back and close | `openv-ui` + SDK | Planned |
+| Input dialog | Sandbox: text, number, multiline, select fields (in-page select, never native) | `openv-ui` + SDK | In progress |
+| List menu | Sandbox: items with submenus, back and close | `openv-ui` + SDK | In progress |
 | Settings menu | Sandbox `sandbox-menu`: button, advanced button, slider, ticker, checkbox, colour picker, colour list, input, number, select, text, submenu; live item updates | `openv-ui` + SDK | Planned |
 | Action prompts | Sandbox: show/hide by id with the key name from the keybinds registry, all hidden on logout | `openv-ui` + SDK | Planned |
 | Info overlay | Sandbox: title and description panel, show/close | `openv-ui` + SDK | Planned |

@@ -29,7 +29,8 @@ top-most closable view only. One file calls the focus natives, after every open 
 from the old one). When `openv-ui` stops it releases focus first. Logging out (`characters:selecting`) closes every
 view except `system` ones. `Ui.reset()` closes everything and clears notifications (Sandbox's UI reset).
 
-Views today: `ui:confirm` (`cursor+keyboard`, `modal`, closable).
+Views today: `ui:confirm` and `ui:input` (`cursor+keyboard`, `modal`, closable), `ui:list` (`cursor+keyboard`,
+`panel`, closable).
 
 ## Notifications
 
@@ -60,6 +61,35 @@ From the server, `Ui.confirm(source, options)` returns `Result<boolean>` (RPC `u
 | `title` | 1–64 characters |
 | `description` | up to 512 characters |
 | `accept`, `deny` | 1–24 characters |
+
+## Input dialog
+
+Sandbox's `Input:Show`. `await Ui.input({ title, label?, fields, submit?, cancel? })` resolves with the answers by
+field id, or `null` when cancelled, closed or the caller stops. Up to 8 fields:
+
+| Field option | Rules |
+| :--- | :--- |
+| `id` | `[a-z][a-zA-Z0-9_]{0,31}` |
+| `type` | `text`, `number`, `multiline`, `select` (an in-page list, never a native popup) |
+| `label`, `placeholder` | optional |
+| `value` | starting value |
+| `disabled` | shown, not editable: the answer is always the starting value |
+| `required` | an empty answer is refused |
+| `min`, `max`, `decimals` | number fields: inclusive bounds; whole numbers unless `decimals` |
+| `maxLength` | text (default 255) and multiline (default 1 000) |
+| `options` | select: 1–50 `{ value, label }` |
+
+Answers are numbers for `number` fields and strings otherwise (`''` when an optional field is left empty). The
+page shows problems as you type, and `openv-ui` checks the answers against the fields again before the caller sees
+them (an answer that breaks a rule resolves `null`). They are still player input: a server handler validates them
+again.
+
+## List menu
+
+Sandbox's `ListMenu:Show`. `await Ui.listMenu(menus)` takes menus by id, opens `main`, and resolves with the chosen
+item's `value`, or `null` when closed. Items: `label`, `description?`, `icon?` (the notification icons),
+`disabled?`, and either `value` (chooses) or `submenu` (opens that menu; a back arrow and Backspace return). Arrow
+keys move, Enter chooses, Escape closes. Only an enabled item's value counts. At most 50 items per menu.
 
 ## Progress
 
@@ -125,7 +155,7 @@ Client → page pushes (`SendNUIMessage`, queued until the page is ready) and pa
 
 | Push | Request |
 | :--- | :--- |
-| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `ui:reset` | `ui:ready` (with the page's user agent), `views:answer`, `views:escape` |
+| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `ui:reset` | `ui:ready` (with the page's user agent), `views:answer`, `views:close`, `views:escape` |
 
 ## Dev preview
 
@@ -134,10 +164,10 @@ pnpm ui:dev
 ```
 
 serves the page in a browser with a mock client and a toolbar (each notification type, persistent, clear,
-progress and cancel, confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
+progress and cancel, input, list, confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
 never built, bundled or committed.
 
 ## Not built yet
 
-The rest of the Phase 3 kit (input, list and settings menus, action prompts, info overlay), module
+The rest of the Phase 3 kit (settings menus, action prompts, info overlay), module
 views (`Ui.open`), character screens and UI sounds: [Feature catalogue](/feature-catalogue/).

@@ -157,6 +157,22 @@ True only when the player accepts; false when they decline or close it.
 confirm: (options: ConfirmOptions) => Promise<boolean>
 ```
 
+### `Ui.input`
+
+Sandbox's input dialog: the answers checked against the fields, or null when cancelled or closed.
+
+```ts
+input: (options: InputOptions) => Promise<InputValues | null>
+```
+
+### `Ui.listMenu`
+
+Sandbox's list menu: the chosen item's `value`, or null when closed.
+
+```ts
+listMenu: (menus: ListMenus) => Promise<string | null>
+```
+
 ### `Ui.progress`
 
 Sandbox's progress: `done`, `cancel` (cancel key, death, logout, this resource stopping) or `fail` (left the vehicle, another action running). A client-side timer: for anything that must be trusted, start it from the server (`Ui.progress(source, options)` in the server SDK) or check it with a timed action.

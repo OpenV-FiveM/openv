@@ -1,6 +1,9 @@
 import {
   UI_RESOURCE,
   type ConfirmOptions,
+  type InputOptions,
+  type InputValues,
+  type ListMenus,
   type NotifyOptions,
   type ProgressCallbacks,
   type ProgressOptions,
@@ -34,6 +37,10 @@ export const Ui = {
   notifyClear: (): void => ui()?.notifyClear(),
   /** True only when the player accepts; false when they decline or close it. */
   confirm: async (options: ConfirmOptions): Promise<boolean> => (await ui()?.confirm(options)) ?? false,
+  /** Sandbox's input dialog: the answers checked against the fields, or null when cancelled or closed. */
+  input: async (options: InputOptions): Promise<InputValues | null> => (await ui()?.input(options)) ?? null,
+  /** Sandbox's list menu: the chosen item's `value`, or null when closed. */
+  listMenu: async (menus: ListMenus): Promise<string | null> => (await ui()?.listMenu(menus)) ?? null,
   /**
    * Sandbox's progress: `done`, `cancel` (cancel key, death, logout, this resource stopping) or `fail` (left the
    * vehicle, another action running). A client-side timer: for anything that must be trusted, start it from the

@@ -43,6 +43,20 @@ export const UI_VIEWS = {
     layer: 'modal',
     closable: true,
   }),
+  input: defineView('ui:input', {
+    owner: UI_RESOURCE,
+    focus: 'cursor+keyboard',
+    keepGameInput: false,
+    layer: 'modal',
+    closable: true,
+  }),
+  list: defineView('ui:list', {
+    owner: UI_RESOURCE,
+    focus: 'cursor+keyboard',
+    keepGameInput: false,
+    layer: 'panel',
+    closable: true,
+  }),
 } as const;
 
 // ---------------------------------------------------------------- notifications
@@ -96,6 +110,73 @@ export const confirmOptionsSchema = z.object({
   deny: z.optional(z.string().check(z.minLength(1), z.maxLength(24))),
 });
 export type ConfirmOptions = z.input<typeof confirmOptionsSchema>;
+
+// ---------------------------------------------------------------- input
+
+const FIELD_ID = /^[a-z][a-zA-Z0-9_]{0,31}$/;
+const shortText = (max: number) => z.string().check(z.minLength(1), z.maxLength(max));
+
+/** One field of Sandbox's `Input:Show`. */
+export const inputFieldSchema = z.object({
+  id: z.string().check(z.regex(FIELD_ID)),
+  type: z.enum(['text', 'number', 'multiline', 'select']),
+  label: z.optional(shortText(48)),
+  placeholder: z.optional(shortText(64)),
+  /** Starting value (Sandbox's `defaultValue` / `value`). */
+  value: z.optional(z.union([z.string().check(z.maxLength(1000)), z.number()])),
+  /** Shown but not editable (Sandbox's `disabled`). */
+  disabled: z.optional(z.boolean()),
+  /** An empty answer is refused. */
+  required: z.optional(z.boolean()),
+  /** number: inclusive bounds; whole numbers unless `decimals`. */
+  min: z.optional(z.number()),
+  max: z.optional(z.number()),
+  decimals: z.optional(z.boolean()),
+  /** text / multiline: at most this many characters (default 255; multiline 1000). */
+  maxLength: z.optional(z.int().check(z.gte(1), z.lte(1000))),
+  /** select: the choices. */
+  options: z.optional(
+    z
+      .array(z.object({ value: z.string().check(z.regex(/^[\w:.-]{1,64}$/)), label: shortText(64) }))
+      .check(z.minLength(1), z.maxLength(50)),
+  ),
+});
+export type InputField = z.input<typeof inputFieldSchema>;
+
+export const inputOptionsSchema = z.object({
+  title: shortText(64),
+  /** Sandbox's label under the title. */
+  label: z.optional(shortText(128)),
+  fields: z.array(inputFieldSchema).check(z.minLength(1), z.maxLength(8)),
+  submit: z.optional(shortText(24)),
+  cancel: z.optional(shortText(24)),
+});
+export type InputOptions = z.input<typeof inputOptionsSchema>;
+/** Answers by field id: numbers for `number` fields, strings otherwise (`''` when left empty). */
+export type InputValues = Record<string, string | number>;
+
+// ---------------------------------------------------------------- list menu
+
+/** One item of Sandbox's `ListMenu:Show`: chooses its `value`, or opens `submenu`. */
+export const listItemSchema = z.object({
+  label: shortText(64),
+  description: z.optional(z.string().check(z.maxLength(160))),
+  icon: z.optional(z.enum(NOTIFY_ICONS)),
+  disabled: z.optional(z.boolean()),
+  value: z.optional(z.string().check(z.regex(/^[\w:.-]{1,64}$/))),
+  submenu: z.optional(z.string().check(z.regex(FIELD_ID))),
+});
+export type ListItem = z.input<typeof listItemSchema>;
+
+/** Menus by id; the menu opens at `main`. */
+export const listMenusSchema = z.record(
+  z.string().check(z.regex(FIELD_ID)),
+  z.object({
+    label: shortText(64),
+    items: z.array(listItemSchema).check(z.minLength(1), z.maxLength(50)),
+  }),
+);
+export type ListMenus = z.input<typeof listMenusSchema>;
 
 // ---------------------------------------------------------------- progress
 
@@ -194,6 +275,10 @@ export interface UiClientExports {
   notifyClear(): void;
   /** Resolves when the player answers; false if declined, closed or the caller stops. */
   confirm(options: ConfirmOptions): Promise<boolean>;
+  /** The answers, or null when cancelled or closed. */
+  input(options: InputOptions): Promise<InputValues | null>;
+  /** The chosen item's `value`, or null when closed. */
+  listMenu(menus: ListMenus): Promise<string | null>;
   /** Resolves with how it ended; a second action while one runs is refused (`fail`). */
   progress(options: ProgressOptions, callbacks: ProgressCallbacks | null): Promise<ProgressResult>;
   /** Sandbox: cancels only a cancelable action unless forced. */
@@ -213,6 +298,8 @@ export const UI_CLIENT_EXPORTS = [
   'notifyRemove',
   'notifyClear',
   'confirm',
+  'input',
+  'listMenu',
   'progress',
   'progressCancel',
   'progressFail',

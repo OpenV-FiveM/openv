@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-11
 
+- **Input dialog and list menu (Sandbox):** `Ui.input` (text, number, multiline, in-page select; disabled, required,
+  bounds, max length) and `Ui.listMenu` (menus by id from `main`, submenus with back, disabled items). Sandbox calls an
+  event with the answer; OpenV resolves a promise with it instead. Answers are checked against the fields in
+  `openv-ui` before the caller sees them. List items may carry an icon (the moodboard's look-at menu).
+
 - **Notifications always have a heading (owner):** message-only notifications looked different from titled ones; a
   notification without a title now shows its type's heading (Success, Warning, Error, Info, Notice) so all match.
 - **Progress (Sandbox):** `Ui.progress` follows `sandbox-hud` progress (cancel on cancel-key release, death, logout;
