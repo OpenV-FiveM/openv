@@ -11,6 +11,7 @@ import type { MinorUnits } from './money.ts';
 import type { Result } from './result.ts';
 import type { CallResult } from './rpc.ts';
 import type { HookFailure } from './hooks.ts';
+import type { KeyEdge } from './keybinds.ts';
 import type { BucketOptions, RoutingFailure } from './routing.ts';
 import type { Vec3 } from './spatial.ts';
 import type { StateFailure, StateTarget } from './state.ts';
@@ -127,6 +128,15 @@ export interface KernelClientExports {
   rpcOn(name: string, handler: (payload: unknown) => Promise<HandlerOutcome>): Result<true, RegisterFailure>;
   zonesInside(): string[];
   zonesContain(id: string): boolean;
+  /** Claims a declared keybind for this resource (its handlers replace any it had). */
+  keybindAdd(id: string, down: (() => void) | null, up: (() => void) | null): Result<true, 'unknown_name'>;
+  /** Listens to a declared keybind another resource added, e.g. the global `cancel_action`. */
+  keybindOn(id: string, edge: KeyEdge, handler: () => void): Result<true, 'unknown_name'>;
+  /** No ids: every bind; ids: exactly those (replacing the previous list). */
+  keybindsDisable(ids: string[] | null): void;
+  keybindsEnable(): void;
+  /** The key the player has bound, as text for prompts ("Press G"), or null. */
+  keybindKey(id: string): string | null;
 }
 
 /** Every export name, for the install loop and docs:check. */
@@ -169,6 +179,11 @@ export const KERNEL_CLIENT_EXPORTS = [
   'rpcOn',
   'zonesInside',
   'zonesContain',
+  'keybindAdd',
+  'keybindOn',
+  'keybindsDisable',
+  'keybindsEnable',
+  'keybindKey',
 ] as const satisfies readonly (keyof KernelClientExports)[];
 
 /** A resource's principal when it acts through the SDK. */

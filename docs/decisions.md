@@ -14,6 +14,12 @@ None.
 
 ## 2026-12-11
 
+- **Keybinds:** client registry in `openv-core` with SDK `Keybinds`, following Framework-V
+  `client/keybinds/managers/registry.ts`. Keybind ids are contract names (`defineKeybind`), checked by `docs:check`
+  against `docs/reference/keybinds.md`. Globals keep the previous server's ids (`primary_action`,
+  `secondary_action`, `cancel_action`). Binds fire only while a character is in play. Key names for prompts are
+  OpenV's own English list, not copied.
+
 - **Connect queue (queue part 2):** pure `ConnectQueue` in `openv-core` following Framework-V
   `identity/managers/{queue,priority}.ts`: priority then arrival, live position text every 5 s, held slots while
   admitted players load, saved place after leaving, reconnect priority after any disconnect, temporary priority

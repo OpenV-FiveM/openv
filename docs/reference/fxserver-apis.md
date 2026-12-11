@@ -52,6 +52,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `onNet` | `resources/[core]/fv-core/src/client/events/controllers/net.ts` (**`openv-core` RPC module only**) |
 | `emitNet`, `TriggerLatentServerEvent` | `resources/[core]/fv-core/src/client/events/services/transport.ts` (**`openv-core` RPC module only**) |
 | `RegisterCommand` | `resources/[core]/fv-core/src/client/keybinds/managers/registry.ts` |
+| `RegisterKeyMapping(command, description, mapper, key)` (mappers `keyboard`, `mouse_button`), `GetControlInstructionalButton(0, hash \| 0x80000000, true)` | `resources/[core]/fv-core/src/client/keybinds/managers/registry.ts` |
 | `GetConvar` | `resources/[core]/fv-core/src/client/presence/index.ts` |
 | `GetInvokingResource`, `GetCurrentResourceName`, `exports(name, fn)` (client) | `resources/[core]/fv-core/src/client/api/install.ts` |
 | `PlayerPedId`, `GetEntityCoords(entity, alive)` | `packages/core-client/src/zones.ts` (`playerPosition`) |

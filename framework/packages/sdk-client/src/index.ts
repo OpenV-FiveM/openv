@@ -1,6 +1,8 @@
 // @openv/sdk-client: the only API a module's client code uses (docs/reference/sdk.md).
 import type {
   CallResult,
+  KeybindDefinition,
+  KeyEdge,
   EventDefinition,
   HandlerOutcome,
   RegisterFailure,
@@ -58,4 +60,22 @@ export const Zones = {
 export const State = {
   player: <T = unknown>(key: string): T | undefined => LocalPlayer.state[key] as T | undefined,
   global: <T = unknown>(key: string): T | undefined => GlobalState[key] as T | undefined,
+};
+
+/**
+ * Declared keybinds (@openv/contracts). They only fire while a character is in play; handlers leave with this
+ * resource. Players rebind them in Settings → Key Bindings → FiveM.
+ */
+export const Keybinds = {
+  /** Claims a bind for this resource; `down` / `up` replace any handlers it had. */
+  add: (def: KeybindDefinition, down?: () => void, up?: () => void): Result<true, 'unknown_name'> =>
+    core().keybindAdd(def.id, down ?? null, up ?? null),
+  /** Listens to a bind another resource owns, e.g. `KERNEL_KEYBINDS.cancel`. */
+  on: (def: KeybindDefinition, edge: KeyEdge, handler: () => void): Result<true, 'unknown_name'> =>
+    core().keybindOn(def.id, edge, handler),
+  /** No argument: every bind; ids: exactly those (replacing the previous list). */
+  disable: (ids?: string[]): void => core().keybindsDisable(ids ?? null),
+  enable: (): void => core().keybindsEnable(),
+  /** The player's key for a bind, for prompts ("Press G"), or null. */
+  keyOf: (def: KeybindDefinition): string | null => core().keybindKey(def.id),
 };

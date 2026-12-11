@@ -1,4 +1,5 @@
 import { z } from 'zod/mini';
+import { defineKeybind } from './keybinds.ts';
 import { defineRpc } from './rpc.ts';
 
 /** `openv-example`: the sample module that proves the SDK (docs/reference/sdk.md). */
@@ -22,3 +23,12 @@ export const EXAMPLE_COMMANDS = {
 
 /** Player state key the module owns. */
 export const EXAMPLE_STATE_KEY = 'example:greetings';
+
+export const EXAMPLE_KEYBINDS = {
+  /** Calls `example:greet`, so a key press goes through the SDK end to end. */
+  greet: defineKeybind('example_greet', {
+    key: 'k',
+    pad: 'keyboard',
+    description: 'Example: greet the server',
+  }),
+} as const;

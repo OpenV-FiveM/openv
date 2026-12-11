@@ -96,6 +96,7 @@ Rules the kernel enforces on module calls:
 | RPC | `Rpc.call(def, input)`, `Rpc.emit(def, payload)`, `Rpc.register(def, handler)` (server → client), `Rpc.on(def, handler)` | `rpcCall`, `rpcEmit`, `rpcRegister`, `rpcOn` |
 | Zones | `Zones.inside()`, `Zones.contains(id)` | `zonesInside`, `zonesContain` |
 | State | `State.player(key)`, `State.global(key)` (read only: only the server writes) | none (FXServer state bags) |
+| Keybinds | `Keybinds.add(def, down, up)`, `Keybinds.on(def, edge, handler)`, `Keybinds.disable(ids)`, `Keybinds.enable()`, `Keybinds.keyOf(def)` | `keybindAdd`, `keybindOn`, `keybindsDisable`, `keybindsEnable`, `keybindKey` ([Keybinds](/reference/keybinds/)) |
 
 ## Module rules
 

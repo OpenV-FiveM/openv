@@ -155,6 +155,19 @@ async function citizenfxFunctions(): Promise<Set<string>> {
   return names;
 }
 
+/** Every keybind id declared in contracts. */
+function contractKeybinds(): string[] {
+  const ids: string[] = [];
+  for (const value of Object.values(contracts))
+    if (value && typeof value === 'object' && !Array.isArray(value))
+      for (const entry of Object.values(value as Record<string, unknown>)) {
+        const def = entry as { kind?: unknown; id?: unknown } | null;
+        if (def && typeof def === 'object' && def.kind === 'keybind' && typeof def.id === 'string')
+          ids.push(def.id);
+      }
+  return ids;
+}
+
 async function runContractChecks(): Promise<DocIssue[]> {
   const read = (rel: string) => readFile(path.join(DOCS_DIR, rel), 'utf8');
   const issues: DocIssue[] = [];
@@ -198,6 +211,7 @@ async function runContractChecks(): Promise<DocIssue[]> {
       await read('reference/config.md'),
       Object.values(contracts.KERNEL_CONFIG_NAMESPACES),
     ),
+    ...crossCheck('reference/keybinds.md', await read('reference/keybinds.md'), contractKeybinds()),
     ...crossCheck(
       'reference/commands.md',
       await read('reference/commands.md'),
