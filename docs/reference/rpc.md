@@ -58,6 +58,8 @@ failure: it comes back as a successful reply carrying a `Result`.
 | :--- | :--- | :--- |
 | `kernel:ping` | client → server | returns the caller's session id, account id and server time |
 | `kernel:probe` | server → client | answers `null`; used by `ping <source>` |
+| `controlPlane:sections` | client → server | the Control Plane sections the caller may see ([Control Plane](/reference/control-plane/)) |
+| `controlPlane:doctor` | client → server | the doctor report; needs `system.diagnostics.doctor.read` |
 | `kernel:permissionProbe` | client → server | answers `{ allowed: true }` only to holders of `system.kernel.diagnostics.probe` |
 | `characters:list` | client → server | your characters and limit ([Characters](/reference/characters/)) |
 | `characters:create` | client → server | create a character; name, date of birth and limit rules apply ([Characters](/reference/characters/)) |

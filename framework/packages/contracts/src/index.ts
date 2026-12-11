@@ -22,3 +22,4 @@ export * from './keybinds.ts';
 export * from './gov.ts';
 export * from './registry.ts';
 export * from './ui.ts';
+export * from './controlPlane.ts';

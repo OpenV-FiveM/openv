@@ -32,6 +32,23 @@ view except `system` ones. `Ui.reset()` closes everything and clears notificatio
 Views today: `ui:characters` (`cursor+keyboard`, `system`, not closable), `ui:confirm` and `ui:input` (`cursor+keyboard`, `modal`, closable), `ui:list` and `ui:menu` (`cursor+keyboard`,
 `panel`, closable).
 
+## Module views
+
+Another resource shows its own screens as **module views** (docs/03 §A.2): one page, one bundle.
+
+1. Declare the view in `@openv/contracts` with `defineView(id, { owner: '<your resource>', focus, keepGameInput,
+   layer, closable })`.
+2. Set `views: true` in `resource.config.ts` and write `ui/views.tsx` exporting `views`, an object from view id
+   to a React component. `pnpm build` compiles every such file into `openv-ui`'s page (rebuild `openv-ui` after
+   changing them). Components import React, `lucide-react` and `@openv/ui-kit` (`Button`, `KeyHints`, `Select`,
+   `Confirm`, `ICONS`, and the `ModuleViewProps` type), never the kernel.
+3. Open it from your client: `const view = Ui.open(def, props, { onRequest, onClose })`.
+
+A component receives `{ props, request(name, payload), onMessage(handler), close() }`. `request` reaches your
+`onRequest` (answer with plain data; ask the server for anything that matters, since the page is player input);
+`view.push(type, payload)` reaches `onMessage`. Only the owning resource may open, message or close its views, and
+they close when it stops. Props are at most 64 KB of JSON.
+
 ## Notifications
 
 Sandbox's notifications. `Ui.notify(options)` on the client, `Ui.notify(source, options)` on the server (event
@@ -248,9 +265,9 @@ pnpm ui:dev
 ```
 
 serves the page in a browser with a mock client and a toolbar (each notification type, persistent, clear,
-progress and cancel, prompt, info, input, list, menu, characters, idle warning, confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
+progress and cancel, prompt, info, input, list, menu, characters, idle warning, control plane (sample doctor report), confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
 never built, bundled or committed.
 
 ## Not built yet
 
-Module views (`Ui.open`), the 3D character scene and UI sounds: [Feature catalogue](/feature-catalogue/).
+The 3D character scene and UI sounds: [Feature catalogue](/feature-catalogue/).

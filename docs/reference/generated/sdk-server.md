@@ -126,6 +126,18 @@ Published values with defaults merged in.
 published<T = unknown>(namespace: string): Result<Map<string, T>, ConfigFailure>
 ```
 
+## `Diagnostics`
+
+The kernel's diagnostics.
+
+### `Diagnostics.doctor`
+
+Runs the doctor checks, as the `doctor` console command does.
+
+```ts
+doctor: () => Promise<DoctorReport>
+```
+
 ## `Ledger`
 
 Money only moves through here. This resource is the actor; mint and sink are refused.

@@ -1,4 +1,5 @@
 import type { ConfigNamespaceDefinition } from './config.ts';
+import { CONTROL_PLANE_PERMISSIONS } from './controlPlane.ts';
 import { EXAMPLE_CONFIG, EXAMPLE_PERMISSIONS } from './example.ts';
 import { KERNEL_PERMISSIONS } from './permissions.ts';
 import type { PermissionDefinition } from './rbac.ts';
@@ -10,6 +11,7 @@ import type { PermissionDefinition } from './rbac.ts';
 export const ALL_PERMISSIONS: readonly PermissionDefinition[] = [
   ...Object.values(KERNEL_PERMISSIONS),
   ...Object.values(EXAMPLE_PERMISSIONS),
+  ...Object.values(CONTROL_PLANE_PERMISSIONS),
 ];
 
 /** Every config namespace modules own, by name. */

@@ -13,3 +13,6 @@
 [submodule "framework/resources/[ui]/openv-ui"]
 	path = framework/resources/[ui]/openv-ui
 	url = https://github.com/OpenV-FiveM/openv-ui.git
+[submodule "framework/resources/[core]/openv-control-plane"]
+	path = framework/resources/[core]/openv-control-plane
+	url = https://github.com/OpenV-FiveM/openv-control-plane.git

@@ -428,6 +428,19 @@ export interface UiClientExports {
   notifyClear(): void;
   /** Resolves when the player answers; false if declined, closed or the caller stops. */
   confirm(options: ConfirmOptions): Promise<boolean>;
+  /**
+   * Opens a view this resource owns (declared in contracts, rendered from its `ui/views.tsx`); null if refused.
+   * The view's requests reach `onRequest`; `onClose` runs once when it closes for any reason.
+   */
+  viewOpen(
+    viewId: string,
+    props: unknown,
+    onRequest: (name: string, payload: unknown) => unknown,
+    onClose: () => void,
+  ): number | null;
+  /** Sends a message to an open view this resource opened. */
+  viewPush(key: number, type: string, payload: unknown): boolean;
+  viewClose(key: number): void;
   /** Shows (or replaces) the action prompt; false if the message is refused. */
   actionShow(id: string, message: string): boolean;
   /** Hides the prompt only if `id` is the one showing. */
@@ -485,4 +498,7 @@ export const UI_CLIENT_EXPORTS = [
   'progressFinish',
   'progressCurrent',
   'reset',
+  'viewOpen',
+  'viewPush',
+  'viewClose',
 ] as const satisfies readonly (keyof UiClientExports)[];

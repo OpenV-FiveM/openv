@@ -66,6 +66,9 @@ async function loadResource(name: string, group: string, dir: string, configFile
       `${name}: only ${UI_HOST} may set 'ui'; other resources open views through the client SDK`,
     );
 
+  if (config.views && (name === UI_HOST || !existsSync(path.join(dir, 'ui', 'views.tsx'))))
+    throw new Error(`${name}: 'views' needs ui/views.tsx (and is for resources other than ${UI_HOST})`);
+
   const clientEntry = path.join(dir, 'src', 'client', 'index.ts');
   const serverEntry = path.join(dir, 'src', 'server', 'index.ts');
 

@@ -22,6 +22,7 @@ declared (`unknown_name`).
 | `secondary_action` | G | `openv-core` | Global: the second action of a prompt |
 | `cancel_action` | Escape | `openv-core` | Global: cancel a progress or prompt |
 | `ui_menu_look` | Left Shift | `openv-ui` | In a menu that allows it, takes the menu back after Shift handed the camera to the game |
+| `admin_menu` | Home | `openv-control-plane` | Opens the Control Plane (Sandbox's id) |
 | `example_greet` | K | `openv-example` | Calls `example:greet` (the sample module) |
 
 The three global ids are kept from the owner's previous server, so players' saved rebinds carry over.

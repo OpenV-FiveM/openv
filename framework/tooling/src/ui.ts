@@ -4,7 +4,7 @@ import path from 'node:path';
 import { build, createServer, type InlineConfig, type Plugin, type Rollup } from 'vite';
 import { log } from './log.ts';
 import { REPO_ROOT } from './paths.ts';
-import type { Resource } from './resources.ts';
+import { discoverResources, type Resource } from './resources.ts';
 
 // Pattern: Framework-V `framework/tooling/src/ui.ts` (Vite + React, relative asset paths for nui://).
 
@@ -12,17 +12,44 @@ import type { Resource } from './resources.ts';
 const BACKDROPS_DIR = path.join(REPO_ROOT, 'design', 'ui-backdrops');
 const BACKDROP_FILE = /^[\w.-]+\.(?:jpe?g|png|webp)$/i;
 
-function uiConfig(resource: Resource, prod: boolean): InlineConfig {
+const VIEWS_MODULE = 'virtual:openv-views';
+
+/**
+ * The build-time view registry (docs/03 §A.2): `virtual:openv-views` imports every `views: true` resource's
+ * `ui/views.tsx`; `@openv/ui-kit` is openv-ui's kit, which those views use.
+ */
+function moduleViews(host: Resource, contributors: Resource[]): Plugin {
+  const resolved = `\0${VIEWS_MODULE}`;
+  const files = contributors.map((r) => path.join(r.dir, 'ui', 'views.tsx').split(path.sep).join('/'));
+  return {
+    name: 'openv-views',
+    resolveId: (id) => (id === VIEWS_MODULE ? resolved : null),
+    load: (id) =>
+      id !== resolved
+        ? null
+        : [
+            ...files.map((file, i) => `import { views as v${i} } from ${JSON.stringify(file)};`),
+            `export const views = Object.assign({}, ${files.map((_, i) => `v${i}`).join(', ')});`,
+          ].join('\n'),
+    config: () => ({
+      resolve: { alias: { '@openv/ui-kit': path.join(host.dir, 'ui', 'src', 'kit', 'index.ts') } },
+      server: { fs: { allow: [path.join(REPO_ROOT, 'framework')] } },
+    }),
+  };
+}
+
+async function uiConfig(resource: Resource, prod: boolean): Promise<InlineConfig> {
   const root = path.join(resource.dir, 'ui');
   if (!existsSync(path.join(root, 'index.html')))
     throw new Error(`${resource.name}: ui is enabled but ui/index.html does not exist`);
+  const contributors = (await discoverResources()).filter((r) => r.config.views);
   return {
     root,
     // NUI serves the page from nui://<resource>/..., so every asset path must be relative.
     base: './',
     configFile: false,
     logLevel: 'warn',
-    plugins: [react()],
+    plugins: [react(), moduleViews(resource, contributors)],
     define: { 'process.env.NODE_ENV': JSON.stringify(prod ? 'production' : 'development') },
     build: {
       outDir: path.join(resource.outDir, 'dist', 'ui'),
@@ -37,12 +64,12 @@ function uiConfig(resource: Resource, prod: boolean): InlineConfig {
 }
 
 export async function buildUi(resource: Resource, prod: boolean): Promise<void> {
-  await build(uiConfig(resource, prod));
+  await build(await uiConfig(resource, prod));
 }
 
 /** Rebuilds the page on change; restart openv-ui in game to load it. */
 export async function watchUi(resource: Resource): Promise<void> {
-  const config = uiConfig(resource, false);
+  const config = await uiConfig(resource, false);
   const watcher = (await build({ ...config, build: { ...config.build, watch: {} } })) as Rollup.RollupWatcher;
   let started = 0;
   watcher.on('event', (event) => {
@@ -84,7 +111,7 @@ function backdrops(): Plugin {
 
 /** The page in a browser with mock data, over a local backdrop (`pnpm ui:dev`). */
 export async function previewUi(resource: Resource): Promise<void> {
-  const config = uiConfig(resource, false);
+  const config = await uiConfig(resource, false);
   const server = await createServer({
     ...config,
     plugins: [...(config.plugins ?? []), backdrops()],

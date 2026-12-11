@@ -3,6 +3,7 @@ import type {
   ConfigNamespaceDefinition,
   Character,
   DbFailure,
+  DoctorReport,
   RoutingFailure,
   LedgerAccount,
   ModuleReversal,
@@ -19,6 +20,12 @@ import type {
   ConfigFailure,
 } from '@openv/contracts';
 import { core } from './core.ts';
+
+/** The kernel's diagnostics. */
+export const Diagnostics = {
+  /** Runs the doctor checks, as the `doctor` console command does. */
+  doctor: (): Promise<DoctorReport> => core().diagnosticsDoctor(),
+};
 
 export const Permissions = {
   /** The player's live permissions (roles and overrides); always false for a player without a session. */

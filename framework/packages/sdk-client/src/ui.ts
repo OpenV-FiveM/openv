@@ -9,6 +9,7 @@ import {
   type ProgressOptions,
   type ProgressResult,
   type UiClientExports,
+  type ViewDefinition,
 } from '@openv/contracts';
 import { INSTANCE } from './core.ts';
 import { UiMenu, type MenuHandlers } from './menu.ts';
@@ -31,7 +32,41 @@ function ui(): UiClientExports | null {
  * The page, through openv-ui (docs/reference/ui.md). Views this resource opens close when it stops. Without
  * openv-ui running, `notify` returns false and `confirm` resolves false.
  */
+/** A module view this resource opened with `Ui.open`. */
+export interface UiView {
+  key: number;
+  /** Sends a message the view hears through `onMessage`. */
+  push(type: string, payload?: unknown): boolean;
+  close(): void;
+}
+
+export interface UiViewHandlers {
+  /** Answers the view's `request(name, payload)`; it is player input, so ask the server for anything that matters. */
+  onRequest?: (name: string, payload: unknown) => unknown;
+  /** Runs once when the view closes (Escape, `close()`, logout, either resource stopping). */
+  onClose?: () => void;
+}
+
 export const Ui = {
+  /**
+   * Opens a view this resource owns: declared in contracts with `defineView` (owner = this resource) and rendered
+   * from its `ui/views.tsx` (`views: true`). Null if openv-ui isn't running or refuses it.
+   */
+  open: (def: ViewDefinition, props: unknown = null, handlers: UiViewHandlers = {}): UiView | null => {
+    const api = ui();
+    const key = api?.viewOpen(
+      def.id,
+      props,
+      handlers.onRequest ?? (() => null),
+      handlers.onClose ?? (() => {}),
+    );
+    if (!api || key === null || key === undefined) return null;
+    return {
+      key,
+      push: (type, payload) => api.viewPush(key, type, payload ?? null),
+      close: () => api.viewClose(key),
+    };
+  },
   /** Sandbox's notifications; with an `id` it stays until `notifyRemove(id)`. */
   notify: (options: NotifyOptions): boolean => ui()?.notify(options) ?? false,
   notifyRemove: (id: string): void => ui()?.notifyRemove(id),

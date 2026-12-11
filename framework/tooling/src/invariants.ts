@@ -60,10 +60,17 @@ const MODULE_IMPORTS = [
   /^zod\/mini$/,
   /^node:/,
 ];
-const MODULE_ROOT = /^(resources\/\[(?:modules|ui)\]\/[^/]+\/)/;
-/** openv-ui's page (React) may also use these. */
-const PAGE_IMPORTS = [/^react(-dom)?(\/|$)/, /^lucide-react$/, /^@fontsource\/[a-z-]+\/[\w-]+\.css$/];
-const PAGE_ROOT = /^resources\/\[ui\]\/openv-ui\/ui\//;
+// openv-control-plane sits in [core] but reaches the kernel through the SDK only, like a module (docs/00).
+const MODULE_ROOT = /^(resources\/(?:\[(?:modules|ui)\]\/[^/]+|\[core\]\/openv-control-plane)\/)/;
+/** Page code (openv-ui's page, and module views compiled into it) may also use these. */
+const PAGE_IMPORTS = [
+  /^react(-dom)?(\/|$)/,
+  /^lucide-react$/,
+  /^@fontsource\/[a-z-]+\/[\w-]+\.css$/,
+  /^@openv\/ui-kit$/,
+  /^virtual:openv-views$/,
+];
+const PAGE_ROOT = /^resources\/\[[a-z]+\]\/[^/]+\/ui\//;
 const CORE_EXPORTS = /\bexports\s*(?:\[\s*['"`]openv-core['"`]\s*\]|\.openv)/g;
 
 /** A module reaches the kernel through the SDK only (docs/reference/sdk.md). */

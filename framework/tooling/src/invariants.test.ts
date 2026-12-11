@@ -144,6 +144,15 @@ describe('module-imports', () => {
     ).toEqual([]);
   });
 
+  it('lets module views use React and the UI kit, but not the kernel', () => {
+    const view = (content: string) =>
+      checkFile('resources/[core]/openv-control-plane/ui/views.tsx', content, new Map()).filter(
+        (v) => v.rule === 'module-imports',
+      );
+    expect(view("import { Button } from '@openv/ui-kit';\nimport { useState } from 'react';")).toEqual([]);
+    expect(view("import { kernel } from '../../openv-core/src/runtime/kernel.ts';")).toHaveLength(1);
+  });
+
   it('refuses kernel imports, other resources and raw exports', () => {
     expect(
       rule("import { kernel } from '../../../../../[core]/openv-core/src/runtime/kernel.ts';"),

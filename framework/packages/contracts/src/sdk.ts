@@ -11,6 +11,7 @@ import type { MinorUnits } from './money.ts';
 import type { Result } from './result.ts';
 import type { CallResult } from './rpc.ts';
 import type { HookFailure } from './hooks.ts';
+import type { DoctorReport } from './diagnostics.ts';
 import type { KeyEdge } from './keybinds.ts';
 import type { BucketOptions, RoutingFailure } from './routing.ts';
 import type { Vec3 } from './spatial.ts';
@@ -87,6 +88,8 @@ export interface KernelServerExports {
   rpcStartTimedAction(sessionId: SessionId, key: string, durationMs: number): void;
   rpcCompleteTimedAction(sessionId: SessionId, key: string): Result<true, 'not_started' | 'too_early'>;
   permHas(source: number, node: string): Promise<boolean>;
+  /** Runs the doctor checks (docs/reference/commands.md `doctor`). */
+  diagnosticsDoctor(): Promise<DoctorReport>;
   ledgerTransfer(request: ModuleTransfer): Promise<Result<TransferReceipt, ModuleTransferFailure>>;
   ledgerReverse(request: ModuleReversal): Promise<Result<TransferReceipt, TransferFailure>>;
   ledgerOpenAccount(owner: string, kind: string): Promise<Result<LedgerAccount, string>>;
@@ -197,6 +200,7 @@ export const KERNEL_SERVER_EXPORTS = [
   'rpcStartTimedAction',
   'rpcCompleteTimedAction',
   'permHas',
+  'diagnosticsDoctor',
   'ledgerTransfer',
   'ledgerReverse',
   'ledgerOpenAccount',

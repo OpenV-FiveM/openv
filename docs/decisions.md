@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-11
 
+- **Control Plane, first slice:** `openv-control-plane` (in `[core]`, SDK-only like a module) opens with Sandbox's
+  `admin_menu` bind (Home). Its look follows the owner's admin mockup (left nav, table, detail panel). Sections show
+  only to holders of their node and every section call is re-checked on the server; the first section is Doctor
+  (`system.diagnostics.doctor.read`, low). Module views are built: a resource sets `views: true`, its `ui/views.tsx`
+  is compiled into `openv-ui`'s page, and it opens them with `Ui.open`. The mockup's player actions (spectate,
+  bring, ban…) belong to the Phase 4 staff panel.
+
 - **Focus taken back (owner report: no cursor on the character screen):** focus set while the loading screen was
   still up was dropped when it shut down. While a view wants the cursor, `openv-ui` now checks `IsNuiFocused` every
   250 ms and re-applies focus if something outside dropped it.

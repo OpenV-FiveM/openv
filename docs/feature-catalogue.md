@@ -98,10 +98,10 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | Action prompts | Sandbox: show/hide by id with the key name from the keybinds registry, all hidden on logout | `openv-ui` + SDK | In progress |
 | Info overlay | Sandbox: title and description panel, show/close | `openv-ui` + SDK | In progress |
 | Character select, create, spawn screens | over the Phase 2 character service: list, create (names, date of birth, gender, rules from `characters.rules`), delete, play, spawn picker from `characters.spawnPoints`, AFK warning; the 3D selection scene waits on appearance (Phase 4) | `openv-ui` | In progress |
-| Control Plane shell | sections hidden unless the viewer holds their node; server re-checks every request | `openv-control-plane` | Planned |
+| Control Plane shell | sections hidden unless the viewer holds their node; server re-checks every request | `openv-control-plane` | In progress |
 | Config editor | every registered namespace: forms generated from the schema, Draft → Validate → Diff → Publish → Rollback, change sets, history | `openv-control-plane` | Planned |
 | 3D builders | translate/rotate gizmos, polygon and box/sphere zones, points with heading, snap to ground, published vs draft ghosts, cursor/fly toggle with key hints; zones live for all players on publish | `openv-control-plane` | Planned |
-| Overview, players and sessions, roles and overrides, taxes, ledger explorer | the console's `doctor`, `sessions`, `role`/`perm`, tax rules and `ledger` as screens | `openv-control-plane` | Planned |
+| Overview, players and sessions, roles and overrides, taxes, ledger explorer | the console's `doctor`, `sessions`, `role`/`perm`, tax rules and `ledger` as screens | `openv-control-plane` | In progress |
 | Live monitor and correlation search | `security_telemetry` live, all four streams by `correlationId` | `openv-control-plane` | Planned |
 | Owner guides for the Control Plane | `docs/guides/owners/` | docs | Planned |
 | Realtime sidecar (live UI pushes, web side, Discord bot) | optional; design written and signed off before any code | separate service | Planned |

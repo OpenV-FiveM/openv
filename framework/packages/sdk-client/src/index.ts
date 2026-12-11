@@ -14,7 +14,7 @@ import type {
 import type { z } from 'zod/mini';
 import { core } from './core.ts';
 
-export { Ui } from './ui.ts';
+export { Ui, type UiView, type UiViewHandlers } from './ui.ts';
 export { UiMenu, type MenuHandlers, type MenuPatch } from './menu.ts';
 
 const guard =

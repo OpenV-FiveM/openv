@@ -176,8 +176,9 @@ Generated manifest rules:
 - `client_script 'dist/client.js'` / `server_script 'dist/server.js'` and `node_version '22'` when the side exists.
 - `dependencies` from config: start order comes from dependencies, never from polling or ready handshakes.
 - `migrations/NNNN_name.sql` files are copied with a generated `migrations/index.json` (§6.3).
-- **No `ui_page` today.** `ResourceConfig` has no `ui` option and the build refuses one; it will be added for
-  `openv-ui` only, in Phase 3. `loadscreen` (for `openv-loadscreen`) and stream folders (`stream/` for Legacy,
+- **`ui_page`** only for `openv-ui` (`ui: true`; any other resource setting `ui` fails the build). A resource with
+  `views: true` contributes `ui/views.tsx` to `openv-ui`'s page through the build-time registry
+  (`virtual:openv-views`, with `@openv/ui-kit` aliased to `openv-ui`'s kit). `loadscreen` (for `openv-loadscreen`) and stream folders (`stream/` for Legacy,
   `stream_enhanced/` for Enhanced, selected per recipe) arrive in Phase 4.
 
 ### `check-invariants` (part of `pnpm check`)

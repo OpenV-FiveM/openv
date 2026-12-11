@@ -51,6 +51,7 @@ Pattern: Framework-V `fv-core/src/server/api/install.ts` and `packages/core-serv
 | RPC | `Rpc.register(def, handler)`, `Rpc.on(def, handler)`, `Rpc.call(def, source, input)`, `Rpc.emit(def, source, payload)` | `rpcRegister`, `rpcOn`, `rpcCall`, `rpcEmit` |
 | Timed actions | `ctx.startTimedAction(key, ms)`, `ctx.completeTimedAction(key)` inside a handler | `rpcStartTimedAction`, `rpcCompleteTimedAction` |
 | Permissions | `Permissions.has(source, node)` | `permHas` |
+| Diagnostics | `Diagnostics.doctor()` → the doctor report (as the `doctor` command) | `diagnosticsDoctor` |
 | Ledger | `Ledger.transfer(request)`, `Ledger.reverse(request)`, `Ledger.openAccount(owner, kind)`, `Ledger.accounts(owner)` | `ledgerTransfer`, `ledgerReverse`, `ledgerOpenAccount`, `ledgerAccounts` |
 | Config | `Config.register(def, onChange)` (a namespace this module declares), `Config.published(namespace)` | `configRegister`, `configPublished` |
 | Zones | `Zones.ofPlayer(source)`, `Zones.contains(source, id)`, `Zones.at(point, bucket)` | `zonesOfPlayer`, `zonesContain`, `zonesAt` |
@@ -107,7 +108,7 @@ Rules the kernel enforces on module calls:
 | State | `State.player(key)`, `State.global(key)` (read only: only the server writes) | none (FXServer state bags) |
 | Characters | `Characters.local()`: `{ id, stateId, firstName, lastName }` of the character in play, or `null` | none (player state `characters:active`) |
 | Keybinds | `Keybinds.add(def, down, up)`, `Keybinds.on(def, edge, handler)`, `Keybinds.disable(ids)`, `Keybinds.enable()`, `Keybinds.keyOf(def)` | `keybindAdd`, `keybindOn`, `keybindsDisable`, `keybindsEnable`, `keybindKey` ([Keybinds](/reference/keybinds/)) |
-| UI | `Ui.notify(options)`, `Ui.notifyRemove(id)`, `Ui.notifyClear()`, `Ui.confirm(options)` → `Promise<boolean>`, `Ui.actionShow(id, message)`, `Ui.actionHide(id)`, `Ui.actionHideAll()`, `Ui.infoShow(title, description?)`, `Ui.infoClose()`, `Ui.infoIsOpen()`, `Ui.input(options)` → answers or `null`, `Ui.listMenu(menus)` → value or `null`, `Ui.menu(id, label, handlers?, { canLoseFocus? })` → `UiMenu` (items, `update`, `remove`, `show`, `close`), `Ui.menuIsOpen()`, `Ui.progress(options, callbacks?)`, `Ui.progressCancel(force?)`, `Ui.progressFail()`, `Ui.progressFinish()`, `Ui.progressCurrent()`, `Ui.reset()` ([UI](/reference/ui/)) | none: `openv-ui`'s exports (`uiHello`, `notify`, `notifyRemove`, `notifyClear`, `confirm`, `actionShow`, `actionHide`, `actionHideAll`, `infoShow`, `infoClose`, `infoIsOpen`, `input`, `listMenu`, `menuShow`, `menuUpdate`, `menuRemove`, `menuClose`, `menuIsOpen`, `progress`, `progressCancel`, `progressFail`, `progressFinish`, `progressCurrent`, `reset`) |
+| UI | `Ui.open(view, props?, { onRequest?, onClose? })` → `UiView` (`push`, `close`) for a view this resource owns ([Module views](/reference/ui/#module-views)), `Ui.notify(options)`, `Ui.notifyRemove(id)`, `Ui.notifyClear()`, `Ui.confirm(options)` → `Promise<boolean>`, `Ui.actionShow(id, message)`, `Ui.actionHide(id)`, `Ui.actionHideAll()`, `Ui.infoShow(title, description?)`, `Ui.infoClose()`, `Ui.infoIsOpen()`, `Ui.input(options)` → answers or `null`, `Ui.listMenu(menus)` → value or `null`, `Ui.menu(id, label, handlers?, { canLoseFocus? })` → `UiMenu` (items, `update`, `remove`, `show`, `close`), `Ui.menuIsOpen()`, `Ui.progress(options, callbacks?)`, `Ui.progressCancel(force?)`, `Ui.progressFail()`, `Ui.progressFinish()`, `Ui.progressCurrent()`, `Ui.reset()` ([UI](/reference/ui/)) | none: `openv-ui`'s exports (`uiHello`, `notify`, `notifyRemove`, `notifyClear`, `confirm`, `actionShow`, `actionHide`, `actionHideAll`, `infoShow`, `infoClose`, `infoIsOpen`, `input`, `listMenu`, `menuShow`, `menuUpdate`, `menuRemove`, `menuClose`, `menuIsOpen`, `progress`, `progressCancel`, `progressFail`, `progressFinish`, `progressCurrent`, `reset`, `viewOpen`, `viewPush`, `viewClose`) |
 
 ## Database
 
@@ -141,7 +142,9 @@ if (!rows.ok) return; // rows.reason: a ModuleDbFailure
 ## Module rules
 
 - A module imports `@openv/sdk-server` / `@openv/sdk-client`, `@openv/contracts` and `@openv/shared` only.
-  `pnpm check` fails on any import that reaches into another resource (`invariants: module-imports`).
+  `pnpm check` fails on any import that reaches into another resource (`invariants: module-imports`). Module view
+  code (`ui/`) may also import `react`, `lucide-react` and `@openv/ui-kit`. `openv-control-plane` follows the same
+  rules although it sits in `[core]`.
 - A module's names (RPCs, events, permission nodes, telemetry events, config namespaces) are added to
   `@openv/contracts` in the same change, and documented like the kernel's. Permission nodes go in a
   `<MODULE>_PERMISSIONS` group listed in `ALL_PERMISSIONS`, config namespaces in `MODULE_CONFIG_NAMESPACES`

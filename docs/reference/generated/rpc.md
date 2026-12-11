@@ -142,6 +142,40 @@ output: {
 }
 ```
 
+## `controlPlane:doctor`
+
+- Rate limit (per session, when a client calls): 1/s, burst 2
+- Permission: `system.diagnostics.doctor.read`
+
+```ts
+input: null
+
+output: {
+  generatedAt: number;
+  status: "PASS" | "WARN" | "FAIL";
+  checks: {
+    id: string;
+    area: string;
+    status: "PASS" | "WARN" | "FAIL";
+    message: string;
+    fix?: string;
+  }[];
+}
+```
+
+## `controlPlane:sections`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+
+```ts
+input: null
+
+output: {
+  sections: "doctor"[];
+  viewer: string;
+}
+```
+
 ## `example:greet`
 
 - Rate limit (per session, when a client calls): 10/s, burst 10 (default)

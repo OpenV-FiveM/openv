@@ -127,7 +127,13 @@ local: () => ActiveCharacter | null
 
 ## `Ui`
 
-The page, through openv-ui (docs/reference/ui.md). Views this resource opens close when it stops. Without openv-ui running, `notify` returns false and `confirm` resolves false.
+### `Ui.open`
+
+Opens a view this resource owns: declared in contracts with `defineView` (owner = this resource) and rendered from its `ui/views.tsx` (`views: true`). Null if openv-ui isn't running or refuses it.
+
+```ts
+open: (def: ViewDefinition, props?: unknown, handlers?: UiViewHandlers) => UiView | null
+```
 
 ### `Ui.notify`
 
@@ -271,6 +277,30 @@ Closes every view and notification and releases the cursor (Sandbox's UI reset).
 
 ```ts
 reset: () => void
+```
+
+## `UiView`
+
+A module view this resource opened with `Ui.open`.
+
+```ts
+interface UiView {
+    key: number;
+    /** Sends a message the view hears through `onMessage`. */
+    push(type: string, payload?: unknown): boolean;
+    close(): void;
+}
+```
+
+## `UiViewHandlers`
+
+```ts
+interface UiViewHandlers {
+    /** Answers the view's `request(name, payload)`; it is player input, so ask the server for anything that matters. */
+    onRequest?: (name: string, payload: unknown) => unknown;
+    /** Runs once when the view closes (Escape, `close()`, logout, either resource stopping). */
+    onClose?: () => void;
+}
 ```
 
 ## `MenuHandlers`

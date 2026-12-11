@@ -16,6 +16,11 @@ export interface ResourceConfig {
   files?: string[];
   /** openv-ui only: build `ui/` (index.html + React) with Vite and serve it as the `ui_page`. */
   ui?: boolean;
+  /**
+   * This resource's views (`ui/views.tsx`, exporting `views` by view id) are compiled into openv-ui's page
+   * (docs/03 §A.2). Rebuild openv-ui after changing them.
+   */
+  views?: boolean;
   /** Node version requested from FXServer for the server bundle. */
   nodeVersion?: '22';
 }
