@@ -14,6 +14,10 @@ None.
 
 ## 2026-12-11
 
+- **Pause menu reference (owner):** "we should 100% use that as a full reference when we come to making OpenV's".
+  cortex-pause is the full reference for OpenV's pause menu: pages, layout, flows, features, settings and look followed
+  closely (README, screenshots, its readable config and locales). Its files are never pasted in (EULA: no
+  redistribution); OpenV writes its own to match.
 - **Phase 4 inventory, characters/appearance and HUD (owner):** "Rest seems good". Approved: appearance follows
   `sandbox-ped` (not the paid `sn_appearance`); clothing menus without photos first, an in-game photo tool later;
   mugshots stored as image files; country of origin (optional) and the MOTD/changelog splash as a config record;

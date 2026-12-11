@@ -58,9 +58,10 @@ Plan values as on [Chat](/inventory/phase-4/chat/).
 
 ## Pause menu (OpenV's own, from cortex-pause's ideas)
 
-The owner asked for OpenV's own version of [cortex-pause](https://github.com/IEver3st/cortex-pause) (owner,
-2026-12-11). Ideas only, taken from its README (v1.4.0): its EULA forbids redistributing it, so no code, markup or
-assets are used. Drawn by `openv-ui` in the moodboard style; every value shown comes from the server.
+[cortex-pause](https://github.com/IEver3st/cortex-pause) is the **full reference** for OpenV's pause menu (owner,
+2026-12-11): its pages, layout, flows, features, settings and look are followed closely, from its README (v1.4.0),
+screenshots and readable config and locale files. Its EULA forbids redistributing any part of it, so OpenV writes its
+own code, markup, text and assets to match; nothing is pasted in. Drawn by `openv-ui` in the moodboard style; every value shown comes from the server.
 
 | Idea (cortex-pause) | OpenV | Plan |
 | :--- | :--- | :--- |
