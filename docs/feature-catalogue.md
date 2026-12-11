@@ -75,14 +75,36 @@ starter items (inventory, Phase 4), jail and ICU spawns (Phase 5), reputation (l
 
 ## Phase 3: UI and Control Plane
 
-| System | Resource | Status |
-| :--- | :--- | :--- |
-| Component kit, focus stack, notifications, progress, dialogs, menus | `openv-ui` | Planned |
-| HUD primitives | `openv-ui` | Planned |
-| Character select and spawn screens | `openv-ui` | Planned |
-| Draft → Publish editor, 3D gizmos, zone and point builders, rollback | `openv-control-plane` | Planned |
-| Live monitor and correlation search | `openv-control-plane` | Planned |
-| Realtime sidecar (live UI pushes, web side, Discord bot) | separate service | Planned |
+Inventoried 2026-12-11 from `docs/03-control-plane-and-ui.md`, `docs/05-roadmap.md`, Sandbox's `sandbox-hud`,
+`sandbox-menu` and `sandbox-characters` (through Framework-V's `docs/sandbox/sandbox-hud.md` and
+`sandbox-characters.md`) and the layout of Framework-V's `fv-ui`. Screens for systems of later phases (vehicle HUD,
+status bars, interaction menu, targeting, death screen, …) come with those systems.
+
+| System | Notes | Resource | Status |
+| :--- | :--- | :--- | :--- |
+| NUI host | the only `ui_page`, one document and bundle; Chromium version recorded in the API ledger; build fails if any other resource declares `ui_page` or calls the focus natives | `openv-ui` | Planned |
+| Page bridge | typed push/request maps between client and page, every request answers, pushes queued until the page is ready | `openv-ui` | Planned |
+| View registry | views declared in contracts (owner, focus, keep game input, layer), opened and closed through the client SDK (`Ui.open`, `Ui.close`) | `openv-ui` + SDK | Planned |
+| Focus stack | one place calls the focus natives; game input kept only if every focusing view asks; Escape closes the top closable view | `openv-ui` | Planned |
+| Cleanup | a stopping resource's views close; `openv-ui` stopping releases focus first; logout closes all non-system views; a reset (Sandbox `/uir`) closes everything | `openv-ui` | Planned |
+| Design tokens and component kit | one token file (colour, radius, spacing, type scale), buttons, inputs, lists, sheets; CEF-safe rules (no `backdrop-filter`), rem scale from the game resolution, reduced motion, bundled fonts with licences | `openv-ui` | Planned |
+| Dev preview | the page in a browser with mock data, over a `design/ui-backdrops/` image loaded from the owner's disk (never bundled) | `openv-ui` | Planned |
+| Notifications | Sandbox: success, warn, error, info, standard, custom (icon, style), duration (2.5 s default), persistent by id with remove, clear all; client and server | `openv-ui` + SDK | Planned |
+| Progress | Sandbox: label, duration, cancelable (on the cancel key release), not while dead, disarm, control disables, animation or scenario, props; start and tick callbacks; fail, cancel, finish; server-started progress checked against the server's clock | `openv-ui` + SDK | Planned |
+| Confirm dialog | Sandbox: title, description, yes/no labels, with sounds | `openv-ui` + SDK | Planned |
+| Input dialog | Sandbox: text, number, multiline, select fields (in-page select, never native) | `openv-ui` + SDK | Planned |
+| List menu | Sandbox: items with submenus, back and close | `openv-ui` + SDK | Planned |
+| Settings menu | Sandbox `sandbox-menu`: button, advanced button, slider, ticker, checkbox, colour picker, colour list, input, number, select, text, submenu; live item updates | `openv-ui` + SDK | Planned |
+| Action prompts | Sandbox: show/hide by id with the key name from the keybinds registry, all hidden on logout | `openv-ui` + SDK | Planned |
+| Info overlay | Sandbox: title and description panel, show/close | `openv-ui` + SDK | Planned |
+| Character select, create, spawn screens | over the Phase 2 character service: list, create (names, date of birth, gender, rules from `characters.rules`), delete, play, spawn picker from `characters.spawnPoints`, AFK warning; the 3D selection scene waits on appearance (Phase 4) | `openv-ui` | Planned |
+| Control Plane shell | sections hidden unless the viewer holds their node; server re-checks every request | `openv-control-plane` | Planned |
+| Config editor | every registered namespace: forms generated from the schema, Draft → Validate → Diff → Publish → Rollback, change sets, history | `openv-control-plane` | Planned |
+| 3D builders | translate/rotate gizmos, polygon and box/sphere zones, points with heading, snap to ground, published vs draft ghosts, cursor/fly toggle with key hints; zones live for all players on publish | `openv-control-plane` | Planned |
+| Overview, players and sessions, roles and overrides, taxes, ledger explorer | the console's `doctor`, `sessions`, `role`/`perm`, tax rules and `ledger` as screens | `openv-control-plane` | Planned |
+| Live monitor and correlation search | `security_telemetry` live, all four streams by `correlationId` | `openv-control-plane` | Planned |
+| Owner guides for the Control Plane | `docs/guides/owners/` | docs | Planned |
+| Realtime sidecar (live UI pushes, web side, Discord bot) | optional; design written and signed off before any code | separate service | Planned |
 
 ## Phase 4: Playable base
 

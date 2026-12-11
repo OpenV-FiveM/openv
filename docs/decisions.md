@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-11
 
+- **Phase 3 inventory:** the catalogue's Phase 3 rows are split into detailed systems from `docs/03` and Sandbox's
+  `sandbox-hud`, `sandbox-menu` and `sandbox-characters` behaviour (notification types and defaults, progress options and
+  cancel rules, confirm/input/list/settings menus, action prompts, info overlay, character screens). Screens for later
+  systems come with those systems.
+
 - **Phase 2 signed off, Phase 3 unlocked (owner):** asked to confirm Phase 2 complete and Phase 3 unlocked, the owner
   answered "im sure its fine, Carry on with the next step". All four Phase 2 exit criteria were ticked; every Phase 2
   catalogue row is Done (Jobs' Sandbox parity that waits on later systems stays in `sandbox-parity.md`). Phase 3
