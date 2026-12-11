@@ -405,3 +405,33 @@ Runs every statement in one transaction; `requireRow` rolls everything back when
 ```ts
 transaction: (statements: SqlStatement[], correlationId?: string) => Outcome<SqlStatementResult[]>
 ```
+
+## `Ui`
+
+One player's page, through openv-ui's client (docs/reference/ui.md). Payloads are checked against the contracts.
+
+### `Ui.notify`
+
+```ts
+notify: (source: number, options: NotifyOptions) => Result<true, RegisterFailure | 'no_session'>
+```
+
+### `Ui.notifyRemove`
+
+```ts
+notifyRemove: (source: number, id: string) => Result<true, RegisterFailure | 'no_session'>
+```
+
+### `Ui.notifyClear`
+
+```ts
+notifyClear: (source: number) => Result<true, RegisterFailure | 'no_session'>
+```
+
+### `Ui.confirm`
+
+The player's answer; a failure when they can't be asked (offline, no openv-ui, timeout after 2 minutes).
+
+```ts
+confirm(source: number, options: ConfirmOptions): Promise<Result<boolean, RpcFailure>>
+```

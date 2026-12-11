@@ -146,3 +146,36 @@ payload: {
   } | null;
 }
 ```
+
+## `ui:notify`
+
+- Rate limit (per session, when a client calls): 20/s, burst 20 (default)
+
+```ts
+payload: {
+  type: "success" | "warn" | "error" | "info" | "standard";
+  message: string;
+  title?: string;
+  duration?: number;
+  id?: string;
+  icon?: "bank" | "cash" | "check" | "alert" | "info" | "x" | "drop" | "food" | "heart" | "shield" | "car" | "phone" | "key" | "clock" | "briefcase";
+}
+```
+
+## `ui:notifyClear`
+
+- Rate limit (per session, when a client calls): 20/s, burst 20 (default)
+
+```ts
+payload: null
+```
+
+## `ui:notifyRemove`
+
+- Rate limit (per session, when a client calls): 20/s, burst 20 (default)
+
+```ts
+payload: {
+  id: string;
+}
+```

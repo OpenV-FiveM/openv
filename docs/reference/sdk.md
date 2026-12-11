@@ -62,6 +62,7 @@ Pattern: Framework-V `fv-core/src/server/api/install.ts` and `packages/core-serv
 | Logs | `createLogger(scope)` | `logWrite` |
 | Characters | `Characters.get(source)`, `Characters.sourceOf(stateId)`, `Characters.online()`, `Characters.find(stateId)` (online or offline) | `charactersGet`, `charactersSourceOf`, `charactersOnline`, `charactersFind` |
 | Database | `Db.migrate()`, `Db.query(sql, params)`, `Db.single`, `Db.scalar`, `Db.insert`, `Db.update`, `Db.transaction(statements)` ([Database](#database)) | `dbMigrate`, `dbQuery`, `dbSingle`, `dbScalar`, `dbInsert`, `dbUpdate`, `dbTransaction` |
+| UI | `Ui.notify(source, options)`, `Ui.notifyRemove(source, id)`, `Ui.notifyClear(source)`, `Ui.confirm(source, options)` → `Result<boolean>` ([UI](/reference/ui/)) | `rpcEmit`, `rpcCall` (events `ui:notify*`, RPC `ui:confirm`) |
 
 Rules the kernel enforces on module calls:
 
@@ -106,6 +107,7 @@ Rules the kernel enforces on module calls:
 | State | `State.player(key)`, `State.global(key)` (read only: only the server writes) | none (FXServer state bags) |
 | Characters | `Characters.local()`: `{ id, stateId, firstName, lastName }` of the character in play, or `null` | none (player state `characters:active`) |
 | Keybinds | `Keybinds.add(def, down, up)`, `Keybinds.on(def, edge, handler)`, `Keybinds.disable(ids)`, `Keybinds.enable()`, `Keybinds.keyOf(def)` | `keybindAdd`, `keybindOn`, `keybindsDisable`, `keybindsEnable`, `keybindKey` ([Keybinds](/reference/keybinds/)) |
+| UI | `Ui.notify(options)`, `Ui.notifyRemove(id)`, `Ui.notifyClear()`, `Ui.confirm(options)` → `Promise<boolean>`, `Ui.reset()` ([UI](/reference/ui/)) | none: `openv-ui`'s exports (`uiHello`, `notify`, `notifyRemove`, `notifyClear`, `confirm`, `reset`) |
 
 ## Database
 

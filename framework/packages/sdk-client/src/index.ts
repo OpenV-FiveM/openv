@@ -14,6 +14,8 @@ import type {
 import type { z } from 'zod/mini';
 import { core } from './core.ts';
 
+export { Ui } from './ui.ts';
+
 const guard =
   <T>(name: string, run: (input: never) => T | Promise<T>) =>
   async (input: unknown): Promise<HandlerOutcome> => {

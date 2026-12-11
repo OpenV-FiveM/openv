@@ -332,8 +332,12 @@ Each report carries the `correlationId` of the call; `events <correlationId>` sh
 example [note]                            F8: calls example:greet through @openv/sdk-client
 example keys                              F8: the example keybinds and their current keys
 example me                                F8: the character in play (Characters.local())
+example notify [type] [text]              F8: a notification through Ui.notify (types: success warn error info standard)
+example persist [off]                     F8: a persistent notification, or remove it
+example confirm                           F8: a confirm dialog through Ui.confirm; prints the answer
 example pay <from> <to> <amount>          console: a ledger transfer through @openv/sdk-server
 example room <server id>                  console: moves a player into the module's auto-release bucket
+example ask <server id>                   console: asks the player with Ui.confirm (server SDK), then notifies them
 example tick                              console: pauses or resumes a once-a-minute cron job (Scheduler)
 example greeters                          console: the top greeters (module DB)
 example greeting                          console: the published example.settings greeting

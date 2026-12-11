@@ -32,6 +32,18 @@ describe('renderManifest', () => {
     );
   });
 
+  it('serves the page for the ui host', () => {
+    const out = renderManifest({
+      name: 'openv-ui',
+      config: { ui: true },
+      hasClient: true,
+      hasServer: false,
+      files: [],
+    });
+    expect(out).toContain("ui_page 'dist/ui/index.html'");
+    expect(out).toContain("files {\n  'dist/ui/**/*',\n}");
+  });
+
   it('never emits ui_page or loadscreen', () => {
     const out = renderManifest({
       name: 'openv-x',

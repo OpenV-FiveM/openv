@@ -84,6 +84,18 @@ no slicing, no extracting assets, colours sampled only as inspiration for our ow
 is ever bundled or shipped. Third-party UIs (including WHIP's `/whip` panel and `ox_inventory`'s GPL web UI) are
 never a source of markup or CSS.
 
+### A.7 Visual language
+
+Drawn from the owner's moodboard (mood only, §A.6) and written down as OpenV's own tokens in
+`openv-ui/ui/src/tokens.css` ([UI Reference](/reference/ui/#design-tokens)):
+
+- **Surfaces:** flat near-black panels, square corners, hairline borders; translucency from `rgba()` only.
+- **Type:** condensed italic uppercase titles (Barlow Condensed) over a plain sans body (Inter).
+- **Colour:** one teal accent for primary actions and success; amber warns; coral is danger; a selected item turns
+  light with dark text.
+- **Prompts:** light key caps followed by the action (`ENTER  CHOOSE`).
+- **Stack:** React 19 and Vite (owner, 2026-12-11), as Framework-V's `fv-ui`.
+
 ---
 
 ## Part B — `openv-control-plane`

@@ -17,6 +17,9 @@ export interface Resource {
 }
 
 export const GROUPS = ['core', 'ui', 'modules', 'dev'] as const;
+
+/** The single NUI host (AGENTS.md §3.3). */
+export const UI_HOST = 'openv-ui';
 export const RESOURCE_NAME = /^openv-[a-z0-9-]+$/;
 
 export async function discoverResources(filter: string[] = []): Promise<Resource[]> {
@@ -58,8 +61,10 @@ async function loadResource(name: string, group: string, dir: string, configFile
   const mod = (await import(pathToFileURL(configFile).href)) as { default?: ResourceConfig };
   if (!mod.default) throw new Error(`${configFile} must default-export defineResource({...})`);
   const config = mod.default;
-  if ('ui' in config)
-    throw new Error(`${name}: the 'ui' option does not exist; only openv-ui may host NUI (Phase 3)`);
+  if ('ui' in config && name !== UI_HOST)
+    throw new Error(
+      `${name}: only ${UI_HOST} may set 'ui'; other resources open views through the client SDK`,
+    );
 
   const clientEntry = path.join(dir, 'src', 'client', 'index.ts');
   const serverEntry = path.join(dir, 'src', 'server', 'index.ts');

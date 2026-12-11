@@ -124,3 +124,43 @@ The character this player is playing (from the kernel's player state), or null w
 ```ts
 local: () => ActiveCharacter | null
 ```
+
+## `Ui`
+
+The page, through openv-ui (docs/reference/ui.md). Views this resource opens close when it stops. Without openv-ui running, `notify` returns false and `confirm` resolves false.
+
+### `Ui.notify`
+
+Sandbox's notifications; with an `id` it stays until `notifyRemove(id)`.
+
+```ts
+notify: (options: NotifyOptions) => boolean
+```
+
+### `Ui.notifyRemove`
+
+```ts
+notifyRemove: (id: string) => void
+```
+
+### `Ui.notifyClear`
+
+```ts
+notifyClear: () => void
+```
+
+### `Ui.confirm`
+
+True only when the player accepts; false when they decline or close it.
+
+```ts
+confirm: (options: ConfirmOptions) => Promise<boolean>
+```
+
+### `Ui.reset`
+
+Closes every view and notification and releases the cursor (Sandbox's UI reset).
+
+```ts
+reset: () => void
+```

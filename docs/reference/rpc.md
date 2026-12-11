@@ -72,9 +72,12 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `example:greet` | client → server | `openv-example`: answers the caller's principal, the zones the server sees them in and a greeting count ([SDK](/reference/sdk/)) |
 | `spatial:zones` | client → server | one page (100) of enabled zones; 20/s, burst 40 ([Zones](/reference/spatial/)) |
 | `spatial:zoneChanged` (event) | server → client | one zone published, changed or removed (`zone: null`) |
+| `ui:notify` (event) | server → client | `openv-ui`: show a notification ([UI](/reference/ui/)) |
+| `ui:notifyRemove` (event) | server → client | `openv-ui`: remove a persistent notification by `id` |
+| `ui:notifyClear` (event) | server → client | `openv-ui`: remove every notification |
+| `ui:confirm` | server → client | `openv-ui`: ask the player; answers `{ accepted }` (false when declined or closed); times out after 2 minutes |
 | `kernel:clientError` (event) | client → server | a player's script error, logged at `error` (Discord `error` channel in production); 5 per minute, burst 5 |
 
 ## Not built yet
 
 - Escalation for repeat offenders (warn, then kick) needs config records.
-- Other resources register handlers through the SDK in Phase 2.

@@ -82,16 +82,16 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 
 | System | Notes | Resource | Status |
 | :--- | :--- | :--- | :--- |
-| NUI host | the only `ui_page`, one document and bundle; Chromium version recorded in the API ledger; build fails if any other resource declares `ui_page` or calls the focus natives | `openv-ui` | Planned |
-| Page bridge | typed push/request maps between client and page, every request answers, pushes queued until the page is ready | `openv-ui` | Planned |
-| View registry | views declared in contracts (owner, focus, keep game input, layer), opened and closed through the client SDK (`Ui.open`, `Ui.close`) | `openv-ui` + SDK | Planned |
-| Focus stack | one place calls the focus natives; game input kept only if every focusing view asks; Escape closes the top closable view | `openv-ui` | Planned |
-| Cleanup | a stopping resource's views close; `openv-ui` stopping releases focus first; logout closes all non-system views; a reset (Sandbox `/uir`) closes everything | `openv-ui` | Planned |
-| Design tokens and component kit | one token file (colour, radius, spacing, type scale), buttons, inputs, lists, sheets; CEF-safe rules (no `backdrop-filter`), rem scale from the game resolution, reduced motion, bundled fonts with licences | `openv-ui` | Planned |
-| Dev preview | the page in a browser with mock data, over a `design/ui-backdrops/` image loaded from the owner's disk (never bundled) | `openv-ui` | Planned |
-| Notifications | Sandbox: success, warn, error, info, standard, custom (icon, style), duration (2.5 s default), persistent by id with remove, clear all; client and server | `openv-ui` + SDK | Planned |
+| NUI host | the only `ui_page`, one document and bundle; Chromium version recorded in the API ledger; build fails if any other resource declares `ui_page` or calls the focus natives | `openv-ui` | In progress |
+| Page bridge | typed push/request maps between client and page, every request answers, pushes queued until the page is ready | `openv-ui` | In progress |
+| View registry | views declared in contracts (owner, focus, keep game input, layer), opened and closed through the client SDK (`Ui.open`, `Ui.close`) | `openv-ui` + SDK | In progress |
+| Focus stack | one place calls the focus natives; game input kept only if every focusing view asks; Escape closes the top closable view | `openv-ui` | In progress |
+| Cleanup | a stopping resource's views close; `openv-ui` stopping releases focus first; logout closes all non-system views; a reset (Sandbox `/uir`) closes everything | `openv-ui` | In progress |
+| Design tokens and component kit | one token file (colour, radius, spacing, type scale), buttons, inputs, lists, sheets; CEF-safe rules (no `backdrop-filter`), rem scale from the game resolution, reduced motion, bundled fonts with licences | `openv-ui` | In progress |
+| Dev preview | the page in a browser with mock data, over a `design/ui-backdrops/` image loaded from the owner's disk (never bundled) | `openv-ui` | In progress |
+| Notifications | Sandbox: success, warn, error, info, standard, custom (icon, style), duration (2.5 s default), persistent by id with remove, clear all; client and server | `openv-ui` + SDK | In progress |
 | Progress | Sandbox: label, duration, cancelable (on the cancel key release), not while dead, disarm, control disables, animation or scenario, props; start and tick callbacks; fail, cancel, finish; server-started progress checked against the server's clock | `openv-ui` + SDK | Planned |
-| Confirm dialog | Sandbox: title, description, yes/no labels, with sounds | `openv-ui` + SDK | Planned |
+| Confirm dialog | Sandbox: title, description, yes/no labels, with sounds | `openv-ui` + SDK | In progress |
 | Input dialog | Sandbox: text, number, multiline, select fields (in-page select, never native) | `openv-ui` + SDK | Planned |
 | List menu | Sandbox: items with submenus, back and close | `openv-ui` + SDK | Planned |
 | Settings menu | Sandbox `sandbox-menu`: button, advanced button, slider, ticker, checkbox, colour picker, colour list, input, number, select, text, submenu; live item updates | `openv-ui` + SDK | Planned |

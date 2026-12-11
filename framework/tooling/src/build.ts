@@ -6,8 +6,9 @@ import { glob } from 'tinyglobby';
 import { log } from './log.ts';
 import { renderManifest } from './manifest.ts';
 import type { Resource } from './resources.ts';
+import { buildUi, watchUi } from './ui.ts';
 
-// Pattern: Framework-V `framework/tooling/src/build.ts` (UI build removed: only openv-ui hosts NUI, Phase 3).
+// Pattern: Framework-V `framework/tooling/src/build.ts` and `ui.ts` (the page build, openv-ui only).
 
 export interface BuildOptions {
   prod: boolean;
@@ -101,7 +102,10 @@ export async function buildResource(resource: Resource, options: BuildOptions): 
   try {
     await rm(resource.outDir, { recursive: true, force: true });
     await mkdir(resource.outDir, { recursive: true });
-    await Promise.all(sides(resource).map((side) => esbuild.build(bundleOptions(resource, side, options))));
+    await Promise.all([
+      ...sides(resource).map((side) => esbuild.build(bundleOptions(resource, side, options))),
+      ...(resource.config.ui ? [buildUi(resource, options.prod)] : []),
+    ]);
     await writeAssets(resource);
     log.success(resource.name, `built in ${Math.round(performance.now() - started)}ms`);
     return true;
@@ -115,6 +119,7 @@ export async function watchResource(resource: Resource, options: BuildOptions): 
   await rm(resource.outDir, { recursive: true, force: true });
   await mkdir(resource.outDir, { recursive: true });
   await writeAssets(resource);
+  if (resource.config.ui) await watchUi(resource);
 
   for (const side of sides(resource)) {
     const ctx = await esbuild.context({

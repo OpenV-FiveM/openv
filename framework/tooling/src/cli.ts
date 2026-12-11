@@ -5,13 +5,15 @@ import { runDocsCheck } from './docs-check.ts';
 import { writeGeneratedReference } from './docs-gen.ts';
 import { runInvariantChecks } from './invariants.ts';
 import { log } from './log.ts';
-import { discoverResources } from './resources.ts';
+import { discoverResources, UI_HOST } from './resources.ts';
 import { scaffoldResource } from './scaffold.ts';
+import { previewUi } from './ui.ts';
 import { installServerDependencies, runServer } from './server.ts';
 
 const USAGE = `Usage (run from framework/):
   pnpm build [resource...] [--prod]   Build all (or the named) resources into ../server-data/resources
   pnpm dev [resource...]              Build, then rebuild on change
+  pnpm ui:dev                         Preview openv-ui in a browser with mock data over a local backdrop
   pnpm new <name> --group core|dev|modules  Create a resource from the template (modules use the SDK)
   pnpm server:deps [--force]          Download oxmysql
   pnpm server                         Start FXServer from server-data (needs FXSERVER_DIR in .env; runs server:deps first if needed)
@@ -55,6 +57,11 @@ async function main(): Promise<number> {
       return new Promise<number>(() => {});
     }
 
+    case 'ui-dev': {
+      const [host] = await discoverResources([UI_HOST]);
+      await previewUi(host!);
+      return new Promise<number>(() => {});
+    }
     case 'new': {
       const [name] = args;
       if (!name) {

@@ -60,7 +60,10 @@ const MODULE_IMPORTS = [
   /^zod\/mini$/,
   /^node:/,
 ];
-const MODULE_ROOT = /^(resources\/\[modules\]\/[^/]+\/)/;
+const MODULE_ROOT = /^(resources\/\[(?:modules|ui)\]\/[^/]+\/)/;
+/** openv-ui's page (React) may also use these. */
+const PAGE_IMPORTS = [/^react(-dom)?(\/|$)/, /^lucide-react$/, /^@fontsource\/[a-z-]+\/[\w-]+\.css$/];
+const PAGE_ROOT = /^resources\/\[ui\]\/openv-ui\/ui\//;
 const CORE_EXPORTS = /\bexports\s*(?:\[\s*['"`]openv-core['"`]\s*\]|\.openv)/g;
 
 /** A module reaches the kernel through the SDK only (docs/reference/sdk.md). */
@@ -73,7 +76,8 @@ function moduleImports(file: RelPath, content: string): Violation[] {
     const spec = m[2]!;
     if (spec === 'vitest' && file.endsWith('.test.ts')) continue;
     const local = spec.startsWith('.') && normalise(dir + spec).startsWith(root);
-    if (!local && !MODULE_IMPORTS.some((allowed) => allowed.test(spec)))
+    const page = PAGE_ROOT.test(file) && PAGE_IMPORTS.some((allowed) => allowed.test(spec));
+    if (!local && !page && !MODULE_IMPORTS.some((allowed) => allowed.test(spec)))
       out.push({
         rule: 'module-imports',
         file,

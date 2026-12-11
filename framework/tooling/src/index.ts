@@ -1,8 +1,7 @@
 /**
  * The shape of `resource.config.ts`. `fxmanifest.lua` is generated from it by `pnpm build` and never hand-edited.
  *
- * There is deliberately no `ui` option: only `openv-ui` may declare a `ui_page` (AGENTS.md §3.3), and it does not
- * exist until Phase 3.
+ * `ui` is accepted only for `openv-ui`, the single NUI host (AGENTS.md §3.3); any other resource fails the build.
  */
 export interface ResourceConfig {
   description?: string;
@@ -15,6 +14,8 @@ export interface ResourceConfig {
   server?: boolean;
   /** Globs (relative to the resource) copied to the output and listed in `files`, so clients can load them. */
   files?: string[];
+  /** openv-ui only: build `ui/` (index.html + React) with Vite and serve it as the `ui_page`. */
+  ui?: boolean;
   /** Node version requested from FXServer for the server bundle. */
   nodeVersion?: '22';
 }

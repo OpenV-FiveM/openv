@@ -10,3 +10,6 @@
 [submodule "framework/resources/[modules]/openv-gov"]
 	path = framework/resources/[modules]/openv-gov
 	url = https://github.com/OpenV-FiveM/openv-gov.git
+[submodule "framework/resources/[ui]/openv-ui"]
+	path = framework/resources/[ui]/openv-ui
+	url = https://github.com/OpenV-FiveM/openv-ui.git

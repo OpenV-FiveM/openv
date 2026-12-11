@@ -309,3 +309,21 @@ output: {
   more: boolean;
 }
 ```
+
+## `ui:confirm`
+
+- Rate limit (per session, when a client calls): 10/s, burst 10 (default)
+- Timeout: 120000 ms
+
+```ts
+input: {
+  title: string;
+  description?: string;
+  accept?: string;
+  deny?: string;
+}
+
+output: {
+  accepted: boolean;
+}
+```

@@ -49,6 +49,8 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | :--- | :--- |
 | `SetNuiFocus`, `SetNuiFocusKeepInput` | `resources/[core]/fv-ui/src/client/nui/services/focus.ts` (**`openv-ui` only**) |
 | `SendNUIMessage`, `RegisterNuiCallback` | `resources/[core]/fv-ui/src/client/nui/services/bridge.ts` (**`openv-ui` only**) |
+| `ui_page` manifest directive with the page's files listed in `files` | `tooling/src/manifest.ts` (Framework-V's generator; OpenV emits it for `openv-ui` only) |
+| NUI page: `window.GetParentResourceName()`, `fetch('https://<resource>/<callback>', { method: 'POST' })` answered by `RegisterNuiCallback`, pushes as `message` events | `resources/[core]/fv-ui/ui/src/lib/nui.ts` |
 | `onNet` | `resources/[core]/fv-core/src/client/events/controllers/net.ts` (**`openv-core` RPC module only**) |
 | `emitNet`, `TriggerLatentServerEvent` | `resources/[core]/fv-core/src/client/events/services/transport.ts` (**`openv-core` RPC module only**) |
 | `RegisterCommand` | `resources/[core]/fv-core/src/client/keybinds/managers/registry.ts` |
@@ -118,4 +120,5 @@ order), and avoid a follow-up read when the write already returns what you need 
 - `RegisterNetEvent`, `TriggerClientEvent`, `TriggerServerEvent` (not needed: the transport uses `onNet` / `emitNet`)
 - Any native for 3D gizmo rendering (Phase 3)
 - Node `fs` writes outside a resource folder under FXServer
-- NUI Chromium version (Phase 3, before relying on newer CSS)
+- NUI Chromium version (Phase 3, before relying on newer CSS): `openv-ui` logs the page's user agent on start
+  (`[openv-ui] page ready: …` in the client log); until it is recorded here the page is built for `es2020`.

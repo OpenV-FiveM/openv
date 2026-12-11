@@ -7,6 +7,7 @@
     "build:prod": "tsx tooling/src/cli.ts build --prod",
     "dev": "tsx tooling/src/cli.ts watch",
     "new": "tsx tooling/src/cli.ts new",
+    "ui:dev": "tsx tooling/src/cli.ts ui-dev",
     "server": "tsx tooling/src/cli.ts server",
     "server:deps": "tsx tooling/src/cli.ts server-deps",
     "typecheck": "pnpm -r --parallel run typecheck",

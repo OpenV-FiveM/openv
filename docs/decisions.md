@@ -14,6 +14,19 @@ None.
 
 ## 2026-12-11
 
+- **UI stack (owner: "whatever you think is best"):** `openv-ui` is React 19 built with Vite, as Framework-V's
+  `fv-ui`; no state library until a screen needs one. Fonts Barlow Condensed and Inter (OFL, `@fontsource`), icons
+  Lucide (ISC), bundled with their licences.
+- **Moodboard is the visual target (owner):** the moodboard (`design/moodboard*`) is used for what the UI should
+  look like. Its language is written down as OpenV's own tokens (docs/03 §A.7): flat near-black square panels,
+  hairlines, condensed italic uppercase titles, one teal accent, amber warn, coral danger, light selected state,
+  light key caps. Look only: nothing traced or shipped.
+- **First Phase 3 slice:** `openv-ui` with the page bridge, views and focus stack, cleanup, tokens, notifications
+  and confirm; SDK `Ui` on both sides; `pnpm ui:dev` preview over `design/ui-backdrops/`. Notifications follow
+  Sandbox (types, 2.5 s default, persistent by id) with an optional title and a named icon; Sandbox's `Custom` style
+  (raw CSS) is not offered, since views never hard-code colours. `InstanceTracker` moved to `@openv/shared` so
+  `openv-ui` tells restarts from stops like the kernel.
+
 - **Phase 3 inventory:** the catalogue's Phase 3 rows are split into detailed systems from `docs/03` and Sandbox's
   `sandbox-hud`, `sandbox-menu` and `sandbox-characters` behaviour (notification types and defaults, progress options and
   cancel rules, confirm/input/list/settings menus, action prompts, info overlay, character screens). Screens for later

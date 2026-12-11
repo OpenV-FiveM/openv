@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@openv/contracts": "workspace:*",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2",
     "zod": "^4.1.12"
   }
 }
