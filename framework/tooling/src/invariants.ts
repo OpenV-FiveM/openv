@@ -282,8 +282,11 @@ export function checkPureTsconfig(file: RelPath, content: string): Violation[] {
 const SCANNED = ['packages/**/*', 'resources/**/*'];
 const IGNORED = ['**/node_modules/**', '**/dist/**'];
 
-/** Moodboard images are other people's work and must never be published: only these files may be tracked. */
-export const MOODBOARD_DIR = 'design/moodboard/';
+/**
+ * Moodboard images are other people's work and must never be published: only these files may be tracked. Covers
+ * every `design/moodboard*` folder (`moodboard/`, `moodboard-new/`, …).
+ */
+export const MOODBOARD_DIR = 'design/moodboard';
 const MOODBOARD_TRACKED = new Set(['design/moodboard/README.md', 'design/moodboard/notes.md']);
 
 export function checkMoodboard(trackedFiles: readonly string[]): Violation[] {
@@ -300,7 +303,7 @@ export function checkMoodboard(trackedFiles: readonly string[]): Violation[] {
 /** Files git tracks or has staged under the moodboard; empty when git is unavailable (e.g. a source tarball). */
 function trackedMoodboardFiles(): string[] {
   try {
-    const out = execFileSync('git', ['ls-files', '--cached', '--', MOODBOARD_DIR], {
+    const out = execFileSync('git', ['ls-files', '--cached', '--', `${MOODBOARD_DIR}*`], {
       cwd: REPO_ROOT,
       encoding: 'utf8',
     });

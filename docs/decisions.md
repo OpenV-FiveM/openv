@@ -14,6 +14,10 @@ None.
 
 ## 2026-12-11
 
+- **More UI reference (owner):** `design/moodboard-new/` holds more reference images for the UI (Phase 3+), same rule
+  as `moodboard/`: look, never copy, never pushed. Every guard (`.gitignore`, the pre-commit hook, the
+  `moodboard-private` invariant) now covers any `design/moodboard*` folder.
+
 - **Sandbox is the main behaviour guide (owner):** the previous server `E:\FiveM\Sandbox-Ox-Componant` is the main
   lookup for how gameplay systems work. Follow its behaviour; never invent an interim variant. What depends on an
   unbuilt system is logged in `docs/sandbox-parity.md` (AGENTS.md §1).

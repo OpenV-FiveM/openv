@@ -122,6 +122,9 @@ describe('moodboard-private', () => {
       checkMoodboard(['design/moodboard/README.md', 'design/moodboard/notes.md', 'docs/index.md']),
     ).toEqual([]);
     expect(checkMoodboard(['design/moodboard/hud.png']).map((v) => v.rule)).toEqual(['moodboard-private']);
+    expect(checkMoodboard(['design/moodboard-new/hud.jpg']).map((v) => v.rule)).toEqual([
+      'moodboard-private',
+    ]);
   });
 });
 
