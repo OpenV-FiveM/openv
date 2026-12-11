@@ -68,6 +68,8 @@ export const KERNEL_CONFIG_NAMESPACES = {
   access: 'access.rules',
   /** One record, `default`: queue priority and timings (docs/reference/access.md#queue). */
   queue: 'access.queue',
+  /** One record per role; the key is the role name (docs/reference/permissions.md#roles). */
+  roles: 'rbac.roles',
 } as const;
 
 /** How the Control Plane names a namespace for staff: a menu group, a plain name and one line on what it holds. */
@@ -78,6 +80,11 @@ export interface ConfigNamespaceInfo {
 }
 
 export const KERNEL_CONFIG_INFO: Record<string, ConfigNamespaceInfo> = {
+  [KERNEL_CONFIG_NAMESPACES.roles]: {
+    group: 'Permissions',
+    label: 'Roles',
+    description: 'What each staff role may do, and which role it builds on.',
+  },
   [KERNEL_CONFIG_NAMESPACES.taxRules]: {
     group: 'Economy',
     label: 'Tax rules',

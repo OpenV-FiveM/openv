@@ -46,6 +46,74 @@ export const TELEMETRY_EVENTS = {
 } as const satisfies Record<string, TelemetryStream>;
 export type TelemetryEventName = keyof typeof TELEMETRY_EVENTS;
 
+/** How staff screens name each stream. */
+export const TELEMETRY_STREAM_LABELS: Record<TelemetryStream, string> = {
+  world_activity: 'In the city',
+  security_telemetry: 'Security',
+  config_audit: 'Settings and permissions',
+  ledger: 'Money',
+};
+
+/** How staff screens name each event (the Players tab's Activity). A new event gets its label in the same change. */
+export const TELEMETRY_EVENT_LABELS: Record<TelemetryEventName, string> = {
+  'ledger:transferred': 'Money moved',
+  'ledger:taxed': 'Tax taken',
+  'ledger:accountOpened': 'Bank account opened',
+  'config:drafted': 'Setting drafted',
+  'config:published': 'Setting published',
+  'config:discarded': 'Setting draft thrown away',
+  'rbac:granted': 'Personal permission given',
+  'rbac:revoked': 'Personal permission removed',
+  'rbac:roleAssigned': 'Given a role',
+  'rbac:roleRemoved': 'Role taken away',
+  'rbac:overrideExpired': 'Personal permission ran out',
+  'command:used': 'Console command used',
+  'diagnostics:bundleCreated': 'Support bundle made',
+  'diagnostics:bugReported': 'Bug reported',
+  'characters:created': 'Character created',
+  'characters:deleted': 'Character deleted',
+  'characters:spawned': 'Spawned into the city',
+  'characters:loggedOut': 'Left the city',
+  'characters:afkKicked': 'Kicked for idling',
+  'example:greeted': 'Example greeting',
+  'routing:playerMoved': 'Moved to another world instance',
+  'routing:bucketReleased': 'World instance closed',
+  'session:started': 'Joined the server',
+  'session:ended': 'Left the server',
+  'rpc:rejected': 'Request refused by the server',
+  'state:reverted': 'Game change undone by the server',
+  'state:refused': 'Game change refused',
+  'access:banned': 'Banned',
+  'access:unbanned': 'Unbanned',
+  'access:refused': 'Refused entry',
+  'ui:progressRejected': 'Finished an action too fast',
+  'jobs:created': 'Job created',
+  'jobs:changed': 'Job changed',
+  'jobs:given': 'Given a job',
+  'jobs:removed': 'Job taken away',
+};
+
+/** One stored event as the Activity tab shows it. */
+export interface ActivityEvent {
+  id: number;
+  stream: TelemetryStream;
+  name: string;
+  correlationId: string;
+  actor: string | null;
+  subject: string | null;
+  /** The event's JSON details, cut to 2 000 characters. */
+  data: string | null;
+  /** Epoch ms (UTC). */
+  at: number;
+}
+
+export interface ActivityQuery {
+  accountId: number;
+  /** Only events older than this id (paging); null for the newest. */
+  before: number | null;
+  stream: TelemetryStream | null;
+}
+
 export interface TelemetryEvent {
   stream: TelemetryStream;
   name: TelemetryEventName;

@@ -1,5 +1,7 @@
 import type {
   AccountAccess,
+  ActivityQuery,
+  AccountCharacter,
   BucketOptions,
   GrantRequest,
   PermissionDecision,
@@ -156,6 +158,8 @@ export const Telemetry = {
   /** The name must be in TELEMETRY_EVENTS; its stream comes from the contract. */
   record: (name: TelemetryEventName, input: ModuleTelemetry = {}): Result<true, TelemetryFailure> =>
     core().telemetryRecord(name, input),
+  /** A player's activity for the Control Plane (openv-control-plane only; needs `system.players.activity.read`). */
+  ofAccount: (source: number, query: ActivityQuery) => core().telemetryOfAccount(source, query),
 };
 
 /** Live sessions (docs/reference/sdk.md); openv-core is the source of truth. */
@@ -172,4 +176,7 @@ export const Characters = {
   online: (): { source: number; character: Character }[] => core().charactersOnline(),
   /** Any live character by state id, online or offline. */
   find: (stateId: number): Promise<Result<Character | null, DbFailure>> => core().charactersFind(stateId),
+  /** Every character on an account, deleted ones included. */
+  ofAccount: (accountId: number): Promise<Result<AccountCharacter[], DbFailure>> =>
+    core().charactersOfAccount(accountId),
 };

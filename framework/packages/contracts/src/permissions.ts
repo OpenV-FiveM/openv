@@ -7,64 +7,83 @@ import type { PermissionDefinition } from './rbac.ts';
 export const KERNEL_PERMISSIONS = {
   rbacGrantsManage: {
     node: 'system.rbac.grants.manage',
-    description: 'Grant and revoke personal permission overrides (only for nodes you hold yourself).',
+    label: 'Give people personal permissions',
+    description:
+      'Give one person an extra permission, or block one, on top of their roles. You can only give what you have yourself.',
     riskTier: 'critical',
   },
   rbacRolesAssign: {
     node: 'system.rbac.roles.assign',
-    description: 'Add people to roles and remove them (only roles whose nodes you hold yourself).',
+    label: 'Add people to roles',
+    description:
+      'Put people in a staff role or take them out. Only roles whose permissions you have yourself.',
+    riskTier: 'critical',
+  },
+  rbacRolesPublish: {
+    node: 'system.rbac.roles.publish',
+    label: 'Edit roles',
+    description:
+      'Create roles and change what each one can do. You can only add permissions you have yourself.',
     riskTier: 'critical',
   },
   ledgerTaxesPublish: {
     node: 'economy.ledger.taxes.publish',
-    description:
-      'Draft, publish, discard and roll back boundary tax rules (economy.taxRules config records).',
+    label: 'Edit tax rules',
+    description: 'Change the taxes taken from payments.',
     riskTier: 'critical',
   },
   spatialZonesPublish: {
     node: 'world.spatial.zones.publish',
-    description: 'Draft, publish, discard and roll back zones (spatial.zones config records).',
+    label: 'Edit zones',
+    description: 'Create and change areas of the map that other systems react to.',
     riskTier: 'critical',
   },
   accessJoin: {
     node: 'players.access.server.join',
-    description: 'Join the server while the whitelist (access.rules) is on.',
+    label: 'Join while the whitelist is on',
+    description: 'Join the server while only whitelisted players may.',
     riskTier: 'low',
   },
   accessRulesPublish: {
     node: 'players.access.rules.publish',
-    description: 'Draft, publish, discard and roll back access rules (access.rules: the whitelist switch).',
+    label: 'Edit whitelist and join queue',
+    description: 'Turn the whitelist on or off and change the join queue.',
     riskTier: 'critical',
   },
   characterRulesPublish: {
     node: 'players.characters.rules.publish',
-    description: 'Draft, publish, discard and roll back character rules (characters.rules config records).',
+    label: 'Edit character rules',
+    description: 'Change how many characters players may have and the rules for making them.',
     riskTier: 'critical',
   },
   characterSpawnsPublish: {
     node: 'players.characters.spawns.publish',
-    description:
-      'Draft, publish, discard and roll back default spawn points (characters.spawnPoints config records).',
+    label: 'Edit spawn points',
+    description: 'Change where characters can choose to spawn.',
     riskTier: 'critical',
   },
   characterAfkExempt: {
     node: 'players.characters.afk.exempt',
-    description: 'Never be kicked for idling on character selection.',
+    label: 'Never kicked for idling',
+    description: 'Never kicked for staying too long on the character screen.',
     riskTier: 'low',
   },
   characterLimitBypass: {
     node: 'players.characters.limit.bypass',
-    description: 'Have up to 100 characters instead of the characters.rules limit.',
+    label: 'Extra character slots',
+    description: 'Have up to 100 characters instead of the normal limit.',
     riskTier: 'low',
   },
   kernelProbe: {
     node: 'system.kernel.diagnostics.probe',
-    description: 'Call kernel:permissionProbe (used by openv-devtest to prove permission checks on RPCs).',
+    label: 'Developer permission test',
+    description: 'Used by the developer test tools to prove permission checks work. Staff never need it.',
     riskTier: 'low',
   },
   rbacGrantsCritical: {
     node: 'system.rbac.grants.critical',
-    description: 'Grant critical-tier overrides longer than the configured maximum duration, or permanently.',
+    label: 'Give high-risk permissions for longer',
+    description: 'Give someone a high-risk permission for longer than the usual limit, or forever.',
     riskTier: 'critical',
   },
 } as const satisfies Record<string, PermissionDefinition>;

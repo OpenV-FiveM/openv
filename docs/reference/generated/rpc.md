@@ -172,6 +172,67 @@ output: {
 }
 ```
 
+## `controlPlane:activity`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+- Permission: `system.players.activity.read`
+
+```ts
+input: {
+  accountId: number;
+  before: number | null;
+  stream: "ledger" | "config_audit" | "world_activity" | "security_telemetry" | null;
+}
+
+output: {
+  ok: true;
+  value: {
+    events: {
+      id: number;
+      stream: "ledger" | "config_audit" | "world_activity" | "security_telemetry";
+      name: string;
+      correlationId: string;
+      actor: unknown;
+      subject: unknown;
+      data: unknown;
+      at: number;
+    }[];
+    more: boolean;
+  };
+} | {
+  ok: false;
+  reason: string;
+}
+```
+
+## `controlPlane:characters`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+- Permission: `system.players.sessions.read`
+
+```ts
+input: {
+  accountId: number;
+}
+
+output: {
+  ok: true;
+  value: {
+    id: number;
+    stateId: number;
+    firstName: string;
+    lastName: string;
+    dob: string;
+    gender: string;
+    lastPlayedAt: unknown;
+    deletedAt: unknown;
+  }[];
+} | {
+  ok: false;
+  reason: string;
+}
+```
+
 ## `controlPlane:configDiscard`
 
 - Rate limit (per session, when a client calls): 2/s, burst 5

@@ -107,7 +107,7 @@ Rules are in `01-workspace-and-tooling.md` §6. Kernel-specific behaviour:
 | `ov_ledger_accounts` | Accounts: owner principal, kind, currency, balance cache, overdraft limit, frozen flag |
 | `ov_ledger_transactions` | Header: id, category, idempotency key (unique), `correlation_id`, actor principal, memo, created_at |
 | `ov_ledger_entries` | Lines: transaction id, account id, delta (signed BIGINT), resulting balance |
-| `ov_rbac_roles`, `ov_rbac_role_nodes`, `ov_rbac_role_members` | Roles, their allow/deny nodes, membership |
+| `ov_rbac_role_members` | Role membership. Roles themselves are `rbac.roles` config records; `ov_rbac_roles` and `ov_rbac_role_nodes` are kept only for a one-time import (migration `0010`) |
 | `ov_rbac_overrides` | Personal allow/deny with `expires_at`, `granted_by`, reason |
 | `ov_config_records` | Versioned config (namespace, key, version, status, payload, schema version, author, correlation id) |
 | `ov_spatial_zones` | Cache of published zones (source of truth is `ov_config_records`) |

@@ -108,6 +108,14 @@ Any live character by state id, online or offline.
 find: (stateId: number) => Promise<Result<Character | null, DbFailure>>
 ```
 
+### `Characters.ofAccount`
+
+Every character on an account, deleted ones included.
+
+```ts
+ofAccount: (accountId: number) => Promise<Result<AccountCharacter[], DbFailure>>
+```
+
 ## `Config`
 
 ### `Config.register`
@@ -307,6 +315,17 @@ The name must be in TELEMETRY_EVENTS; its stream comes from the contract.
 
 ```ts
 record: (name: TelemetryEventName, input?: ModuleTelemetry) => Result<true, TelemetryFailure>
+```
+
+### `Telemetry.ofAccount`
+
+A player's activity for the Control Plane (openv-control-plane only; needs `system.players.activity.read`).
+
+```ts
+ofAccount: (source: number, query: ActivityQuery) => Promise<Result<{
+    events: import("@openv/contracts").ActivityEvent[];
+    more: boolean;
+}, "forbidden" | DbFailure>>
 ```
 
 ## `Zones`

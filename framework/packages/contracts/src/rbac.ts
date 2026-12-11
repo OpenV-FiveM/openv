@@ -20,9 +20,35 @@ export type RiskTier = (typeof RISK_TIERS)[number];
 
 export interface PermissionDefinition {
   node: PermissionNode;
+  /** A short plain-English name staff see instead of the node, e.g. "Edit roles". */
+  label: string;
+  /** One or two plain sentences: what holding it lets someone do. */
   description: string;
   riskTier: RiskTier;
 }
+
+/** How staff screens name each risk tier. */
+export const RISK_TIER_LABELS: Record<RiskTier, string> = {
+  low: 'Low risk',
+  elevated: 'Affects other players',
+  critical: 'High risk',
+};
+
+/**
+ * Plain names for the first two parts of a node (`domain.category`), used to group permissions on staff screens.
+ * A module adds its areas here in the same change that declares its permissions.
+ */
+export const PERMISSION_AREAS: Record<string, string> = {
+  'system.rbac': 'Staff permissions',
+  'system.diagnostics': 'Server health',
+  'system.players': 'Players online',
+  'system.kernel': 'Developer tools',
+  'players.access': 'Joining the server',
+  'players.characters': 'Characters',
+  'economy.ledger': 'Money and taxes',
+  'world.spatial': 'Map zones',
+  'world.example': 'Example module',
+};
 
 export type GrantEffect = 'allow' | 'deny';
 
@@ -76,6 +102,34 @@ export const RBAC_FAILURES = [
   'db_error',
 ] as const;
 export type RbacFailure = (typeof RBAC_FAILURES)[number];
+
+/** Role names: the key of an `rbac.roles` record and what `role add` takes. */
+export const ROLE_NAME_PATTERN = /^[a-z][a-z0-9_]{0,31}$/;
+
+/** An `rbac.roles` record; the key is the role name. */
+export const roleRecordSchema = z.object({
+  label: z.string().check(z.minLength(1), z.maxLength(64)),
+  /** The role whose patterns this one inherits. */
+  parent: z.nullable(z.string().check(z.regex(ROLE_NAME_PATTERN))),
+  /** A disabled role gives nothing and can't be assigned; its members keep the membership. */
+  enabled: z.boolean(),
+  grants: z
+    .array(z.object({ pattern: permissionGrantSchema, effect: z.enum(['allow', 'deny']) }))
+    .check(z.maxLength(200)),
+});
+export type RoleRecord = z.output<typeof roleRecordSchema>;
+
+/** Seed roles; operators publish their own. `owner` must keep `*`. */
+export const ROLE_DEFAULTS: Readonly<Record<string, RoleRecord>> = {
+  moderator: { label: 'Moderator', parent: null, enabled: true, grants: [] },
+  admin: {
+    label: 'Admin',
+    parent: 'moderator',
+    enabled: true,
+    grants: [{ pattern: 'system.rbac.grants.manage', effect: 'allow' }],
+  },
+  owner: { label: 'Owner', parent: 'admin', enabled: true, grants: [{ pattern: '*', effect: 'allow' }] },
+};
 
 /** A role as the Control Plane shows it. */
 export interface RoleView {

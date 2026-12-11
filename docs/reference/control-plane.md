@@ -30,7 +30,7 @@ server** (the RPC declares the permission in contracts), so a modified client ga
 | Section | Node | Risk tier | What it shows |
 | :--- | :--- | :--- | :--- |
 | Doctor | `system.diagnostics.doctor.read` | `low` | Every `doctor` check, problems first, with the fix for each |
-| Roles | `system.rbac.roles.read` | `low` | Roles and their patterns; any account's roles and personal overrides, and changing them under the RBAC rules |
+| Roles | `system.rbac.roles.read` | `low` | Every role and what it can do; also shows roles and personal permissions on each player's page in Players |
 | Players | `system.players.sessions.read` | `low` | Who is online: server id, name, character, how long; read-only |
 | Config | each namespace's own node | per namespace | The [config records](/reference/config/) of every namespace the player may edit |
 
@@ -48,27 +48,56 @@ fix**. **Run again** reruns the checks (`controlPlane:doctor`, at most one call 
 The [`sessions`](/reference/commands/) console command as a screen (`controlPlane:sessions`). One row per player
 online: server id, FiveM name, the character they play (or where they are: connecting, loading in, choosing a
 character) and how long they have been on. It updates every 15 seconds; **Refresh** updates it now. Search by name,
-character, server id or state id. Selecting a player shows their account, character and state id, when they joined
-(UTC), the session id and the session's **correlation id**, which ties together everything that session did in the
-logs. Read-only: kicking, banning and the other staff actions come with the staff panel (Phase 4).
+character, server id or state id.
+
+**Click a player** to open their page. The right side shows their **session**: server id, account number,
+character and state id, how long they have been on, when they joined (UTC), the session id and the session's
+**correlation id**, which ties together everything that session did in the logs. The page has tabs:
+
+- **Overview:** every character on the account (`controlPlane:characters`): name, state id, date of birth, last
+  played, the one being played now marked, deleted ones greyed out with the date.
+- **Activity**, for staff who hold `system.players.activity.read` (`controlPlane:activity`): a timeline, newest
+  first and grouped by day, of what the player did and what happened to them: joining and leaving, characters
+  created, spawned and logged out, roles and permissions given, refused requests, bans. Each line has a plain name
+  ("Given a role", "Request refused by the server"), who did it when it wasn't them, and its type (**In the city**,
+  **Security**, **Settings and permissions**, **Money**), with filters for each type. Click a line for its details and
+  correlation id. **Load older** pages back 50 at a time.
+- **Permissions**, for staff who also hold `system.rbac.roles.read`:
+  - **Roles:** **Give role** or **Take away** each one (`controlPlane:roleSet`).
+  - **Personal permissions:** extra permissions or blocks for that person only, each with when it ends, who gave
+    it and why. **Remove** asks for a reason. **Add a personal permission** opens the
+    [permission picker](#permission-picker), then asks **Give it** or **Block it**, for how long (30 minutes to
+    2 weeks, or never) and why.
+  - **Can they…?:** **Choose a permission** to see yes or no for that person, and what decided it (one of their
+    roles, a personal permission, or nothing).
+
+**Someone who is offline?** opens the same page by account number. Changes are checked by the kernel against
+**your own** permissions, exactly as at the `role` and `perm` console commands: `system.rbac.roles.assign` for
+roles, `system.rbac.grants.manage` for personal permissions, and you can only give or take away what you hold
+yourself (refusals: [Permissions Reference](/reference/permissions/#granting-personal-overrides)). Every change
+lands in `config_audit`.
+
+This is the one staff panel: from Phase 4, `openv-admin` adds its tabs and the admin actions (goto, bring,
+freeze, spectate, kick, ban…) to this same page.
 
 ## Roles
 
-The [`role` and `perm`](/reference/commands/) console commands as a screen. The right side lists every role on the
-server with what it inherits and its patterns. Look someone up by **server id** (while they are online) or
-**`account:<id>`** to see and change:
+Every staff role on the server as a card: its name, which role it builds on, and its permissions by their plain
+names (`controlPlane:roles`). Giving someone a role is done from their page on the [Players](#players) tab.
 
-- **Roles:** **Add** or **Remove** each one (`controlPlane:roleSet`).
-- **Personal overrides:** each with its end time, who granted it and why. **Remove** asks for a reason. To add one,
-  enter a node or `prefix.*` wildcard, choose **Allow** or **Deny**, how long it lasts (30 minutes to 2 weeks, or
-  never) and a reason.
-- **Check a node:** allowed or denied for that account, and what decided it (a role, a personal override, or nothing).
+Holders of `system.rbac.roles.publish` also see **Edit roles**, which opens the roles in [Config](#config) with a
+form made for them: the name staff see, which role it **builds on** (a list of the other roles), **On** or **Off**,
+and its permissions, each marked **Gives** or **Blocks**, added with **Add permissions** (the picker stays open so
+you can add several). Draft, publish, history and rollback work as for any config. **Add a new entry** creates a
+role. The publish checks are in the [Permissions Reference](/reference/permissions/#roles).
 
-Seeing the section needs `system.rbac.roles.read`. Every change is then checked by the kernel against **your own**
-permissions, exactly as at the console: `system.rbac.roles.assign` for roles, `system.rbac.grants.manage` for
-overrides, and you can only give or take away what you hold yourself (refusals are listed in the
-[Permissions Reference](/reference/permissions/#granting-personal-overrides)). Every change lands in `config_audit`.
-Editing a role's own patterns is not here yet.
+### Permission picker
+
+Wherever a permission is chosen, staff pick it from a searchable list instead of typing a node. Permissions are
+grouped by area (Characters, Staff permissions, Money and taxes, …) and show their plain name, what they let someone
+do, their risk (**Low risk**, **Affects other players**, **High risk**) and, in small print, the node. Where whole
+areas are allowed (roles and personal permissions), each area also offers **Everything in <area>**. Names come from
+each permission's `label` and `description` ([Declaring permissions](/guides/modules/declaring-permissions/)).
 
 ## Config
 

@@ -116,7 +116,7 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | HUD: health, armour, needs, voice, vehicle, compass, crosshair | `openv-ui` + `openv-player` | Planned |
 | Pause menu and player settings: HUD options, light / dark theme. The owner wants to use cortex-pause here (see decisions, 2026-12-11) | `openv-ui` (+ cortex-pause) | Planned |
 | Chat, chat commands, OOC / proximity, templates | `openv-core` | Planned |
-| Staff panel: players, kick/ban, spectate, teleport, noclip, reports, logs, world tools | `openv-admin` | Planned |
+| Staff panel: players, kick/ban, spectate, teleport, noclip, reports, logs, world tools (tabs and player-page actions inside the one Home staff panel) | `openv-admin` | Planned |
 | Anticheat (god mode, noclip, invisibility, weapons, explosions, honeypots, AFK) | `openv-admin` | Planned |
 | Screenshots for staff | `openv-admin` | Planned |
 | Inventory: items, stashes, drops, containers, weights, durability | `openv-inventory` | Planned |

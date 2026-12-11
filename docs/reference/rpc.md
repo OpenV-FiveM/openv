@@ -67,6 +67,8 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `controlPlane:configPublish` | client → server | publishes a config key's draft, with a reason |
 | `controlPlane:configRollback` | client → server | publishes a config key's earlier version again, with a reason |
 | `controlPlane:configDiscard` | client → server | discards a config key's draft |
+| `controlPlane:activity` | client → server | a player's activity, newest first, 50 at a time (`before` an event id; optional `stream`); needs `system.players.activity.read` |
+| `controlPlane:characters` | client → server | every character on an account, deleted ones included (a player page's Overview); needs `system.players.sessions.read` |
 | `controlPlane:roles` | client → server | every role with its parent and patterns; needs `system.rbac.roles.read` |
 | `controlPlane:access` | client → server | one account's roles and personal overrides (`target`: server id or `account:<id>`); needs `system.rbac.roles.read` |
 | `controlPlane:permCheck` | client → server | allow or deny for one account and node, and why; needs `system.rbac.roles.read` |

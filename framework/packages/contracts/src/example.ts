@@ -38,7 +38,8 @@ export const EXAMPLE_KEYBINDS = {
 export const EXAMPLE_PERMISSIONS = {
   settingsPublish: {
     node: 'world.example.settings.publish',
-    description: 'Draft, publish and roll back openv-example settings (example.settings).',
+    label: 'Edit the example greeting',
+    description: 'Change the example module’s greeting.',
     riskTier: 'elevated',
   },
 } as const satisfies Record<string, PermissionDefinition>;

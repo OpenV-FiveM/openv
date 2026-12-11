@@ -121,6 +121,14 @@ One record per default spawn point; the key is its id (not `last`). Fields `labe
 `enabled`. Seed defaults: `lsia`, `alta`, `sandy`, `paleto`. Permission: `players.characters.spawns.publish`
 (critical).
 
+### `rbac.roles`
+
+One record per role; the key is the role name (lowercase letters, digits and `_`, starting with a letter, at most 32
+characters). Fields `label`, `parent` (a role name or null), `enabled`, `grants` (up to 200 of
+`{ pattern, effect }`, effect `allow` or `deny`). Seed defaults: `moderator`, `admin`, `owner`. Permission:
+`system.rbac.roles.publish` (critical). The checks run on publish and rollback:
+[Permissions Reference](/reference/permissions/#roles).
+
 ### `economy.taxRules`
 
 One record per boundary tax rule; the key is the rule id. No defaults ship: there is no tax until an operator

@@ -25,9 +25,9 @@ import type {
   ConfigRecordState,
   EditableNamespace,
 } from './config.ts';
-import type { Character } from './characters.ts';
+import type { AccountCharacter, Character } from './characters.ts';
 import type { DbFailure, ModuleDbFailure, SqlParam, SqlStatement, SqlStatementResult } from './db.ts';
-import type { LogLevel, TelemetryEventName } from './telemetry.ts';
+import type { ActivityEvent, ActivityQuery, LogLevel, TelemetryEventName } from './telemetry.ts';
 
 /**
  * The kernel export surface behind @openv/sdk-server and @openv/sdk-client (docs/reference/sdk.md). Only plain data
@@ -144,6 +144,11 @@ export interface KernelServerExports {
   ): Promise<Result<true, ConfigFailure>>;
   // Roles and overrides for a player (openv-control-plane only; the player's own permissions apply).
   rbacRoles(source: number): Promise<Result<RoleView[], RbacFailure>>;
+  /** A player's activity: events they caused or that happened to them or their characters (openv-control-plane only). */
+  telemetryOfAccount(
+    source: number,
+    query: ActivityQuery,
+  ): Promise<Result<{ events: ActivityEvent[]; more: boolean }, 'forbidden' | DbFailure>>;
   /** `target` is a server id or `account:<id>`. */
   rbacAccount(source: number, target: string): Promise<Result<AccountAccess, RbacFailure>>;
   rbacExplain(
@@ -215,6 +220,8 @@ export interface KernelServerExports {
   charactersOnline(): { source: number; character: Character }[];
   /** Any live character by state id, online or not. */
   charactersFind(stateId: number): Promise<Result<Character | null, DbFailure>>;
+  /** Every character on an account, deleted ones included (as the `characters <account id>` command). */
+  charactersOfAccount(accountId: number): Promise<Result<AccountCharacter[], DbFailure>>;
   /** Applies this resource's pending migrations; resolves to the files newly applied. */
   dbMigrate(): Promise<Result<string[], ModuleDbFailure>>;
   dbQuery(
@@ -291,6 +298,7 @@ export const KERNEL_SERVER_EXPORTS = [
   'configRollback',
   'configDiscard',
   'rbacRoles',
+  'telemetryOfAccount',
   'rbacAccount',
   'rbacExplain',
   'rbacSetRole',
@@ -324,6 +332,7 @@ export const KERNEL_SERVER_EXPORTS = [
   'charactersSourceOf',
   'charactersOnline',
   'charactersFind',
+  'charactersOfAccount',
   'dbMigrate',
   'dbQuery',
   'dbSingle',

@@ -19,4 +19,5 @@ Namespaces match `^[a-z][a-zA-Z0-9]*\.[a-z][a-zA-Z0-9]*$`, keys match
 | `characters.rules` |
 | `characters.spawnPoints` |
 | `economy.taxRules` |
+| `rbac.roles` |
 | `spatial.zones` |

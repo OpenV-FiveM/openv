@@ -64,6 +64,13 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 Rejections are recorded at most once per 10 seconds per player, failure and call name; `suppressed` counts the ones in
 between.
 
+## Names staff see
+
+Staff screens never show event names. Each event has a plain name in `TELEMETRY_EVENT_LABELS` (e.g.
+`rbac:roleAssigned` → "Given a role") and each stream one in `TELEMETRY_STREAM_LABELS` (`world_activity` → "In
+the city", `security_telemetry` → "Security", `config_audit` → "Settings and permissions", `ledger` → "Money").
+A new event gets its plain name in the same change; the type check fails until it has one.
+
 ## If the database is down
 
 Events and log lines wait in memory and are written once the database is back. A failed batch is put back in order.

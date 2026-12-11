@@ -213,6 +213,9 @@ One row per connection, for forensics. FXServer's `source` is **not** stored: it
 | `data` | `LONGTEXT` NULL | JSON, at most 16 000 characters |
 | `created_at` | `DATETIME(3)` | UTC |
 
+Also indexed by `(actor, id)` and `(subject, id)` (migration `0011_index_telemetry_people.sql`) for a player's
+Activity in the Control Plane.
+
 ### `ov_logs`
 
 | Column | Type | Notes |
@@ -226,6 +229,9 @@ One row per connection, for forensics. FXServer's `source` is **not** stored: it
 | `created_at` | `DATETIME(3)` | UTC |
 
 ### `ov_rbac_roles` (migration `0004_create_rbac.sql`)
+
+No longer read once a role record is published: roles are `rbac.roles` [config records](/reference/config/#rbacroles).
+This table and `ov_rbac_role_nodes` stay only so roles edited here before are imported once at boot.
 
 | Column | Type | Notes |
 | :--- | :--- | :--- |
@@ -247,7 +253,7 @@ One row per connection, for forensics. FXServer's `source` is **not** stored: it
 | Column | Type | Notes |
 | :--- | :--- | :--- |
 | `account_id` | `BIGINT UNSIGNED` | Primary key with `role` |
-| `role` | `VARCHAR(32)` | Indexed |
+| `role` | `VARCHAR(32)` | Indexed; an `rbac.roles` record key (no foreign key since migration `0010_roles_as_config.sql`) |
 | `granted_by` | `VARCHAR(80)` | `PrincipalId` |
 | `created_at` | `DATETIME(3)` | UTC |
 

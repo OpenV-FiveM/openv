@@ -19,11 +19,21 @@ In the module's contracts file:
 export const EXAMPLE_PERMISSIONS = {
   settingsPublish: {
     node: 'world.example.settings.publish',
-    description: 'Draft, publish and roll back openv-example settings (example.settings).',
+    label: 'Edit the example greeting',
+    description: 'Change the example module’s greeting.',
     riskTier: 'elevated',
   },
 } as const satisfies Record<string, PermissionDefinition>;
 ```
+
+Staff never see the node itself: the Control Plane shows `label` and `description` in its permission picker and
+everywhere a permission is listed. Write both for server owners, not developers: `label` is a short action
+("Edit spawn points", "See who is online"), `description` one or two plain sentences about what holding it lets
+someone do. No node names, record names or jargon.
+
+If the node starts with a new `domain.category`, give that area a plain name in `PERMISSION_AREAS`
+(`packages/contracts/src/rbac.ts`), e.g. `'world.example': 'Example module'`; the picker groups by it, and a test
+fails while an area has no name.
 
 ## 2. List it
 

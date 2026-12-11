@@ -37,6 +37,12 @@ export interface Character extends CharacterSummary {
   accountId: number;
 }
 
+/** A character as staff see it on an account, deleted ones included. */
+export interface AccountCharacter extends CharacterSummary {
+  /** Epoch ms (UTC), or null while the character exists. */
+  deletedAt: number | null;
+}
+
 export const LOGOUT_REASONS = ['logout', 'dropped', 'kicked', 'kernel_stopped'] as const;
 export type LogoutReason = (typeof LOGOUT_REASONS)[number];
 

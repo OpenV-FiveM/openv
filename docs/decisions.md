@@ -14,6 +14,36 @@ None.
 
 ## 2026-12-11
 
+- **Player activity (agent):** a player's page has an Activity tab: their telemetry, newest first, behind the new
+  `system.players.activity.read` (low). It matches the account and its characters as actor, as subject outside the
+  ledger stream (ledger accounts also use `account:<id>`), and everything in the account's sessions. Every event and
+  stream has a plain name (`TELEMETRY_EVENT_LABELS`, `TELEMETRY_STREAM_LABELS`). Migration `0011` indexes
+  telemetry by actor and subject. Also fixed: the Roles lookup patterns had lost their `\d`, so lookups by server
+  id or `account:<id>` were refused; a test now covers them.
+- **One staff panel (owner):** "it should all be one panel", as in the owner's RevolutionRP server. Home opens a
+  single staff panel: the Control Plane's sections and, from Phase 4, the admin tools (`openv-admin`: goto, bring,
+  freeze, spectate, kick/ban, noclip, reports, logs, world tools) as further tabs and as actions on each player's
+  page. `openv-admin` stays its own resource and adds to the panel; it is not a second menu. Phase 3 shapes the
+  player page for this now: tabs (Overview with characters, Activity, Permissions), with admin actions added by
+  `openv-admin` in Phase 4 (no placeholder code before then).
+- **People are managed from Players (owner):** "why do we need to search an ID?" Clicking a player on the Players
+  tab opens their page with their session, roles, personal permissions and "Can they…?"; offline accounts open by
+  account number there. The Roles tab only shows the roles themselves (and **Edit roles**). Player actions that exist
+  only as console commands today (ban, unban, send back to character select, list characters) are not on screen
+  yet: they belong to the Phase 4 staff panel unless the owner moves them into Phase 3.
+- **Staff screens are for non-developers (owner):** "not everyone using this framework will be an advanced
+  developer." No staff screen asks anyone to type a node, key or code that could be picked from a list: choices are
+  lists, toggles and pickers, labels are plain English, and technical names appear only in small print. Applied first
+  to permissions: every permission now has a plain `label` and description, areas have plain names
+  (`PERMISSION_AREAS`), and a searchable permission picker replaces every typed node (personal permissions, the
+  "Can they…?" check, the role form). Roles get their own form in Config. Next: tax rules get the same treatment
+  (clearer wording, real choices, a visible summary of what each rule does), then the other config areas.
+- **Role editor (agent):** roles are now `rbac.roles` config records (one per role: label, parent, enabled,
+  patterns), edited in the Control Plane's Config section (reached from **Edit roles** in Roles) with draft, publish,
+  history and rollback, behind the new `system.rbac.roles.publish` (critical). Namespace checks now receive the
+  publisher, so a publish is refused if it gives members anything the publisher doesn't hold. Roles are switched off
+  (`enabled: false`) rather than deleted. Migration `0010` drops the membership foreign key to `ov_rbac_roles`;
+  roles edited in the old tables are imported once at boot. A searchable node list for picking patterns comes next.
 - **Roles section (agent):** the `role` and `perm` console commands as a Control Plane screen, behind the new
   `system.rbac.roles.read` (low). Changes go through the same kernel functions as the console, acting as the player,
   so the existing RBAC nodes and the no-escalation rule apply unchanged. New SDK calls `Permissions.edit.*` (kernel

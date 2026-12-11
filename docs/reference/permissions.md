@@ -54,7 +54,8 @@ A grant (or revoke) is refused with:
 ## Roles
 
 Roles hold allow and deny patterns and may inherit a parent role's patterns. Accounts can hold several roles.
-OpenV starts with:
+Roles are `rbac.roles` [config records](/reference/config/#rbacroles), one per role, so they are drafted, published,
+rolled back and audited like any other config. OpenV ships these as seed defaults:
 
 | Role | Inherits | Patterns |
 | :--- | :--- | :--- |
@@ -64,8 +65,22 @@ OpenV starts with:
 
 Adding or removing someone needs `system.rbac.roles.assign` and every pattern the role (with its parents) gives.
 `doctor` warns while nobody holds `owner`. The Control Plane's [Roles section](/reference/control-plane/#roles) does
-the same as the `role` and `perm` commands, under the same rules. Editing what a role itself holds is still done in
-the database; it moves to versioned config records later in Phase 3.
+the same as the `role` and `perm` commands, under the same rules.
+
+Editing a role (its label, parent, patterns, or switching it off) needs `system.rbac.roles.publish`. A publish is
+refused when:
+
+- the role inherits itself, a role that doesn't exist, a disabled role, or makes a loop;
+- a pattern is listed twice, or an exact node isn't declared;
+- any role other than `owner` holds `*`, or `owner` loses `allow *` or is disabled;
+- a role is disabled while an enabled role still inherits it;
+- the change gives the role's members something **you** don't hold: every new allow (inherited ones included) and
+  every removed deny must be a pattern you hold yourself.
+
+A disabled role gives nothing and can't be assigned; its members keep the membership, so switching it back on
+restores them. Before roles were config records they lived in `ov_rbac_roles` and `ov_rbac_role_nodes`: until a
+role record is published, any role there that differs from the seeds is imported once at boot (as the console, with
+the reason "Imported from the old role tables").
 
 ## Personal overrides
 
@@ -88,21 +103,23 @@ the caller's account doesn't hold the node ([RPC Reference](/reference/rpc/)).
 
 ## Nodes
 
-| Node | Risk tier | Resource | Description |
-| :--- | :--- | :--- | :--- |
-| `system.rbac.grants.manage` | `critical` | `openv-core` | Grant and revoke personal permission overrides (only for nodes you hold yourself). |
-| `system.rbac.roles.assign` | `critical` | `openv-core` | Add people to roles and remove them (only roles whose nodes you hold yourself). |
-| `system.rbac.grants.critical` | `critical` | `openv-core` | Grant critical-tier overrides longer than the configured maximum duration, or permanently. |
-| `economy.ledger.taxes.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back boundary tax rules (economy.taxRules config records). |
-| `world.spatial.zones.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back zones (spatial.zones config records). |
-| `players.access.server.join` | `low` | `openv-core` | Join the server while the whitelist (access.rules) is on. |
-| `players.access.rules.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back access rules (access.rules: the whitelist switch). |
-| `players.characters.rules.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back character rules (characters.rules config records). |
-| `players.characters.spawns.publish` | `critical` | `openv-core` | Draft, publish, discard and roll back default spawn points (characters.spawnPoints config records). |
-| `players.characters.afk.exempt` | `low` | `openv-core` | Never be kicked for idling on character selection. |
-| `players.characters.limit.bypass` | `low` | `openv-core` | Have up to 100 characters instead of the characters.rules limit. |
-| `system.kernel.diagnostics.probe` | `low` | `openv-core` | Call kernel:permissionProbe (used by openv-devtest to prove permission checks on RPCs). |
-| `system.diagnostics.doctor.read` | `low` | `openv-control-plane` | See the Doctor section of the Control Plane (the doctor checks). |
-| `system.rbac.roles.read` | `low` | `openv-control-plane` | See the Roles section: roles, and the roles and personal overrides of any account. Changing them needs the RBAC nodes as well. |
-| `system.players.sessions.read` | `low` | `openv-control-plane` | See the Players section: who is online, their account, character and session (read-only). |
-| `world.example.settings.publish` | `elevated` | `openv-example` | Draft, publish and roll back openv-example settings (example.settings). |
+| Node | Name staff see | Risk tier | Resource | What it allows |
+| :--- | :--- | :--- | :--- | :--- |
+| `system.rbac.grants.manage` | Give people personal permissions | `critical` | `openv-core` | Give one person an extra permission, or block one, on top of their roles. You can only give what you have yourself. |
+| `system.rbac.roles.publish` | Edit roles | `critical` | `openv-core` | Create roles and change what each one can do. You can only add permissions you have yourself. |
+| `system.rbac.roles.assign` | Add people to roles | `critical` | `openv-core` | Put people in a staff role or take them out. Only roles whose permissions you have yourself. |
+| `system.rbac.grants.critical` | Give high-risk permissions for longer | `critical` | `openv-core` | Give someone a high-risk permission for longer than the usual limit, or forever. |
+| `economy.ledger.taxes.publish` | Edit tax rules | `critical` | `openv-core` | Change the taxes taken from payments. |
+| `world.spatial.zones.publish` | Edit zones | `critical` | `openv-core` | Create and change areas of the map that other systems react to. |
+| `players.access.server.join` | Join while the whitelist is on | `low` | `openv-core` | Join the server while only whitelisted players may. |
+| `players.access.rules.publish` | Edit whitelist and join queue | `critical` | `openv-core` | Turn the whitelist on or off and change the join queue. |
+| `players.characters.rules.publish` | Edit character rules | `critical` | `openv-core` | Change how many characters players may have and the rules for making them. |
+| `players.characters.spawns.publish` | Edit spawn points | `critical` | `openv-core` | Change where characters can choose to spawn. |
+| `players.characters.afk.exempt` | Never kicked for idling | `low` | `openv-core` | Never kicked for staying too long on the character screen. |
+| `players.characters.limit.bypass` | Extra character slots | `low` | `openv-core` | Have up to 100 characters instead of the normal limit. |
+| `system.kernel.diagnostics.probe` | Developer permission test | `low` | `openv-core` | Used by the developer test tools to prove permission checks work. Staff never need it. |
+| `system.diagnostics.doctor.read` | See server health | `low` | `openv-control-plane` | Open the Doctor section: what is working on the server and how to fix what isn’t. |
+| `system.rbac.roles.read` | See roles and permissions | `low` | `openv-control-plane` | Open the Roles section and look up anyone’s roles and personal permissions. Changing them needs more. |
+| `system.players.activity.read` | See player activity | `low` | `openv-control-plane` | Open the Activity tab on a player’s page: when they joined and left, what they did and what staff did to them. |
+| `system.players.sessions.read` | See who is online | `low` | `openv-control-plane` | Open the Players section: who is online, their character and how long they have played. |
+| `world.example.settings.publish` | Edit the example greeting | `elevated` | `openv-example` | Change the example module’s greeting. |

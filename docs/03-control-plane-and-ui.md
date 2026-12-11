@@ -171,7 +171,7 @@ Rules:
 | Taxes | `economy.taxRules` records | `economy.tax.rules.*` |
 | Zones & places | `spatial.zones` records | `world.spatial.zones.*` |
 | Config | all registered namespaces | per namespace, declared with its schema |
-| Roles & overrides | `rbac.roles` records, overrides (built: membership and overrides, `system.rbac.roles.read`; role records later) | `system.rbac.*` |
+| Roles & overrides | `rbac.roles` records, overrides (built: membership and overrides, `system.rbac.roles.read`; role records, `system.rbac.roles.publish`) | `system.rbac.*` |
 | Audit / correlation search | all four streams by `correlationId` | `system.telemetry.events.read` |
 
 All nodes keep the four-segment `domain.category.module.action` form; the table lists prefixes, and the exact

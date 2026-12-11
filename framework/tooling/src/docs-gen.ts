@@ -151,13 +151,15 @@ function permissionsPage(): string {
   const rows = [...contracts.ALL_PERMISSIONS].sort((a, b) => a.node.localeCompare(b.node));
   return page(
     'Permission Nodes (generated)',
-    'Every permission node in @openv/contracts with its risk tier.',
+    'Every permission node in @openv/contracts with the name staff see and its risk tier.',
     [
       'Tiers and roles: [Permissions Reference](/reference/permissions/).',
       '',
-      '| Node | Risk tier | What it allows |',
-      '| :--- | :--- | :--- |',
-      ...rows.map((p) => `| \`${p.node}\` | \`${p.riskTier}\` | ${p.description.replace(/\|/g, '\\|')} |`),
+      '| Node | Name staff see | Risk tier | What it allows |',
+      '| :--- | :--- | :--- | :--- |',
+      ...rows.map(
+        (p) => `| \`${p.node}\` | ${p.label} | \`${p.riskTier}\` | ${p.description.replace(/\|/g, '\\|')} |`,
+      ),
     ],
   );
 }

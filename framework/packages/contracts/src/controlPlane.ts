@@ -5,10 +5,12 @@ import {
   PERMISSION_GRANT_PATTERN,
   PERMISSION_NODE_PATTERN,
   RBAC_FAILURES,
+  ROLE_NAME_PATTERN,
   type PermissionDefinition,
 } from './rbac.ts';
 import { defineRpc } from './rpc.ts';
 import { SESSION_STATES } from './session.ts';
+import { TELEMETRY_STREAMS } from './telemetry.ts';
 import { defineView } from './ui.ts';
 
 /**
@@ -20,18 +22,29 @@ export const CONTROL_PLANE_RESOURCE = 'openv-control-plane';
 export const CONTROL_PLANE_PERMISSIONS = {
   doctorRead: {
     node: 'system.diagnostics.doctor.read',
-    description: 'See the Doctor section of the Control Plane (the doctor checks).',
+    label: 'See server health',
+    description: 'Open the Doctor section: what is working on the server and how to fix what isn’t.',
     riskTier: 'low',
   },
   rolesRead: {
     node: 'system.rbac.roles.read',
+    label: 'See roles and permissions',
     description:
-      'See the Roles section: roles, and the roles and personal overrides of any account. Changing them needs the RBAC nodes as well.',
+      'Open the Roles section and look up anyone’s roles and personal permissions. Changing them needs more.',
+    riskTier: 'low',
+  },
+  activityRead: {
+    node: 'system.players.activity.read',
+    label: 'See player activity',
+    description:
+      'Open the Activity tab on a player’s page: when they joined and left, what they did and what staff did to them.',
     riskTier: 'low',
   },
   sessionsRead: {
     node: 'system.players.sessions.read',
-    description: 'See the Players section: who is online, their account, character and session (read-only).',
+    label: 'See who is online',
+    description:
+      "Open the Players section: who is online, each player's characters and how long they have played.",
     riskTier: 'low',
   },
 } as const satisfies Record<string, PermissionDefinition>;
@@ -61,6 +74,17 @@ export const playerRowSchema = z.object({
   character: z.nullable(z.object({ id: z.number(), stateId: z.number(), name: z.string() })),
 });
 export type PlayerRow = z.output<typeof playerRowSchema>;
+
+const accountCharacterSchema = z.object({
+  id: z.number(),
+  stateId: z.number(),
+  firstName: z.string(),
+  lastName: z.string(),
+  dob: z.string(),
+  gender: z.string(),
+  lastPlayedAt: z.nullable(z.number()),
+  deletedAt: z.nullable(z.number()),
+});
 
 const doctorStatus = z.enum(['PASS', 'WARN', 'FAIL']);
 export const doctorReportSchema = z.object({
@@ -168,7 +192,7 @@ export const CONTROL_PLANE_RPCS = {
   }),
   /** `target` is a server id or `account:<id>`, as in the console. */
   access: defineRpc('controlPlane:access', {
-    input: z.object({ target: z.string().check(z.regex(/^(d{1,10}|account:d{1,18})$/)) }),
+    input: z.object({ target: z.string().check(z.regex(/^(\d{1,10}|account:\d{1,18})$/)) }),
     output: rbacOutcome(accountAccessSchema),
     permission: ROLE_READ,
     rateLimit: { perSecond: 2, burst: 4 },
@@ -182,7 +206,7 @@ export const CONTROL_PLANE_RPCS = {
   roleSet: defineRpc('controlPlane:roleSet', {
     input: z.object({
       accountId: accountIdSchema,
-      role: z.string().check(z.regex(/^[a-z][a-z0-9_]{0,31}$/)),
+      role: z.string().check(z.regex(ROLE_NAME_PATTERN)),
       member: z.boolean(),
     }),
     output: rbacOutcome(z.literal(true)),
@@ -210,6 +234,47 @@ export const CONTROL_PLANE_RPCS = {
     output: rbacOutcome(z.literal(true)),
     permission: ROLE_READ,
     rateLimit: EDIT,
+  }),
+  /** A player page's Overview: every character on the account. */
+  characters: defineRpc('controlPlane:characters', {
+    input: z.object({ accountId: z.int().check(z.gte(1)) }),
+    output: z.union([
+      z.object({ ok: z.literal(true), value: z.array(accountCharacterSchema) }),
+      z.object({ ok: z.literal(false), reason: z.string() }),
+    ]),
+    permission: CONTROL_PLANE_PERMISSIONS.sessionsRead.node,
+    rateLimit: { perSecond: 2, burst: 4 },
+  }),
+  /** A player page's Activity: their events, newest first, 50 at a time. */
+  activity: defineRpc('controlPlane:activity', {
+    input: z.object({
+      accountId: z.int().check(z.gte(1)),
+      before: z.nullable(z.int().check(z.gte(1))),
+      stream: z.nullable(z.enum(TELEMETRY_STREAMS)),
+    }),
+    output: z.union([
+      z.object({
+        ok: z.literal(true),
+        value: z.object({
+          events: z.array(
+            z.object({
+              id: z.number(),
+              stream: z.enum(TELEMETRY_STREAMS),
+              name: z.string(),
+              correlationId: z.string(),
+              actor: z.nullable(z.string()),
+              subject: z.nullable(z.string()),
+              data: z.nullable(z.string()),
+              at: z.number(),
+            }),
+          ),
+          more: z.boolean(),
+        }),
+      }),
+      z.object({ ok: z.literal(false), reason: z.string() }),
+    ]),
+    permission: CONTROL_PLANE_PERMISSIONS.activityRead.node,
+    rateLimit: { perSecond: 2, burst: 4 },
   }),
   /** Runs the doctor checks. */
   doctor: defineRpc('controlPlane:doctor', {
