@@ -92,6 +92,9 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
    the game server mints from `source`), the Control Plane's web side, and the Discord bot. Design is written into
    `docs/` and signed off before any code (`docs/06-realtime-sidecar.md`, signed off 2026-12-11).
 
+Moved to later by the owner (2026-12-11, `docs/decisions.md`): the web Control Plane and Discord bot (realtime
+slices 3–4), and the entity placement and route builders (with the first Phase 4 system that needs them).
+
 **Exit criteria**
 - [ ] Build fails if any other resource declares `ui_page` or calls focus natives.
 - [ ] Opening/closing overlapping views never leaves a stuck cursor or leaked input; restarting any resource closes

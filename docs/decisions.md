@@ -14,6 +14,10 @@ None.
 
 ## 2026-12-11
 
+- **Phase 3 finish line (owner):** run the Phase 3 exit-criteria tests now so Phase 4 can unlock. Moved to later, not
+  dropped: the web Control Plane and the Discord bot (realtime slices 3 and 4, design unchanged), and the entity
+  placement and route builders, built with the first Phase 4 system that needs them (garages, jobs). Their catalogue
+  rows stay.
 - **Realtime slice 2 (agent):** topics `sessions` and `doctor`. `sessions` carries only what changed (joined, left,
   character); Players re-fetches its rows through `controlPlane:sessions`, so row data stays on the permission-checked
   RPC. `doctor` pushes the whole report when a status changes; `openv-core` reruns the doctor every 30 seconds only
