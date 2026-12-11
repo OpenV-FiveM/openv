@@ -10,7 +10,11 @@ Entries marked **Proposed** are agent proposals awaiting the owner's sign-off.
 
 ## Open questions
 
-None.
+- **Interactive loading screen ahead of the 3D builders (owner brief, 2026-12-11):** a real-progress loading screen
+  (server checkpoints, FiveM load events, OpenV client stages), character pre-selection with stats, world pulse and a
+  music player, built before the zone builder. The loading screen is a Phase 4 catalogue row (`openv-loadscreen`)
+  and Phase 4 is locked; Phase 3's exit criteria include the zone builder. Waiting on the owner: bring it into
+  Phase 3 (and in what scope), or keep the order.
 
 ## 2026-12-11
 
