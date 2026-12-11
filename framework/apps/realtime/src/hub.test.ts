@@ -123,4 +123,14 @@ describe('realtime hub', () => {
     expect(s.closedWith).toBe(CLOSE.linkLost);
     expect(hub.linked).toBe(false);
   });
+
+  it('keeps topics apart: a Players viewer gets no log events', () => {
+    const { hub, link, mint, screen } = setup();
+    mint(TICKET, 's1', ['sessions']);
+    const players = screen();
+    hub.message(link, JSON.stringify({ type: 'publish', topic: 'telemetry', data: { name: 'x' } }));
+    hub.message(link, JSON.stringify({ type: 'publish', topic: 'sessions', data: { change: 'joined' } }));
+    const got = players.sent.filter((m) => (m as { type: string }).type === 'message');
+    expect(got).toEqual([{ type: 'message', topic: 'sessions', data: { change: 'joined' } }]);
+  });
 });

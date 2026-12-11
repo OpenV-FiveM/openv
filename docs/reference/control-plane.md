@@ -44,13 +44,15 @@ The [`doctor`](/reference/commands/) console command as a screen: the overall st
 check, problems first. Each check has a plain name and status (**Good**, **Check**, **Problem**) and its area in words
 (`DOCTOR_CHECK_INFO` and `DOCTOR_AREA_LABELS` in contracts, e.g. `ledger.balance` → "Money adds up" under
 **Money**). Selecting a check shows what it looks at, **What the server found** (the console's message) and **How to
-fix**. **Run again** reruns the checks (`controlPlane:doctor`, at most one call a second).
+fix**. **Run again** reruns the checks (`controlPlane:doctor`, at most one call a second). With the
+[realtime sidecar](/reference/realtime/#topics) running, the screen also updates by itself when a check changes.
 
 ## Players
 
 The [`sessions`](/reference/commands/) console command as a screen (`controlPlane:sessions`). One row per player
 online: server id, FiveM name, the character they play (or where they are: connecting, loading in, choosing a
-character) and how long they have been on. It updates every 15 seconds; **Refresh** updates it now. Search by name,
+character) and how long they have been on. It updates every 15 seconds, or the moment someone joins, leaves or changes character when the
+[realtime sidecar](/reference/realtime/#topics) runs; **Refresh** updates it now. Search by name,
 character, server id or state id.
 
 **Click a player** to open their page. The right side shows their **session**: server id, account number,

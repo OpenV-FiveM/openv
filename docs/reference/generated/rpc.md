@@ -882,7 +882,7 @@ output: {
   value: {
     url: string;
     ticket: string;
-    topics: "telemetry"[];
+    topics: ("telemetry" | "sessions" | "doctor")[];
   };
 } | {
   ok: false;

@@ -1,5 +1,5 @@
 import { z } from 'zod/mini';
-import { CONTROL_PLANE_PERMISSIONS } from './controlPlane.ts';
+import { CONTROL_PLANE_PERMISSIONS, doctorReportSchema } from './controlPlane.ts';
 import { defineRpc } from './rpc.ts';
 import { TELEMETRY_STREAMS } from './telemetry.ts';
 
@@ -30,9 +30,18 @@ export const liveEventSchema = z.object({
 });
 export type LiveEvent = z.infer<typeof liveEventSchema>;
 
+/** Who is online changed: Players fetches its rows again through its own permission-checked call. */
+export const SESSION_CHANGES = ['joined', 'left', 'character'] as const;
+export const sessionChangeSchema = z.object({ change: z.enum(SESSION_CHANGES) });
+
+/** How often openv-core reruns the doctor while someone watches it; a report is pushed only when a status changes. */
+export const REALTIME_DOCTOR_EVERY_MS = 30_000;
+
 /** What the sidecar carries, and the node a viewer needs to receive it. */
 export const REALTIME_TOPICS = {
   telemetry: { node: CONTROL_PLANE_PERMISSIONS.logsRead.node, schema: liveEventSchema },
+  sessions: { node: CONTROL_PLANE_PERMISSIONS.sessionsRead.node, schema: sessionChangeSchema },
+  doctor: { node: CONTROL_PLANE_PERMISSIONS.doctorRead.node, schema: doctorReportSchema },
 } as const;
 export type RealtimeTopic = keyof typeof REALTIME_TOPICS;
 const TOPIC_IDS = Object.keys(REALTIME_TOPICS) as [RealtimeTopic, ...RealtimeTopic[]];

@@ -9,8 +9,8 @@ The realtime sidecar (`framework/apps/realtime`) carries live staff data. It is 
 works as before. Design and rules: [Realtime Sidecar](/06-realtime-sidecar/). How to run it:
 [Live updates](/guides/owners/live-updates/).
 
-> **Status:** Phase 3, slice 1: the link, tickets and the `telemetry` topic (Logs › Watch live). The `sessions` and
-> `doctor` topics, the web Control Plane and the Discord bot follow.
+> **Status:** Phase 3. Built: the link, tickets and the `telemetry`, `sessions` and `doctor` topics (Logs, Players and
+> Doctor update live). The web Control Plane and the Discord bot follow.
 
 ## Settings
 
@@ -40,6 +40,8 @@ Declared in `REALTIME_TOPICS` (contracts), each with the node a viewer needs and
 | Topic | Needs | Carries |
 | :--- | :--- | :--- |
 | `telemetry` | `system.telemetry.events.read` | every telemetry event as it is recorded (`LiveEvent`: stream, name, correlation id, actor, subject, data cut to 2 000 characters, time). No database id yet |
+| `sessions` | `system.players.sessions.read` | `{ change: joined \| left \| character }` when a session starts or ends, or a character spawns, logs out or is kicked for idling. Players then fetches its rows again through `controlPlane:sessions` (at most once a second), so the rows themselves never travel through the sidecar |
+| `doctor` | `system.diagnostics.doctor.read` | the whole doctor report, when any check's status changes. While someone watches, `openv-core` reruns the doctor every 30 seconds (`REALTIME_DOCTOR_EVERY_MS`) |
 
 `openv-core` publishes a topic only while at least one screen receives it (the sidecar reports `interest`).
 

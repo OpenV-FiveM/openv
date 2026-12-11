@@ -7,8 +7,8 @@ description: Design for OpenV's optional realtime service - live pushes to the i
 
 > **Status: signed off by the owner on 2026-12-11** (`docs/05-roadmap.md` Phase 3, deliverable 4). Decisions:
 > 1. the game server connects out; 2. web staff sign in with a one-time code from the game; 3. the Discord bot
-> comes after the live pushes and the web side. Being built in the order of §10. **Built:** slice 1 (the link,
-> tickets, the `telemetry` topic; [Realtime Reference](/reference/realtime/)).
+> comes after the live pushes and the web side. Being built in the order of §10. **Built:** slices 1 and 2 (the
+> link, tickets, the `telemetry`, `sessions` and `doctor` topics; [Realtime Reference](/reference/realtime/)).
 
 ## 1. Why
 

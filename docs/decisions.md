@@ -14,6 +14,10 @@ None.
 
 ## 2026-12-11
 
+- **Realtime slice 2 (agent):** topics `sessions` and `doctor`. `sessions` carries only what changed (joined, left,
+  character); Players re-fetches its rows through `controlPlane:sessions`, so row data stays on the permission-checked
+  RPC. `doctor` pushes the whole report when a status changes; `openv-core` reruns the doctor every 30 seconds only
+  while someone watches. The three screens share one hook (`ui/panel/live.ts`) with the same polling fallback.
 - **Realtime slice 1 (agent):** `framework/apps/realtime` (Node, `ws` MIT) listens on one port (`30125`,
   `127.0.0.1` by default); the first message decides whether a connection is `openv-core`'s link (`hello` with the
   secret, same machine only unless `OPENV_REALTIME_REMOTE_LINK=1`) or a screen (`auth` with a ticket). Live events

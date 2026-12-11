@@ -8,8 +8,9 @@ sidebar:
 # Live updates
 
 OpenV can run a small extra service beside your game server so staff screens update the moment something happens.
-Today that is **Logs › Watch live**. It is optional: without it, Watch live checks for new events every 3 seconds
-instead.
+Today that is **Logs › Watch live**, the **Players** list (the moment someone joins, leaves or changes character)
+and **Doctor** (when a check changes). It is optional: without it, Watch live checks every 3 seconds, Players every
+15 seconds, and Doctor when you press Run again.
 
 The service never touches your database and never decides anything. It only passes messages from the game server
 to the staff screens allowed to see them.
