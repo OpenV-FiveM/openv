@@ -10,13 +10,13 @@ Entries marked **Proposed** are agent proposals awaiting the owner's sign-off.
 
 ## Open questions
 
-- **Interactive loading screen ahead of the 3D builders (owner brief, 2026-12-11):** a real-progress loading screen
-  (server checkpoints, FiveM load events, OpenV client stages), character pre-selection with stats, world pulse and a
-  music player, built before the zone builder. The loading screen is a Phase 4 catalogue row (`openv-loadscreen`)
-  and Phase 4 is locked; Phase 3's exit criteria include the zone builder. Waiting on the owner: bring it into
-  Phase 3 (and in what scope), or keep the order.
+None.
 
 ## 2026-12-11
+
+- **Loading screen stays in Phase 4:** the owner kept the order. The 3D zone builder finishes Phase 3 first; the
+  interactive loading screen brief (real load stages, character pre-selection, music) is built when Phase 4 opens,
+  scoped to the systems that exist then, with its loading APIs verified into the ledger first.
 
 - **UI feedback (owner):** the `pnpm ui:dev` preview menu matches the staff sidebar (docked left, display font,
   icons, grouped), and the game screen sits beside it. Config is a plain-English menu, **Config › Tax rules › Sales**,
