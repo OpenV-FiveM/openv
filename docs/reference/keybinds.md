@@ -21,6 +21,7 @@ declared (`unknown_name`).
 | `primary_action` | Right mouse | `openv-core` | Global: confirm, interact (any module may listen) |
 | `secondary_action` | G | `openv-core` | Global: the second action of a prompt |
 | `cancel_action` | Escape | `openv-core` | Global: cancel a progress or prompt |
+| `ui_menu_look` | Left Shift | `openv-ui` | In a menu that allows it, takes the menu back after Shift handed the camera to the game |
 | `example_greet` | K | `openv-example` | Calls `example:greet` (the sample module) |
 
 The three global ids are kept from the owner's previous server, so players' saved rebinds carry over.

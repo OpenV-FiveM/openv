@@ -11,6 +11,7 @@ import {
   type UiClientExports,
 } from '@openv/contracts';
 import { INSTANCE } from './core.ts';
+import { UiMenu, type MenuHandlers } from './menu.ts';
 
 let greeted = false;
 
@@ -52,6 +53,17 @@ export const Ui = {
   infoIsOpen: (): boolean => ui()?.infoIsOpen() ?? false,
   /** Sandbox's input dialog: the answers checked against the fields, or null when cancelled or closed. */
   input: async (options: InputOptions): Promise<InputValues | null> => (await ui()?.input(options)) ?? null,
+  /**
+   * Sandbox's settings menu: `Ui.menu(id, label, handlers?, { canLoseFocus })`, add items, then `show()`. With
+   * `canLoseFocus`, Shift hands the camera back until the look-around bind (Left Shift) is pressed again.
+   */
+  menu: (
+    id: string,
+    label: string,
+    handlers?: MenuHandlers,
+    options: { canLoseFocus?: boolean } = {},
+  ): UiMenu => new UiMenu(id, label, ui, handlers, options.canLoseFocus),
+  menuIsOpen: (): boolean => ui()?.menuIsOpen() ?? false,
   /** Sandbox's list menu: the chosen item's `value`, or null when closed. */
   listMenu: async (menus: ListMenus): Promise<string | null> => (await ui()?.listMenu(menus)) ?? null,
   /**

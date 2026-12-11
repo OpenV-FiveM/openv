@@ -207,6 +207,22 @@ Sandbox's input dialog: the answers checked against the fields, or null when can
 input: (options: InputOptions) => Promise<InputValues | null>
 ```
 
+### `Ui.menu`
+
+Sandbox's settings menu: `Ui.menu(id, label, handlers?, { canLoseFocus })`, add items, then `show()`. With `canLoseFocus`, Shift hands the camera back until the look-around bind (Left Shift) is pressed again.
+
+```ts
+menu: (id: string, label: string, handlers?: MenuHandlers, options?: {
+    canLoseFocus?: boolean;
+}) => UiMenu
+```
+
+### `Ui.menuIsOpen`
+
+```ts
+menuIsOpen: () => boolean
+```
+
 ### `Ui.listMenu`
 
 Sandbox's list menu: the chosen item's `value`, or null when closed.
@@ -255,4 +271,15 @@ Closes every view and notification and releases the cursor (Sandbox's UI reset).
 
 ```ts
 reset: () => void
+```
+
+## `MenuHandlers`
+
+```ts
+interface MenuHandlers {
+    /** The player entered this menu (`back` when returning to it). */
+    onOpen?: (back: boolean) => void;
+    /** The menu closed (Escape, `close()`, logout, a new menu). */
+    onClose?: () => void;
+}
 ```

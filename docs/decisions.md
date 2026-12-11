@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-11
 
+- **Settings menu (Sandbox `sandbox-menu`):** `Ui.menu` builds the same item types (button, advanced, checkbox, slider,
+  ticker, colour picker, colour list, input, number, select, text, submenu, back) with callbacks, live `update` and
+  `remove`, and Sandbox's look-around (Shift hands control back; the new `ui_menu_look` bind, Left Shift, takes it
+  again). Differences: values are checked against the item before a callback runs; only the opening resource can
+  change or close its menu; text items are plain text (Sandbox allowed sanitised HTML); the colour picker is in-page
+  sliders (no native popup). Menu sounds wait with the other UI sounds.
+
 - **Action prompt and info overlay (Sandbox):** one prompt at a time with `{keybind}id{/keybind}` key caps (the player's
   key, `Unknown` without one) and `{key}X{/key}`; hidden on logout. Unlike Sandbox (whose hide ignores the id),
   `actionHide(id)` only hides that prompt, so one resource can't hide another's. The info overlay is Sandbox's title

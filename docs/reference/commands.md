@@ -338,6 +338,7 @@ example confirm                           F8: a confirm dialog through Ui.confir
 example prompt [off]                      F8: an action prompt with your key for secondary_action, or hide it
 example info [off]                        F8: an info overlay, or close it
 example input                             F8: an input dialog (number, select, multiline) through Ui.input; prints the answers
+example settings                          F8: a settings menu with every item type, a submenu and live updates through Ui.menu; prints each change
 example menu                              F8: a list menu with a submenu through Ui.listMenu; prints the choice
 example progress [ms]                     F8: a cancelable progress action (default 5000 ms) with an animation; prints how it ended
 example pay <from> <to> <amount>          console: a ledger transfer through @openv/sdk-server

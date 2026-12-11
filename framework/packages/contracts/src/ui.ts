@@ -1,4 +1,5 @@
 import { z } from 'zod/mini';
+import { defineKeybind } from './keybinds.ts';
 import { defineEvent, defineRpc } from './rpc.ts';
 
 /**
@@ -56,6 +57,22 @@ export const UI_VIEWS = {
     keepGameInput: false,
     layer: 'panel',
     closable: true,
+  }),
+  menu: defineView('ui:menu', {
+    owner: UI_RESOURCE,
+    focus: 'cursor+keyboard',
+    keepGameInput: false,
+    layer: 'panel',
+    closable: true,
+  }),
+} as const;
+
+export const UI_KEYBINDS = {
+  /** Sandbox's menu "look around": Shift in a menu that allows it hands the camera back; this bind takes it again. */
+  menuLook: defineKeybind('ui_menu_look', {
+    key: 'lshift',
+    pad: 'keyboard',
+    description: 'Menus: look around',
   }),
 } as const;
 
@@ -196,6 +213,116 @@ export const listMenusSchema = z.record(
 );
 export type ListMenus = z.input<typeof listMenusSchema>;
 
+// ---------------------------------------------------------------- settings menu
+
+const MENU_ID = /^[a-z][a-z0-9_-]{0,47}$/;
+const ITEM_ID = /^[a-z][a-z0-9_-]{0,47}-item\d{1,3}$/;
+const rgbSchema = z.object({
+  r: z.int().check(z.gte(0), z.lte(255)),
+  g: z.int().check(z.gte(0), z.lte(255)),
+  b: z.int().check(z.gte(0), z.lte(255)),
+});
+export type Rgb = z.infer<typeof rgbSchema>;
+const itemBase = { id: z.string().check(z.regex(ITEM_ID)), disabled: z.optional(z.boolean()) };
+const label = shortText(64);
+
+/** One item of Sandbox's `sandbox-menu` (docs/reference/ui.md). */
+export const menuItemSchema = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('button'),
+    ...itemBase,
+    label,
+    tone: z.optional(z.enum(['success', 'danger'])),
+  }),
+  z.object({ type: z.literal('advanced'), ...itemBase, label, secondary: shortText(32) }),
+  z.object({ type: z.literal('checkbox'), ...itemBase, label, checked: z.boolean() }),
+  z.object({
+    type: z.literal('slider'),
+    ...itemBase,
+    label,
+    min: z.number(),
+    max: z.number(),
+    step: z.optional(z.number().check(z.gt(0))),
+    value: z.number(),
+  }),
+  z.object({
+    type: z.literal('ticker'),
+    ...itemBase,
+    label,
+    min: z.int(),
+    max: z.int(),
+    value: z.int(),
+    /** Names for the values: `choices[value - min]`. */
+    choices: z.optional(z.array(shortText(48)).check(z.maxLength(200))),
+  }),
+  z.object({ type: z.literal('colorPicker'), ...itemBase, value: rgbSchema }),
+  z.object({
+    type: z.literal('colorList'),
+    ...itemBase,
+    label: z.optional(label),
+    colors: z
+      .array(z.object({ label: shortText(32), hex: z.string().check(z.regex(/^#[0-9a-fA-F]{6}$/)) }))
+      .check(z.minLength(1), z.maxLength(200)),
+    value: z.int().check(z.gte(0)),
+  }),
+  z.object({
+    type: z.literal('input'),
+    ...itemBase,
+    label,
+    maxLength: z.int().check(z.gte(1), z.lte(1024)),
+    value: z.optional(z.string().check(z.maxLength(1024))),
+  }),
+  z.object({
+    type: z.literal('number'),
+    ...itemBase,
+    label,
+    min: z.optional(z.number()),
+    max: z.optional(z.number()),
+    value: z.optional(z.number()),
+  }),
+  z.object({
+    type: z.literal('select'),
+    ...itemBase,
+    label,
+    options: z
+      .array(z.object({ value: z.string().check(z.regex(/^[\w:.-]{1,64}$/)), label: shortText(64) }))
+      .check(z.minLength(1), z.maxLength(100)),
+    value: z.string(),
+  }),
+  z.object({
+    type: z.literal('text'),
+    id: z.string().check(z.regex(ITEM_ID)),
+    text: z.string().check(z.minLength(1), z.maxLength(600)),
+    style: z.optional(z.array(z.enum(['heading', 'large', 'center', 'pad'])).check(z.maxLength(4))),
+  }),
+  z.object({ type: z.literal('submenu'), ...itemBase, label, menu: z.string().check(z.regex(MENU_ID)) }),
+  z.object({ type: z.literal('back'), ...itemBase, label }),
+]);
+export type MenuItem = z.infer<typeof menuItemSchema>;
+export type MenuItemType = MenuItem['type'];
+
+export const menuSchema = z.object({
+  id: z.string().check(z.regex(MENU_ID)),
+  label,
+  items: z.array(menuItemSchema).check(z.maxLength(100)),
+});
+export type MenuData = z.infer<typeof menuSchema>;
+
+/** A shown menu: the root and every submenu it reaches. */
+export const menuTreeSchema = z.object({
+  root: z.string().check(z.regex(MENU_ID)),
+  menus: z.array(menuSchema).check(z.minLength(1), z.maxLength(20)),
+  /** Sandbox's `canFocusBeLost`: Shift hands the camera back until `UI_KEYBINDS.menuLook`. */
+  canLoseFocus: z.optional(z.boolean()),
+});
+export type MenuTree = z.infer<typeof menuTreeSchema>;
+
+/** What the player did; values are checked against the item before the caller sees them. */
+export type MenuEvent =
+  | { kind: 'select'; menu: string; item: string; value: boolean | number | string | Rgb }
+  | { kind: 'open'; menu: string; back: boolean }
+  | { kind: 'close' };
+
 // ---------------------------------------------------------------- progress
 
 const vector = z.object({ x: z.number(), y: z.number(), z: z.number() });
@@ -301,6 +428,13 @@ export interface UiClientExports {
   infoShow(title: string, description: string | null): boolean;
   infoClose(): void;
   infoIsOpen(): boolean;
+  /** Opens a menu tree (replacing any open menu); false if refused. `onEvent` hears selects, submenu opens and the close. */
+  menuShow(tree: MenuTree, onEvent: (event: MenuEvent) => void): boolean;
+  /** Replaces one item of the open menu, if it is open. */
+  menuUpdate(menu: string, item: MenuItem): boolean;
+  menuRemove(menu: string, itemId: string): void;
+  menuClose(): void;
+  menuIsOpen(): boolean;
   /** The answers, or null when cancelled or closed. */
   input(options: InputOptions): Promise<InputValues | null>;
   /** The chosen item's `value`, or null when closed. */
@@ -332,6 +466,11 @@ export const UI_CLIENT_EXPORTS = [
   'infoIsOpen',
   'input',
   'listMenu',
+  'menuShow',
+  'menuUpdate',
+  'menuRemove',
+  'menuClose',
+  'menuIsOpen',
   'progress',
   'progressCancel',
   'progressFail',

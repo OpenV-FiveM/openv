@@ -29,7 +29,7 @@ top-most closable view only. One file calls the focus natives, after every open 
 from the old one). When `openv-ui` stops it releases focus first. Logging out (`characters:selecting`) closes every
 view except `system` ones. `Ui.reset()` closes everything and clears notifications (Sandbox's UI reset).
 
-Views today: `ui:confirm` and `ui:input` (`cursor+keyboard`, `modal`, closable), `ui:list` (`cursor+keyboard`,
+Views today: `ui:confirm` and `ui:input` (`cursor+keyboard`, `modal`, closable), `ui:list` and `ui:menu` (`cursor+keyboard`,
 `panel`, closable).
 
 ## Notifications
@@ -108,6 +108,54 @@ item's `value`, or `null` when closed. Items: `label`, `description?`, `icon?` (
 `disabled?`, and either `value` (chooses) or `submenu` (opens that menu; a back arrow and Backspace return). Arrow
 keys move, Enter chooses, Escape closes. Only an enabled item's value counts. At most 50 items per menu.
 
+## Settings menu
+
+Sandbox's `sandbox-menu`: a builder for menus whose items change things as the player uses them (vehicle
+customs, clothing, staff tools).
+
+```ts
+const extras = Ui.menu('extras', 'Extras');
+extras.checkbox('Roof rack', { checked: false }, (on) => setRack(on));
+extras.back('Back');
+
+const menu = Ui.menu('customs', 'Customs', { onClose: () => restore() }, { canLoseFocus: true });
+menu.slider('Tint', { min: 0, max: 100, step: 5, value: 40 }, (v) => preview(v));
+const repair = menu.advanced('Repair', { secondary: '$250' }, () => repairVehicle());
+menu.submenu('Extras', extras);
+menu.show();
+menu.update(repair, { secondary: '$300' }); // shown at once while open
+```
+
+| Item | Options | Callback hears |
+| :--- | :--- | :--- |
+| `button(label, { tone?, disabled? }, onSelect)` | `tone`: `success`, `danger` | — |
+| `advanced(label, { secondary }, onSelect)` | a second label on the right (a price) | — |
+| `checkbox(label, { checked }, onChange)` | | `boolean` |
+| `slider(label, { min, max, step?, value }, onChange)` | applied with the check mark, like Sandbox | `number` (snapped to `step`) |
+| `ticker(label, { min, max, value, choices? }, onChange)` | arrows wrap around; `choices[value - min]` names a value | `number` |
+| `colorPicker({ value: { r, g, b } }, onChange)` | in-page red/green/blue, applied with the check mark | `{ r, g, b }` |
+| `colorList({ label?, colors: [{ label, hex }], value }, onChange)` | swatches | the colour's index |
+| `input(label, { maxLength, value? }, onChange)` | every change is sent, like Sandbox | `string` |
+| `number(label, { min?, max?, value? }, onChange)` | | `number` |
+| `select(label, { options: [{ value, label }], value }, onChange)` | in-page list | the option's `value` |
+| `text(text, style?)` | `heading`, `large`, `center`, `pad`; plain text, never HTML | — |
+| `submenu(label, menu)` | opens another `UiMenu` (its `onOpen` runs) | — |
+| `back(label, {}, onSelect?)` | returns to the previous menu | — |
+
+Every item takes `disabled`. Item ids are `<menu id>-item<n>` (Sandbox's), returned by each add. `show()` sends the
+menu and every submenu it reaches (up to 20 menus of 100 items) and replaces any open menu; `close()` closes it.
+`handlers.onOpen(back)` runs when the player enters that menu, `onClose` for every menu in the tree when it closes
+(Escape, `close()`, a new menu, logout, the resource stopping). `update(itemId, patch)` and `remove(itemId)` change
+the open menu at once; only the resource that opened a menu can change or close it.
+
+`openv-ui` checks every value against its item before the callback runs (in range, an existing option, a whole
+number where needed, not disabled), and keeps the item's current value. It is still player input: anything that
+costs money or changes saved state is validated on the server.
+
+**Look around** (Sandbox's `canFocusBeLost`): with `{ canLoseFocus: true }`, releasing Shift in the menu hands mouse
+and keyboard back to the game while the menu stays on screen (dimmed); the `ui_menu_look` bind (Left Shift by
+default, [Keybinds](/reference/keybinds/)) takes the menu back.
+
 ## Progress
 
 Sandbox's progress actions: a bar at the bottom centre while the player does something.
@@ -172,7 +220,7 @@ Client → page pushes (`SendNUIMessage`, queued until the page is ready) and pa
 
 | Push | Request |
 | :--- | :--- |
-| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `action:show`, `action:hide`, `info:show`, `info:close`, `ui:reset` | `ui:ready` (with the page's user agent), `views:answer`, `views:close`, `views:escape` |
+| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `action:show`, `action:hide`, `info:show`, `info:close`, `views:suspend`, `menu:update`, `menu:remove`, `ui:reset` | `ui:ready` (with the page's user agent), `views:answer`, `views:close`, `views:escape`, `menu:select`, `menu:open`, `menu:look` |
 
 ## Dev preview
 
@@ -181,10 +229,9 @@ pnpm ui:dev
 ```
 
 serves the page in a browser with a mock client and a toolbar (each notification type, persistent, clear,
-progress and cancel, prompt, info, input, list, confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
+progress and cancel, prompt, info, input, list, menu, confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
 never built, bundled or committed.
 
 ## Not built yet
 
-The rest of the Phase 3 kit (settings menus), module
-views (`Ui.open`), character screens and UI sounds: [Feature catalogue](/feature-catalogue/).
+Module views (`Ui.open`), character screens and UI sounds: [Feature catalogue](/feature-catalogue/).

@@ -94,7 +94,7 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | Confirm dialog | Sandbox: title, description, yes/no labels, with sounds | `openv-ui` + SDK | In progress |
 | Input dialog | Sandbox: text, number, multiline, select fields (in-page select, never native) | `openv-ui` + SDK | In progress |
 | List menu | Sandbox: items with submenus, back and close | `openv-ui` + SDK | In progress |
-| Settings menu | Sandbox `sandbox-menu`: button, advanced button, slider, ticker, checkbox, colour picker, colour list, input, number, select, text, submenu; live item updates | `openv-ui` + SDK | Planned |
+| Settings menu | Sandbox `sandbox-menu`: button, advanced button, slider, ticker, checkbox, colour picker, colour list, input, number, select, text, submenu; live item updates | `openv-ui` + SDK | In progress |
 | Action prompts | Sandbox: show/hide by id with the key name from the keybinds registry, all hidden on logout | `openv-ui` + SDK | In progress |
 | Info overlay | Sandbox: title and description panel, show/close | `openv-ui` + SDK | In progress |
 | Character select, create, spawn screens | over the Phase 2 character service: list, create (names, date of birth, gender, rules from `characters.rules`), delete, play, spawn picker from `characters.spawnPoints`, AFK warning; the 3D selection scene waits on appearance (Phase 4) | `openv-ui` | Planned |

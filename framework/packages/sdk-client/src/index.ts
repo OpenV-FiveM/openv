@@ -15,6 +15,7 @@ import type { z } from 'zod/mini';
 import { core } from './core.ts';
 
 export { Ui } from './ui.ts';
+export { UiMenu, type MenuHandlers, type MenuPatch } from './menu.ts';
 
 const guard =
   <T>(name: string, run: (input: never) => T | Promise<T>) =>
