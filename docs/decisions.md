@@ -14,6 +14,14 @@ None.
 
 ## 2026-12-11
 
+- **Cash as an item (owner):** "we should 100% make money an item"; chose an item **backed by the ledger** over a plain
+  item. Invariant 2 now reads: cash is a ledger account, shown in the inventory as a `money` item; every move of it
+  (give, drop, stash, steal) is a ledger transfer, and each drop, stash or trunk holding cash has its own ledger
+  account. Updated in `AGENTS.md`, `docs/00` §3.2, `reference/ledger.md`.
+- **Phase 4 inventory, inventory and crafting (owner):** approved: Sandbox's inventory screen as the full reference,
+  written fresh (its UI is GPL); Phase 4 seeds the items its systems use, owners edit them in the Control Plane; donor
+  vanity items wait for the store work. **Item pictures left for now** (Sandbox's images have unclear licences and
+  can't go in the public repos); a plain icon per category until decided.
 - **Pause menu reference (owner):** "we should 100% use that as a full reference when we come to making OpenV's".
   cortex-pause is the full reference for OpenV's pause menu: pages, layout, flows, features, settings and look followed
   closely (README, screenshots, its readable config and locales). Its files are never pasted in (EULA: no

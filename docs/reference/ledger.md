@@ -21,7 +21,7 @@ description: Account kinds, transaction categories, failure reasons and the exac
 
 | Kind | Meaning | Balance rule |
 | :--- | :--- | :--- |
-| `cash` | Cash a character carries. **Cash is an account, never an inventory item.** | ≥ −`overdraftLimit` (default 0) |
+| `cash` | Cash a character carries. **Cash is an account**; the inventory shows it as a `money` item backed by this account (every move is a ledger transfer). | ≥ −`overdraftLimit` (default 0) |
 | `bank` | Bank account | ≥ −`overdraftLimit` |
 | `society` | Business / organisation account | ≥ −`overdraftLimit` |
 | `treasury` | Government treasury; receives taxes | ≥ −`overdraftLimit` |

@@ -20,7 +20,7 @@ previous server (Sandbox) does it, says where it goes in OpenV, and lists the im
 | Character select scene, spawn selection, logout points | [Characters and appearance](/inventory/phase-4/characters-and-appearance/) | Written |
 | Appearance: creator, clothing, barber, tattoos, surgery, outfits | [Characters and appearance](/inventory/phase-4/characters-and-appearance/) | Written |
 | HUD; pause menu and player settings | [HUD and player settings](/inventory/phase-4/hud-and-settings/) | Written |
-| Inventory; crafting | Inventory | To write |
+| Inventory; crafting | [Inventory and crafting](/inventory/phase-4/inventory/) | Written |
 | Cash and bank accounts, wallet, ATMs, banks, transfers; billing, invoices, loans; crypto | Finance | To write |
 | Shops and markets | Finance | To write |
 | Vehicles; garages and impound; fuel; dealerships | Vehicles | To write |
@@ -37,4 +37,5 @@ Each page ends with its own numbered list. Answered decisions go into `docs/deci
 - [Chat](/inventory/phase-4/chat/#improvements-owner-decided-2026-12-11): all 3 approved.
 - [Staff tools](/inventory/phase-4/staff/#improvements-owner-decided-2026-12-11): 6 approved, `/nuke` dropped.
 - [Characters and appearance](/inventory/phase-4/characters-and-appearance/#improvements-owner-decided-2026-12-11): all 4 approved.
-- [HUD and player settings](/inventory/phase-4/hud-and-settings/#improvements-owner-decided-2026-12-11): all 3 approved; the pause menu is OpenV's own, from cortex-pause's ideas.
+- [HUD and player settings](/inventory/phase-4/hud-and-settings/#improvements-owner-decided-2026-12-11): all 3 approved; cortex-pause is the full reference for OpenV's own pause menu.
+- [Inventory and crafting](/inventory/phase-4/inventory/#improvements-owner-decided-2026-12-11): 4 approved (cash is a `money` item backed by the ledger); item pictures left for now.

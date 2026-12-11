@@ -84,7 +84,9 @@ completion before the authoritative duration has elapsed.
 
 ### 3.2 Double-entry ledger with integer minor units and automatic boundary taxes
 - Every balance is a **ledger account** owned by a principal (character cash, character bank, society, government
-  treasury, system mint/sink). Cash is an account, **never** an inventory item.
+  treasury, system mint/sink). Cash is an account. The inventory shows it as a `money` item backed by the ledger
+  (owner, 2026-12-11): every drop, stash or trunk holding cash has its own ledger account, and moving the item is a
+  ledger transfer, so cash can still never be duplicated or lost.
 - Every money movement is a **transaction** of ≥ 2 entries whose deltas sum to zero, in integer minor units
   (`BIGINT` cents). Each carries a `TransactionCategory`, a server-generated `correlationId` and an idempotency key.
 - **Boundary taxes** are applied by the ledger itself. A tax rule matches `(category, payer principal type, payee
@@ -184,7 +186,8 @@ causes, so one id reconstructs an incident end to end. A per-player ring buffer 
 
 - **Code, markup, CSS, assets**: `whip_core`, its recipe and its `oxmysql` fork are LGPL-3.0; its emote list is
   GPL-3.0. Ideas only.
-- **Cash as an item** (banknotes) and bank exports that skip permission checks.
+- **Cash as a free-standing item** (banknotes whose count is the money itself) and bank exports that skip permission
+  checks. OpenV's `money` item is only a view of a ledger account.
 - **Two sources of truth for settings** (`config.lua` plus DB overrides mirrored to JSON files) and rollback limited
   to per-row "reset to default".
 - **A monolithic core** bundling economy, jobs, housing, admin and UI, with satellites that cannot run alone.

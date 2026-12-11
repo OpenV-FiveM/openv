@@ -121,7 +121,9 @@ Full rationale in `docs/00-vision-and-architecture.md` and `docs/02-core-kernel-
 2. **Money only moves through the ledger.** Integer minor units (cents) in `BIGINT`. Balanced double-entry
    (`sum(deltas) === 0`). Every transfer carries a `TransactionCategory`, a server-generated `correlationId` and an
    idempotency key. Taxes are applied by the ledger's tax rules, never by callers. No `AddMoney` / `RemoveMoney`
-   helpers. **Cash is a ledger account, never an inventory item.** Every commit is one `oxmysql` transaction.
+   helpers. **Cash is a ledger account.** It shows in the inventory as a `money` item backed by the ledger (owner,
+   2026-12-11): the item is only a view of a ledger balance, and every move of it (give, drop, stash, steal) is a ledger
+   transfer; no code changes a money item count directly. Every commit is one `oxmysql` transaction.
 3. **`openv-ui` is the only NUI host.** Only `resources/[ui]/openv-ui` may declare `ui_page` or call `SetNuiFocus`,
    `SetNuiFocusKeepInput` or `SendNUIMessage`. The manifest generator and `pnpm check` enforce this.
    (`openv-loadscreen` may use the `loadscreen` directive only.)
