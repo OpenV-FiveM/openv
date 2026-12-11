@@ -24,6 +24,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `GetPlayerRoutingBucket` | `resources/[core]/fv-core/src/server/characters/services/play.ts` |
 | `GetConvar` | `packages/core-server/src/logger.ts` |
 | `GetConvarInt` | `resources/[core]/fv-core/src/server/identity/managers/queue.ts` |
+| `GetNumPlayerIndices`, `GetPlayerEndpoint` (empty once a connecting player closed FiveM) | `resources/[core]/fv-core/src/server/identity/managers/queue.ts` |
 | `getPlayerIdentifiers`, `getPlayerTokens` (also valid for a connecting player's temporary id) | `resources/[core]/fv-core/src/server/identity/services/accounts.ts` |
 | `getPlayers` | `resources/[core]/fv-core/src/server/players.ts` |
 | `on(eventName, handler)` with the `source` global read synchronously inside the handler | `packages/shared/src/bus.ts`, `packages/core-server/src/lifecycle.ts` |
@@ -70,7 +71,7 @@ Real event names (what is passed to `on(...)`):
 | `playerDropped` | server | `packages/core-server/src/lifecycle.ts` |
 | `onResourceStart`, `onResourceStop` | server | `packages/core-server/src/lifecycle.ts` (bus aliases `resourceStart` / `resourceStop`) |
 | `entityRemoved` | server | `packages/core-server/src/lifecycle.ts` |
-| `txAdmin:events:scheduledRestart` (payload `{ secondsRemaining }`) | server | `packages/core-server/src/lifecycle.ts` (bus alias `txAdminScheduledRestart`) |
+| `txAdmin:events:scheduledRestart` (payload `{ secondsRemaining }`; closes the connect queue) | server | `packages/core-server/src/lifecycle.ts` (bus alias `txAdminScheduledRestart`) |
 | `onClientResourceStart`, `onClientResourceStop` | client | `packages/core-client/src/lifecycle.ts` (bus aliases `resourceStart` / `resourceStop`) |
 | `onResourceStop` | client | `resources/[domains]/fv-inventory/src/client/inventory/open.ts` |
 

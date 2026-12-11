@@ -60,6 +60,8 @@ export const KERNEL_COMMANDS = {
   unban: 'unban',
   /** Console: `bans [account id]`: active bans, or every ban of one account. */
   bans: 'bans',
+  /** Console: `queue` lists who waits; `queue close [message]`, `queue open`, `queue prio <account id> <amount>`. */
+  queue: 'queue',
 } as const;
 
 /** Resources that must never run in production; `doctor` fails when one is started there. */

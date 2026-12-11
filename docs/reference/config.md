@@ -79,6 +79,12 @@ shapes: [Zones Reference](/reference/spatial/).
 One record, key `default`: `whitelist` (default `false`). Permission: `players.access.rules.publish` (critical).
 See the [Access Reference](/reference/access/).
 
+### `access.queue`
+
+One record, key `default`: reconnect priority, role priority, the cap, saved place, held slots and closing before a
+restart. Permission: `players.access.rules.publish` (critical). Fields:
+[Access Reference](/reference/access/#queue-accessqueue).
+
 ### `characters.rules`
 
 One record, key `default`: character limit, first state id and age range. Defaults ship in code. Permission:

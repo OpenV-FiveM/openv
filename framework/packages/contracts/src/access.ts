@@ -13,6 +13,39 @@ export type AccessRules = z.output<typeof accessRulesSchema>;
 
 export const ACCESS_RULE_DEFAULTS: AccessRules = { whitelist: false };
 
+/** The one record in `access.queue`. */
+export const QUEUE_RULES_KEY = 'default';
+
+export const queueRulesSchema = z.object({
+  /** Added for a while after any disconnect, so a crash doesn't cost your place. */
+  crashPriority: z.int().check(z.minimum(0), z.maximum(1000)),
+  crashMinutes: z.int().check(z.minimum(0), z.maximum(240)),
+  /** Role name → priority; a player's roles add up. */
+  rolePriority: z.record(
+    z.string().check(z.regex(/^[a-z0-9_-]{1,32}$/)),
+    z.int().check(z.minimum(0), z.maximum(1000)),
+  ),
+  /** The total is capped here. */
+  maxPriority: z.int().check(z.minimum(1), z.maximum(10_000)),
+  /** Leaving the queue keeps your place this long. */
+  savedPositionMinutes: z.int().check(z.minimum(0), z.maximum(60)),
+  /** A slot is held this long for an admitted player to load in. */
+  holdMinutes: z.int().check(z.minimum(1), z.maximum(15)),
+  /** Close the queue this many minutes before a txAdmin scheduled restart; 0 = don't. */
+  closeBeforeRestartMinutes: z.int().check(z.minimum(0), z.maximum(30)),
+});
+export type QueueRules = z.output<typeof queueRulesSchema>;
+
+export const QUEUE_RULE_DEFAULTS: QueueRules = {
+  crashPriority: 50,
+  crashMinutes: 20,
+  rolePriority: {},
+  maxPriority: 1000,
+  savedPositionMinutes: 5,
+  holdMinutes: 3,
+  closeBeforeRestartMinutes: 1,
+};
+
 export interface Ban {
   id: number;
   accountId: number | null;

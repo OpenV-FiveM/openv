@@ -241,6 +241,17 @@ bans [account id]
 
 Details: [Access Reference](/reference/access/).
 
+## `queue`
+
+```text
+queue                                 who is waiting, slots and held slots
+queue close [message…]                refuse new connections and empty the queue
+queue open
+queue prio <account id> <amount>      temporary priority until they next get in (0 removes it)
+```
+
+Details: [Access Reference](/reference/access/#queue-accessqueue).
+
 ## `events`
 
 ```text

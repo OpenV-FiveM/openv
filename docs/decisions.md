@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-11
 
+- **Connect queue (queue part 2):** pure `ConnectQueue` in `openv-core` following Framework-V
+  `identity/managers/{queue,priority}.ts`: priority then arrival, live position text every 5 s, held slots while
+  admitted players load, saved place after leaving, reconnect priority after any disconnect, temporary priority
+  (`queue prio`) and role priority from the `access.queue` record (`rolePriority`, since OpenV roles have no
+  priority field). Closes before a txAdmin scheduled restart and with `queue close`. Sandbox's emoji texts are not
+  copied; OpenV writes its own.
+
 - **Bans and whitelist (queue part 1):** `ov_bans` / `ov_ban_identifiers` (migration 0009) following Framework-V
   `migrations/0005_create_identity.sql` and `identity/services/bans.ts`: a ban copies every identifier and hardware
   token of the account and is checked on connect before the account loads. Whitelist = `access.rules` record +

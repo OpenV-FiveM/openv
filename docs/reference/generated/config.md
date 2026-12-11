@@ -14,6 +14,7 @@ Namespaces match `^[a-z][a-zA-Z0-9]*\.[a-z][a-zA-Z0-9]*$`, keys match
 
 | Namespace |
 | :--- |
+| `access.queue` |
 | `access.rules` |
 | `characters.rules` |
 | `characters.spawnPoints` |
