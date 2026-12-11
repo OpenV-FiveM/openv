@@ -36,6 +36,13 @@ describe('docs-check contract checks', () => {
       'table `ov_b` is not documented',
       'table `ov_c` is documented but no migration creates it',
     ]);
+    expect(
+      checkTables(
+        ['ov_a'],
+        '### `ov_a`\n### `ov_m` (`openv-gone`, migration 0001)',
+        (r) => r !== 'openv-gone',
+      ),
+    ).toEqual([]);
   });
 
   it('lists natives called in code but missing from the ledger', async () => {

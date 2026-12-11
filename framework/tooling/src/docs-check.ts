@@ -102,9 +102,20 @@ export function crossCheck(
   return issues;
 }
 
-/** `ov_*` tables created by migrations compared with the `### \`ov_…\`` headings of database.md. */
-export function checkTables(created: readonly string[], databasePage: string): DocIssue[] {
-  const documented = new Set([...databasePage.matchAll(/^###\s+`(ov_[a-z0-9_]+)`/gm)].map((m) => m[1]!));
+/**
+ * `ov_*` tables created by migrations compared with the `### \`ov_…\`` headings of database.md. A module table's
+ * heading names its resource (`### \`ov_x\` (\`openv-gov\`, …)`); it is skipped when that resource isn't checked out.
+ */
+export function checkTables(
+  created: readonly string[],
+  databasePage: string,
+  present: (resource: string) => boolean = () => true,
+): DocIssue[] {
+  const documented = new Set(
+    [...databasePage.matchAll(/^###\s+`(ov_[a-z0-9_]+)`(?:\s+\(`(openv-[a-z0-9-]+)`)?/gm)]
+      .filter((m) => !m[2] || present(m[2]))
+      .map((m) => m[1]!),
+  );
   const made = new Set(created);
   const file = 'reference/database.md';
   return [
@@ -228,7 +239,10 @@ async function runContractChecks(): Promise<DocIssue[]> {
   // A resource repo's CI checks out the hub without openv-core's submodule: no migrations, nothing to compare.
   if (created.length > 0) {
     created.push('ov_schema_migrations');
-    issues.push(...checkTables(created, await read('reference/database.md')));
+    const resources = new Set(
+      (await glob(['resources/*/*/resource.config.ts'], { cwd: ROOT })).map((f) => f.split('/')[2]!),
+    );
+    issues.push(...checkTables(created, await read('reference/database.md'), (r) => resources.has(r)));
   }
 
   const sources: string[] = [];
