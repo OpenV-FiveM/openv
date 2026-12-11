@@ -98,7 +98,7 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
       its views.
 - [ ] An operator creates a zone with gizmos, publishes it, sees it live for all players, and rolls it back in one
       click — all recorded in `config_audit`.
-- [ ] Owner guides for the Control Plane published.
+- [x] Owner guides for the Control Plane published (`docs/guides/owners/`, owner 2026-12-11).
 
 ## Phase 4 — Playable Base
 

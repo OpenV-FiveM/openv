@@ -129,7 +129,9 @@ Rules:
 
 **Built (Phase 1):** the record engine and the `config` console command (`docs/reference/config.md`). **Built
 (Phase 3):** JSON Schema export and the generated forms of the Control Plane's Config section
-(`docs/reference/control-plane.md`), and change sets (§B.3). Keyed client deltas follow.
+(`docs/reference/control-plane.md`), and change sets (§B.3). Keyed client deltas: each namespace whose values
+clients mirror sends one event per changed key from its `apply` (today `spatial.zones`, `spatial:zoneChanged`), so a
+publish, rollback or change set sends only what changed.
 
 ### B.3 Workflow: `Draft → Validate → Diff → Publish → (Rollback)`
 

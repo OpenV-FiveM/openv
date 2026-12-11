@@ -35,6 +35,7 @@ export default defineConfig({
             '05-roadmap',
           ],
         },
+        { label: 'Server owners', items: [{ autogenerate: { directory: 'guides/owners' } }] },
         { label: 'Module developers', items: [{ autogenerate: { directory: 'guides/modules' } }] },
         { label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },
         { label: 'Decisions', items: ['decisions'] },

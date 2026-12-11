@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-11
 
+- **Owner guides (agent):** the Phase 3 exit criterion "Owner guides for the Control Plane published" is met by
+  `docs/guides/owners/` (a new "Server owners" group on the docs site): the staff panel and first access, staff
+  roles, changing settings (incl. publish together and going back), zones and spawn points, fixing money, and
+  players, logs and health. Plain words, task by task, linking to the reference pages for detail.
+- **Keyed client deltas (agent):** counted as built. Only `spatial.zones` is mirrored on clients, and its `apply`
+  already sends `spatial:zoneChanged` per changed key (publish, rollback and change sets alike). A generic client
+  config mirror waits until a module needs config on the client, rather than being built speculatively.
 - **Change sets (agent):** docs/03 §B.3 step 6 is built as Config › **Publish together**: pick 2–20 open drafts (any
   areas the player may publish), one reason, one transaction, one correlation id; all go live or none. Each draft's
   area validates it with the rest of the set applied, so linked changes (a zone and its spawn points) are checked

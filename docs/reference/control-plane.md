@@ -6,8 +6,8 @@ description: openv-control-plane, the in-game staff panel - opening it, sections
 # Control Plane
 
 > **Status:** Phase 3. Built: the panel shell and the Doctor, Players, Money, Logs, Roles and Config sections
-> (Draft → Validate → Diff → Publish → Rollback, change sets), and the zone and point builders. Keyed client deltas,
-> entity placements and routes follow ([Feature catalogue](/feature-catalogue/)).
+> (Draft → Validate → Diff → Publish → Rollback, change sets), and the zone and point builders. Entity placements and
+> routes follow. How-tos for owners: [The staff panel](/guides/owners/control-plane/) ([Feature catalogue](/feature-catalogue/)).
 
 `openv-control-plane` is the in-game staff panel over config records and the kernel's operator tools
 (`docs/03-control-plane-and-ui.md` Part B). Its screens are module views rendered inside `openv-ui`

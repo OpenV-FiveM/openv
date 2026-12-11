@@ -13,7 +13,9 @@ Run it as shipped, or turn modules off and bring your own. Every planned system 
 > the double-entry ledger, permissions, versioned config records with live tax rules, zones, `doctor`,
 > `support-bundle`, `/bug`, the `openv-devtest` cheating-client checks, the server and client SDKs, characters, the
 > connect queue, whitelist and bans, keybinds, jobs (`openv-gov`), module guides and the docs site
-> (<https://openv-fivem.github.io/openv/>).
+> (<https://openv-fivem.github.io/openv/>). Phase 3 so far: the `openv-ui` kit and the in-game staff panel (Doctor,
+> Players, Money, Logs, Roles, Config with change sets, zone and spawn point builders), with
+> [owner guides](docs/guides/owners/control-plane.md).
 > Nothing is released or playable yet. Console commands: [`docs/reference/commands.md`](docs/reference/commands.md).
 
 ## What OpenV is for
@@ -78,6 +80,7 @@ pnpm check && pnpm test && pnpm build
 - [Control Plane & UI](docs/03-control-plane-and-ui.md)
 - [Public Documentation Site](docs/04-public-docs-site.md)
 - [Roadmap](docs/05-roadmap.md)
+- [Server owner guides](docs/guides/owners/control-plane.md)
 - [Decisions Log](docs/decisions.md)
 - [Verified FXServer & oxmysql API Ledger](docs/reference/fxserver-apis.md)
 
