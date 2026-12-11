@@ -26,5 +26,10 @@ set openv_log_db_level "warn"
 # set openv_webhook_log "https://discord.com/api/webhooks/..."
 # set openv_webhook_error "https://discord.com/api/webhooks/..."
 
+# Optional live updates service (docs/guides/owners/live-updates.md). Start it with: pnpm realtime
+# set openv_realtime_url "ws://127.0.0.1:30125"
+# set openv_realtime_secret "<the same long secret as OPENV_REALTIME_SECRET>"
+# set openv_realtime_public_url "wss://live.example.com"
+
 exec config/permissions.cfg
 exec config/resources.cfg

@@ -94,6 +94,7 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `characters:afkWarning` | server → client | event: idle on character selection; `{ seconds }` until the kick |
 | `kernel:reportBug` | client → server | `bug <text>` in F8: stores a snapshot in `ov_bug_reports`, answers `{ id }`; 1 per minute, burst 3 |
 | `example:greet` | client → server | `openv-example`: answers the caller's principal, the zones the server sees them in and a greeting count ([SDK](/reference/sdk/)) |
+| `realtime:ticket` | client → server | a single-use ticket for the realtime sidecar with the topics the player may receive; `off`, `unavailable` or `nothing` otherwise; 1/s, burst 3 ([Realtime](/reference/realtime/)) |
 | `spatial:zones` | client → server | one page (100) of enabled zones; 20/s, burst 40 ([Zones](/reference/spatial/)) |
 | `spatial:zoneChanged` (event) | server → client | one zone published, changed or removed (`zone: null`) |
 | `ui:notify` (event) | server → client | `openv-ui`: show a notification ([UI](/reference/ui/)) |

@@ -21,7 +21,8 @@
     "check": "oxlint && oxfmt --check . && pnpm typecheck && pnpm check:invariants && pnpm docs:check",
     "test": "vitest run",
     "docs:dev": "pnpm --filter @openv/docs dev",
-    "docs:build": "pnpm --filter @openv/docs build"
+    "docs:build": "pnpm --filter @openv/docs build",
+    "realtime": "pnpm --filter @openv/realtime start"
   },
   "devDependencies": {
     "@citizenfx/client": "2.0.38784-1",

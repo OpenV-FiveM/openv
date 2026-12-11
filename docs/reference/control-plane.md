@@ -124,8 +124,10 @@ screen.
   it, or **Clear all**.
 - **From a line:** **Everything from this action** shows every event with the same log reference (one action's whole
   story: the request, what it changed, any tax). **Only account 12** narrows to that player.
-- **Watch live** checks for new events every 3 seconds and adds them to the top, highlighted, with the filters still
-  applied. Security with Watch live on is the live monitor.
+- **Watch live** adds new events to the top, highlighted, with the filters still applied. With the
+  [realtime sidecar](/reference/realtime/) running, they arrive as they happen (`realtime:ticket`, topic
+  `telemetry`); otherwise, or if it drops, the screen reloads and checks every 3 seconds. Security with Watch live on
+  is the live monitor.
 - **Load older** pages back 50 at a time.
 
 ## Roles

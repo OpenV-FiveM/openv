@@ -7,6 +7,7 @@ export default defineConfig({
       'packages/*/src/**/*.test.ts',
       'resources/*/*/src/domain/**/*.test.ts',
       'tooling/src/**/*.test.ts',
+      'apps/realtime/src/**/*.test.ts',
     ],
     environment: 'node',
   },

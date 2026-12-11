@@ -34,6 +34,7 @@ reference only and **never** verify an API. Paths below are relative to `E:\Fram
 | `GetCurrentResourceName` | `packages/core-server/src/lifecycle.ts` (`onThisResourceStop`) |
 | `GetInvokingResource` | `resources/[core]/fv-core/src/server/api/install.ts` |
 | `exports(name, fn)` (register a server export), `exports['<resource>'].<name>(…)` (call another resource's export; plain data and functions cross, errors lose their message) | `resources/[core]/fv-core/src/server/api/install.ts`; `packages/core-server/src/core.ts`; `packages/core-server/src/hooks.ts` (function references as arguments) |
+| `WebSocket` (Node 22 global client; `openv-core`'s realtime link only) | Node docs: [globals › WebSocket](https://nodejs.org/docs/latest-v22.x/api/globals.html#websocket) (no flag since v22.0.0, stable since v22.4.0); FXServer's `libnode22.dll` is v22.22.0 (checked 2026-12-11). `openv-core` checks `typeof WebSocket` first and `doctor` reports a missing client |
 | `fetch` (Node 22 global, Discord webhooks only) | `resources/[core]/fv-core/src/server/logger/services/discord.ts` |
 | `GetResourceMetadata`, `GetNumResources`, `GetResourceByFindIndex` | `resources/[domains]/fv-admin/src/server/admin/controllers/developer.ts` |
 | `GetResourceState` | `resources/[dev]/fv-devtest/src/server/inventory/index.ts` |
@@ -127,5 +128,8 @@ order), and avoid a follow-up read when the write already returns what you need 
 - `oxmysql` `prepare`, `transaction`, `rawExecute`, slow-query convars
 - `RegisterNetEvent`, `TriggerClientEvent`, `TriggerServerEvent` (not needed: the transport uses `onNet` / `emitNet`)
 - Node `fs` writes outside a resource folder under FXServer
+- NUI page opening a `WebSocket` to the realtime sidecar (`ws://127.0.0.1` on the same machine, `wss://` otherwise):
+  used only by Logs › Watch live, which falls back to polling when it fails; confirmed by the owner's in-game test
+  of realtime slice 1, then moved up.
 - NUI Chromium version (Phase 3, before relying on newer CSS): `openv-ui` logs the page's user agent on start
   (`[openv-ui] page ready: …` in the client log); until it is recorded here the page is built for `es2020`.

@@ -77,6 +77,7 @@ export const DOCTOR_AREA_LABELS: Record<string, string> = {
   rbac: 'Permissions',
   config: 'Settings',
   dev: 'Developer tools',
+  realtime: 'Live updates',
 };
 
 /** How staff screens name each doctor check, and what it looks at. Migration checks are `migrations.<resource>`. */
@@ -119,6 +120,10 @@ export const DOCTOR_CHECK_INFO: Record<string, { title: string; about: string }>
   'config.records': {
     title: 'Published settings',
     about: 'Every published setting still fits its area and is in use.',
+  },
+  'realtime.link': {
+    title: 'Live updates service',
+    about: 'The optional service that makes staff screens update live. Everything works without it.',
   },
   'dev.resources': {
     title: 'Developer tools',

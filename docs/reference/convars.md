@@ -33,6 +33,16 @@ They are read when `openv-core` starts; restart it after changing one.
 | `openv_log_db_level` | `warn` | Lowest console level also stored in `ov_logs` |
 | `openv_webhook_<channel>` | unset | Discord webhook per channel ([Telemetry Reference](/reference/telemetry/)). Secret |
 
+## Realtime sidecar (`openv-core`)
+
+Optional; unset means off. Details: [Realtime Reference](/reference/realtime/).
+
+| Convar | Default | Notes |
+| :--- | :--- | :--- |
+| `openv_realtime_url` | unset | Where `openv-core` connects to the sidecar, e.g. `ws://127.0.0.1:30125` |
+| `openv_realtime_secret` | unset | Shared with the sidecar's `OPENV_REALTIME_SECRET`. Secret |
+| `openv_realtime_public_url` | `openv_realtime_url` | Where staff screens connect, e.g. `wss://live.example.com` |
+
 ## Permissions (`openv-core`)
 
 | Convar | Default | Notes |

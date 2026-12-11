@@ -468,7 +468,7 @@ output: {
 ```ts
 input: {
   stream: "ledger" | "config_audit" | "world_activity" | "security_telemetry" | null;
-  name: "ledger:transferred" | "ledger:taxed" | "ledger:accountOpened" | "config:drafted" | "config:published" | "config:discarded" | "rbac:granted" | "rbac:revoked" | "rbac:roleAssigned" | "rbac:roleRemoved" | "rbac:overrideExpired" | "command:used" | "diagnostics:bundleCreated" | "diagnostics:bugReported" | "characters:created" | "characters:deleted" | "characters:spawned" | "characters:loggedOut" | "characters:afkKicked" | "example:greeted" | "routing:playerMoved" | "routing:bucketReleased" | "session:started" | "session:ended" | "rpc:rejected" | "state:reverted" | "state:refused" | "access:banned" | "access:unbanned" | "access:refused" | "ui:progressRejected" | "jobs:created" | "jobs:changed" | "jobs:given" | "jobs:removed" | null;
+  name: "ledger:transferred" | "ledger:taxed" | "ledger:accountOpened" | "config:drafted" | "config:published" | "config:discarded" | "rbac:granted" | "rbac:revoked" | "rbac:roleAssigned" | "rbac:roleRemoved" | "rbac:overrideExpired" | "command:used" | "diagnostics:bundleCreated" | "diagnostics:bugReported" | "characters:created" | "characters:deleted" | "characters:spawned" | "characters:loggedOut" | "characters:afkKicked" | "example:greeted" | "routing:playerMoved" | "routing:bucketReleased" | "session:started" | "session:ended" | "rpc:rejected" | "realtime:ticketRefused" | "state:reverted" | "state:refused" | "access:banned" | "access:unbanned" | "access:refused" | "ui:progressRejected" | "jobs:created" | "jobs:changed" | "jobs:given" | "jobs:removed" | null;
   correlationId: string | null;
   who: string | null;
   before: number | null;
@@ -867,6 +867,26 @@ input: {
 
 output: {
   id: number;
+}
+```
+
+## `realtime:ticket`
+
+- Rate limit (per session, when a client calls): 1/s, burst 3
+
+```ts
+input: null
+
+output: {
+  ok: true;
+  value: {
+    url: string;
+    ticket: string;
+    topics: "telemetry"[];
+  };
+} | {
+  ok: false;
+  reason: "off" | "unavailable" | "nothing";
 }
 ```
 

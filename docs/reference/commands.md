@@ -30,6 +30,7 @@ Checks today (more join as subsystems are built; full list in
 | `database` | circuit breaker closed; query count, p50 / p95 latency, timeouts, errors and slow queries since start |
 | `migrations` | per resource: applied, none pending, no checksum drift |
 | `convars` | the [network security convars](/reference/convars/) |
+| `realtime` | the optional [realtime sidecar](/reference/realtime/#doctor): off, connected, or why it can't be reached |
 
 Example:
 

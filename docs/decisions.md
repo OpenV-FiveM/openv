@@ -14,6 +14,15 @@ None.
 
 ## 2026-12-11
 
+- **Realtime slice 1 (agent):** `framework/apps/realtime` (Node, `ws` MIT) listens on one port (`30125`,
+  `127.0.0.1` by default); the first message decides whether a connection is `openv-core`'s link (`hello` with the
+  secret, same machine only unless `OPENV_REALTIME_REMOTE_LINK=1`) or a screen (`auth` with a ticket). Live events
+  are pushed as recorded, before their database id exists; Logs gives them screen-only negative ids and keeps
+  paging by stored ids. Watch live falls back to 3-second polling (after a reload) whenever the sidecar is off or
+  drops. Convars `openv_realtime_url`, `openv_realtime_secret`, `openv_realtime_public_url`; RPC
+  `realtime:ticket`; event `realtime:ticketRefused`; doctor `realtime.link`. Run with `pnpm realtime`. Owner approved
+  without an in-game test ("I'm sure it's fine"), so the NUI-to-sidecar WebSocket stays under "Not yet verified"
+  in the API ledger until a test confirms it.
 - **Realtime sidecar design signed off (owner):** `docs/06-realtime-sidecar.md`. Owner chose: the game server connects
   out (1), web staff sign in with a one-time code from the game (2), the Discord bot after the live pushes and web
   side (3). Building starts with §10 slice 1. Proposes: the game server opens one outbound authenticated WebSocket to the sidecar; players connect with
