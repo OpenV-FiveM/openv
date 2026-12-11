@@ -40,8 +40,8 @@ A framework a server owner can trust with a real economy and a real staff team:
 | :--- | :--- | :--- |
 | Gate S0 | Architecture sign-off (`docs/00`–`05`) | Signed off |
 | 1 | Core kernel and runtime: workspace and tooling, contracts, `openv-core` (database adapter, sessions, RPC, ledger and taxes, RBAC, spatial, state-bag guard, telemetry, diagnostics), docs site | Signed off |
-| 2 | SDKs and foundational modules: `@openv/sdk-server` / `sdk-client`, characters, `openv-gov` (treasury, tax policy, societies) | **In progress** |
-| 3 | `openv-ui` and `openv-control-plane` | Locked |
+| 2 | SDKs and foundational modules: `@openv/sdk-server` / `sdk-client`, characters, `openv-gov` (treasury, tax policy, societies) | Signed off |
+| 3 | `openv-ui` (notifications, dialogs, progress, menus, character screen) and `openv-control-plane` (staff panel) | **In progress** |
 | 4 | Playable base: characters and appearance, HUD, chat, staff panel and anticheat, inventory, finance and shops, vehicles, garages, medical, world | Locked |
 | 5 | Services and jobs: police, EMS, dispatch, MDT, jail, mechanics, businesses, civilian jobs | Locked |
 | 6 | The living city: phone and laptop, housing, crime and heists, gangs, casino | Locked |
