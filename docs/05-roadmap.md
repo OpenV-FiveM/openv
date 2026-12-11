@@ -90,7 +90,7 @@ Each phase ends with a server that boots cleanly and passes `doctor`.
 4. Optional realtime sidecar service (Node, runs beside FXServer, never holds the database): live pushes to
    `openv-ui` without a round-trip through the game server (players connect with a single-use, short-lived ticket
    the game server mints from `source`), the Control Plane's web side, and the Discord bot. Design is written into
-   `docs/` and signed off before any code.
+   `docs/` and signed off before any code (`docs/06-realtime-sidecar.md`, signed off 2026-12-11).
 
 **Exit criteria**
 - [ ] Build fails if any other resource declares `ui_page` or calls focus natives.

@@ -33,6 +33,7 @@ export default defineConfig({
             '03-control-plane-and-ui',
             '04-public-docs-site',
             '05-roadmap',
+            '06-realtime-sidecar',
           ],
         },
         { label: 'Server owners', items: [{ autogenerate: { directory: 'guides/owners' } }] },

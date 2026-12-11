@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-11
 
+- **Realtime sidecar design signed off (owner):** `docs/06-realtime-sidecar.md`. Owner chose: the game server connects
+  out (1), web staff sign in with a one-time code from the game (2), the Discord bot after the live pushes and web
+  side (3). Building starts with §10 slice 1. Proposes: the game server opens one outbound authenticated WebSocket to the sidecar; players connect with
+  single-use 30-second tickets minted from `source`; topics declared in contracts with a node each (telemetry,
+  sessions, doctor first); the sidecar never touches the database or decides anything, and everything works with it
+  off.
+- **Owner guides signed off (owner):** the roadmap's "Owner guides for the Control Plane published" criterion is met.
 - **Owner guides (agent):** the Phase 3 exit criterion "Owner guides for the Control Plane published" is met by
   `docs/guides/owners/` (a new "Server owners" group on the docs site): the staff panel and first access, staff
   roles, changing settings (incl. publish together and going back), zones and spawn points, fixing money, and

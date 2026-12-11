@@ -105,7 +105,7 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | Overview, players and sessions, roles and overrides, taxes, ledger explorer | the console's `doctor`, `sessions`, `role`/`perm`, tax rules and `ledger` as screens | `openv-control-plane` | In progress |
 | Live monitor and correlation search | `security_telemetry` live, all four streams by `correlationId` | `openv-control-plane` | In progress |
 | Owner guides for the Control Plane | `docs/guides/owners/` | docs | Planned |
-| Realtime sidecar (live UI pushes, web side, Discord bot) | optional; design written and signed off before any code | separate service | Planned |
+| Realtime sidecar (live UI pushes, web side, Discord bot) | optional; design written and signed off before any code ([design](/06-realtime-sidecar/), signed off 2026-12-11) | separate service | In progress |
 
 ## Phase 4: Playable base
 
