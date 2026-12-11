@@ -72,7 +72,7 @@ values as on [Chat](/inventory/phase-4/chat/).
 | Next payment = ceil(remaining ÷ payments left × max(1, missed) × (1 + interest)) | pure function with tests | Build |
 | Can't pay more than 5 days ahead | same | Build |
 | Default seizes the vehicle or forecloses the property | | Later (vehicles this phase; housing Phase 6) |
-| Vehicle and property loans created by dealerships and real estate | | Later (dealerships this phase; housing Phase 6) |
+| Vehicle and property loans created by dealerships and real estate | | Later (dealerships Phase 5; housing Phase 6) |
 | Payment reminders on the phone | | Later (phone) |
 
 ## Crypto

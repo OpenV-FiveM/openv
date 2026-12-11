@@ -128,7 +128,6 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | Vehicles: ownership, plates, keys, locks | `openv-vehicles` | Planned |
 | Garages and impound | `openv-vehicles` | Planned |
 | Fuel | `openv-vehicles` | Planned |
-| Dealerships | `openv-vehicles` | Planned |
 | Needs and status: hunger, thirst, stress, buffs | `openv-player` | Planned |
 | Medical: damage, limbs, bleeding, death, revive, hospital | `openv-player` | Planned |
 | Weapons: damage modifiers, attachments, serials | `openv-player` | Planned |
@@ -146,6 +145,7 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | System | Resource | Status |
 | :--- | :--- | :--- |
 | Duty and payroll (on top of `openv-gov` jobs; see [Sandbox Parity Log](/sandbox-parity/)) | `openv-jobs` | Planned |
+| Dealerships: staffed sales, NoPixel 4.0-style vehicle ordering (Mosley's and the other dealers), stock, test drives, loans, buyback, rentals (moved from Phase 4 by the owner, 2026-12-11) | `openv-vehicles` | Planned |
 | Police: cuffs, escort, search, seize, radar, speed gun, armoury | `openv-gov` | Planned |
 | Evidence, CCTV, mugshots | `openv-gov` | Planned |
 | Fines, tickets, jail, community service | `openv-gov` | Planned |

@@ -23,7 +23,7 @@ previous server (Sandbox) does it, says where it goes in OpenV, and lists the im
 | Inventory; crafting | [Inventory and crafting](/inventory/phase-4/inventory/) | Written |
 | Cash and bank accounts, wallet, ATMs, banks, transfers; billing, invoices, loans; crypto | [Finance and shops](/inventory/phase-4/finance/) | Written |
 | Shops and markets | [Finance and shops](/inventory/phase-4/finance/) | Written |
-| Vehicles; garages and impound; fuel; dealerships | [Vehicles](/inventory/phase-4/vehicles/) | Written |
+| Vehicles; garages and impound; fuel (dealerships moved to Phase 5) | [Vehicles](/inventory/phase-4/vehicles/) | Written |
 | Needs and status; medical | Needs and medical | To write |
 | Weapons; animations, emotes, walk styles, props; interaction and targeting | Weapons, animations and interaction | To write |
 | Doors and locks; time and weather; blips, interiors, objects, NPCs, locations; sounds | World | To write |
@@ -40,4 +40,4 @@ Each page ends with its own numbered list. Answered decisions go into `docs/deci
 - [HUD and player settings](/inventory/phase-4/hud-and-settings/#improvements-owner-decided-2026-12-11): all 3 approved; cortex-pause is the full reference for OpenV's own pause menu.
 - [Inventory and crafting](/inventory/phase-4/inventory/#improvements-owner-decided-2026-12-11): 4 approved (cash is a `money` item backed by the ledger); item pictures left for now.
 - [Finance and shops](/inventory/phase-4/finance/#improvements-owner-decided-2026-12-11): all 5 approved.
-- [Vehicles](/inventory/phase-4/vehicles/#improvements-owner-decided-2026-12-11): 2 approved; electric charging open.
+- [Vehicles](/inventory/phase-4/vehicles/#improvements-owner-decided-2026-12-11): all decided: own minigames, battery and chargers for electric cars; dealerships moved to Phase 5 with NoPixel 4.0-style ordering.

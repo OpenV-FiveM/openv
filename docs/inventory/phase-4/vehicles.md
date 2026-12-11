@@ -62,7 +62,7 @@ Plan values as on [Chat](/inventory/phase-4/chat/).
 | 32 fuel stations (zones), pump models; jerry cans (fill and use) | zones as config records | Build |
 | Price per percent by class ($1.25 compacts … $5 planes); pay cash or bank ("Fuel Purchase") | same, as config; paid through the ledger | Build |
 | The client named the vehicle class and the amount, which set the price | the server reads both from the vehicle | Build (security fix) |
-| Electric vehicles | | Decide (2) |
+| Electric vehicles | a battery that drains like a tank, charged at chargers placed with the builder, at its own price, with the pump-screen display | Build (improvement 2) |
 
 **Fuel improvements from [whip_fuel](https://github.com/WHIPFX/whip_fuel)** (owner, 2026-12-11: Sandbox's fuelling,
 improved with whip_fuel's ideas). It is LGPL-3.0, so ideas and behaviour only, from its README; its streamed pump
@@ -104,17 +104,21 @@ models are not used.
 
 ## Dealerships
 
+**Moved to Phase 5 (owner, 2026-12-11)**, with the dealership jobs. No self-service sales. When dealerships are built they are improved a lot,
+following NoPixel 4.0's approach: ordering a vehicle (at Mosley's and the other dealers) and the flow around it.
+The details are worked out with the owner when the dealership is built.
+
 | Sandbox | OpenV | Plan |
 | :--- | :--- | :--- |
-| Premium Deluxe Motorsport and 6STR Motors: showroom, catalogue zones, stock per model, test drive (90 s), delivery garage | same; dealerships as config records | Build |
-| Sales run by an employee: price = stock price × (1 + profit %, 10–25, default 15); the employee earns 25 % of the margin; the dealership gets the rest | same | Later (dealership jobs, Phase 5); self-service until then (improvement 3) |
-| Pay in full, or a loan: down payment %, weeks, credit check by the employee | same, through finance | Build |
-| Buyback: 75 % of value, minus 2 % per strike | same | Build |
-| Stock commands: `/setstock`, `/incstock`, `/setstockprice`, `/setstockname`, `/setstockclass` | the Control Plane (stock and prices as config) | Build |
-| Sales history and current owner lookup | same | Build |
-| Rentals (rent, return, pending) and a bicycle stand | same | Build |
-| Government fleet shop (police, EMS vehicles) | | Later (Phase 5) |
-| Donator vehicles | | Later (with the store) |
+| Premium Deluxe Motorsport and 6STR Motors: showroom, catalogue zones, stock per model, test drive (90 s), delivery garage | same; dealerships as config records | Phase 5 |
+| Sales run by an employee: price = stock price × (1 + profit %, 10–25, default 15); the employee earns 25 % of the margin; the dealership gets the rest | same | Phase 5 |
+| Pay in full, or a loan: down payment %, weeks, credit check by the employee | same, through finance | Phase 5 |
+| Buyback: 75 % of value, minus 2 % per strike | same | Phase 5 |
+| Stock commands: `/setstock`, `/incstock`, `/setstockprice`, `/setstockname`, `/setstockclass` | the Control Plane (stock and prices as config) | Phase 5 |
+| Sales history and current owner lookup | same | Phase 5 |
+| Rentals (rent, return, pending) and a bicycle stand | same | Phase 5 |
+| Government fleet shop (police, EMS vehicles) | | Phase 5 |
+| Donator vehicles | | Phase 5 |
 
 ## Staff
 
@@ -129,12 +133,13 @@ The fuel price set by the client's own class and amount; vehicles stored in Mong
 
 ## Improvements (owner decided 2026-12-11)
 
+All decided.
+
 1. **Minigames.** Lockpicking and hacking use Sandbox's minigames (stages, rows, timers per class). Proposed: build
    OpenV's own minigame set in `openv-ui` (lockpick, hack, skill bar), reused later by robberies and crafting, with
    the result checked on the server. **Approved.**
-2. **Electric vehicles.** Still open. Sandbox charged every vehicle at fuel pumps; whip_fuel lets electric cars use
-   no fuel at all. Proposed: electric models charge at chargers placed with the builder, at their own price.
-3. **Buying a car before dealership jobs exist.** Sandbox only sells through an employee. Proposed: in Phase 4 the
-   catalogue sells directly (pay in full or a finance loan) at the default margin. In Phase 5, when dealership jobs
-   exist, on-duty staff take over sales and the self-service option only works when no salesperson is on duty.
-   **Approved.**
+2. **Electric vehicles.** **Owner: battery and chargers.** Sandbox charged every vehicle at fuel pumps. WHIP has no charging system (checked
+   2026-12-11: all 23 repositories and a code search): electric cars simply use no fuel. Proposed: electric models
+   have a battery that drains like a tank and charge at chargers placed with the builder, at their own price.
+3. **Buying a car before dealership jobs exist.** **Owner: no self-service.** Dealerships are rebuilt with
+   NoPixel 4.0-style vehicle ordering (Mosley's and the other dealers), designed with the owner when built.

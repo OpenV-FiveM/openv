@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-11
 
+- **Dealerships to Phase 5; electric vehicles (owner):** dealerships (staffed, NoPixel 4.0-style ordering) move to
+  Phase 5 with the jobs; the catalogue row moved and the Phase 4 exit test now says the player is given a car.
+  Electric vehicles get a battery charged at builder-placed chargers with their own price (WHIP has no EV charging:
+  checked all 23 WHIPFX repositories and a code search).
+- **Dealerships (owner):** "I dont think there should be self service". When dealerships are built they are improved a
+  lot "based on nopixel4.0 way of doing it with ordering a vehicle etc etc at mosleys"; the details are worked out
+  with the owner at build time. Replaces the self-service proposal approved earlier the same day.
 - **Phase 4 inventory, vehicles (owner):** "We should near on fully port the sandbox-vehicles to openV and of course
   fix, improve and advance it as we are building it." Every `sandbox-vehicles` behaviour is rebuilt in
   `openv-vehicles` (TypeScript, not its Lua). Approved: OpenV's own minigames (lockpick, hack, skill bar) checked on

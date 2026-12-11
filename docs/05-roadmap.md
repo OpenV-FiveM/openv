@@ -119,8 +119,9 @@ hurt and treated, be moderated. Systems and their resources: [Feature Catalogue]
 
 **Exit criteria**
 - [ ] Every Phase 4 catalogue row is Done or moved by the owner.
-- [ ] A new player joins, creates a character, gets paid, buys an item and a car, stores it, gets injured and
-      treated, and logs out with everything saved; every step traceable by `correlationId`.
+- [ ] A new player joins, creates a character, gets paid, buys an item, is given a car (dealerships are Phase 5,
+      owner 2026-12-11), fuels and stores it, gets injured and treated, and logs out with everything saved; every step
+      traceable by `correlationId`.
 - [ ] Load test with a full server's worth of simulated players; trial balance stays zero.
 
 ## Phase 5 — Services & Jobs
