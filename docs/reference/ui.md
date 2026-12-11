@@ -23,13 +23,13 @@ A view is declared in `@openv/contracts` with `defineView(id, { owner, focus, ke
 
 Open views are ordered by layer, then open order. The cursor shows while any view wants focus; the game keeps
 input **only if every** focusing view asks for it, so one modal never leaks keys to the game. Escape closes the
-top-most closable view only. One file calls the focus natives, after every open and close.
+top-most closable view only. One file calls the focus natives, after every open and close; while a view wants the cursor it takes focus back if something outside (the loading screen shutting down) drops it.
 
 **Cleanup.** A resource's views close when it stops (or restarts: the SDK's `uiHello` token tells the new instance
 from the old one). When `openv-ui` stops it releases focus first. Logging out (`characters:selecting`) closes every
 view except `system` ones. `Ui.reset()` closes everything and clears notifications (Sandbox's UI reset).
 
-Views today: `ui:confirm` and `ui:input` (`cursor+keyboard`, `modal`, closable), `ui:list` and `ui:menu` (`cursor+keyboard`,
+Views today: `ui:characters` (`cursor+keyboard`, `system`, not closable), `ui:confirm` and `ui:input` (`cursor+keyboard`, `modal`, closable), `ui:list` and `ui:menu` (`cursor+keyboard`,
 `panel`, closable).
 
 ## Notifications
@@ -156,6 +156,25 @@ costs money or changes saved state is validated on the server.
 and keyboard back to the game while the menu stays on screen (dimmed); the `ui_menu_look` bind (Left Shift by
 default, [Keybinds](/reference/keybinds/)) takes the menu back.
 
+## Character screen
+
+The `ui:characters` view (`system` layer, not closable) is Sandbox's character select over the
+[character service](/reference/characters/). It opens when the server sends `characters:selecting` (joining, or after
+logout), or when `openv-ui` starts while no character is being played, and closes once the character spawns.
+
+- **Choose:** one card per character (state id, name, date of birth, gender, when last played) and a "New character"
+  slot while slots are free (`characters.rules` `maxCharacters`). Choosing a card asks the server for that
+  character's spawn points (`characters:select`); "Last Location" is among them when the rules allow it.
+- **Play:** pick a spawn point, then Play (or double-click, or Enter). The server checks the spawn point.
+- **Create:** first and last name, date of birth (day, an in-page month list, year) and gender. The server applies the
+  name pattern and the age rules and answers why it refuses.
+- **Delete:** asks first. A deleted character's state id is never reused.
+- **Idle warning:** `characters:afkWarning` shows a countdown before the AFK kick.
+- **Keys:** ← → move between cards, Enter plays (or creates), Delete deletes.
+
+Every action is a character RPC from the player's client; the page never decides anything itself. The 3D scene with
+each character's ped waits on appearance (Phase 4).
+
 ## Progress
 
 Sandbox's progress actions: a bar at the bottom centre while the player does something.
@@ -220,7 +239,7 @@ Client → page pushes (`SendNUIMessage`, queued until the page is ready) and pa
 
 | Push | Request |
 | :--- | :--- |
-| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `action:show`, `action:hide`, `info:show`, `info:close`, `views:suspend`, `menu:update`, `menu:remove`, `ui:reset` | `ui:ready` (with the page's user agent), `views:answer`, `views:close`, `views:escape`, `menu:select`, `menu:open`, `menu:look` |
+| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `action:show`, `action:hide`, `info:show`, `info:close`, `views:suspend`, `menu:update`, `menu:remove`, `characters:afk`, `ui:reset` | `ui:ready` (with the page's user agent), `views:answer`, `views:close`, `views:escape`, `menu:select`, `menu:open`, `menu:look`, `characters:list`, `characters:create`, `characters:delete`, `characters:select`, `characters:spawn` |
 
 ## Dev preview
 
@@ -229,9 +248,9 @@ pnpm ui:dev
 ```
 
 serves the page in a browser with a mock client and a toolbar (each notification type, persistent, clear,
-progress and cancel, prompt, info, input, list, menu, confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
+progress and cancel, prompt, info, input, list, menu, characters, idle warning, confirm), over a backdrop from `design/ui-backdrops/` on the owner's disk. Backdrops are served by the preview only:
 never built, bundled or committed.
 
 ## Not built yet
 
-Module views (`Ui.open`), character screens and UI sounds: [Feature catalogue](/feature-catalogue/).
+Module views (`Ui.open`), the 3D character scene and UI sounds: [Feature catalogue](/feature-catalogue/).

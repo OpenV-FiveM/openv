@@ -54,3 +54,19 @@ first; then `openv-ui` plays them for confirm, list and settings menus.
 From `sandbox-hud` (`client/progress.lua`, `client/buffs.lua`): `Progress:Modifier(percent, ms)` speeds up or slows
 down progress actions for a while (one modifier at a time) and shows the `prog_mod` buff for its duration. Built with
 the buffs HUD.
+
+## Waiting on appearance (`openv-player`, Phase 4)
+
+From `sandbox-characters` (`client/nui.lua`): the character screen stands each character's ped in a scene (a lodge, a
+rooftop or the casino, picked at random), each with an idle animation, and moves a scripted camera between them.
+Until appearance exists the screen shows a silhouette on each card. The scenes' positions become config records,
+not code.
+
+## Waiting on the owner (character screen)
+
+From `sandbox-characters` (`ui/src/containers`):
+
+- **Country of origin:** Sandbox's create form asks for it and stores it on the character. OpenV's character service
+  (signed off in Phase 2) has no such field; adding it is a schema change the owner decides.
+- **Splash and message of the day:** Sandbox opens on a "press any key" splash showing a server MOTD and changelog.
+  Needs a config namespace for the text before it is built.

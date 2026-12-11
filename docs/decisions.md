@@ -14,6 +14,15 @@ None.
 
 ## 2026-12-11
 
+- **Focus taken back (owner report: no cursor on the character screen):** focus set while the loading screen was
+  still up was dropped when it shut down. While a view wants the cursor, `openv-ui` now checks `IsNuiFocused` every
+  250 ms and re-applies focus if something outside dropped it.
+
+- **Character screen:** built in `openv-ui` from the character mockup (cards, new-character slot, spawn list with
+  Play and Delete, idle countdown, key hints) over the existing character RPCs. It follows Sandbox's flow: choose,
+  create (names, date of birth, gender), delete with a confirm, pick a spawn, play. Sandbox's 3D ped scene waits on
+  appearance (Phase 4); its country of origin and MOTD splash wait on the owner (`docs/sandbox-parity.md`).
+
 - **Settings menu (Sandbox `sandbox-menu`):** `Ui.menu` builds the same item types (button, advanced, checkbox, slider,
   ticker, colour picker, colour list, input, number, select, text, submenu, back) with callbacks, live `update` and
   `remove`, and Sandbox's look-around (Shift hands control back; the new `ui_menu_look` bind, Left Shift, takes it

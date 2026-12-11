@@ -65,6 +65,14 @@ export const UI_VIEWS = {
     layer: 'panel',
     closable: true,
   }),
+  /** Character select, create and spawn, over the character service; closes when the character spawns. */
+  characters: defineView('ui:characters', {
+    owner: UI_RESOURCE,
+    focus: 'cursor+keyboard',
+    keepGameInput: false,
+    layer: 'system',
+    closable: false,
+  }),
 } as const;
 
 export const UI_KEYBINDS = {

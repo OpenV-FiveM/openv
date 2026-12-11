@@ -6,8 +6,9 @@ description: How OpenV stores characters, the rules for creating them, and the c
 # Characters Reference
 
 > **Status:** Phase 2. Storing, creating, deleting, selecting, spawning, saving, logging out, staff console
-> commands and the AFK kick on the selection screen are built. The character screen arrives in Phase 4; until then
-> `openv-devtest`'s F8 `char` command drives the RPCs.
+> commands and the AFK kick on the selection screen are built. The character screen is in `openv-ui`
+> ([UI: Character screen](/reference/ui/#character-screen)); `openv-devtest`'s F8 `char` command still drives the RPCs
+> for testing.
 
 `openv-core` owns characters, as Framework-V's `fv-core` does. Modules never read `ov_characters`; they extend
 characters through `characters:*` hooks and their own tables.
@@ -84,8 +85,8 @@ Creations are queued one at a time inside `openv-core`, so the limit check and t
    player to selection. A character in play can't be deleted (`in_use`).
 
 **AFK on selection.** Entering selection starts a timer; picking a character stops it. Holders of
-`players.characters.afk.exempt` are skipped (checked again at kick time). The warning prints in F8 until the
-character screen shows it; the kick records `characters:afkKicked` and drops the player with "You were kicked for
+`players.characters.afk.exempt` are skipped (checked again at kick time). The character screen shows the warning as a
+countdown; the kick records `characters:afkKicked` and drops the player with "You were kicked for
 being idle on character selection."
 
 | Reason | When |
