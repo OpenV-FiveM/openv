@@ -27,7 +27,7 @@ import type {
 } from './config.ts';
 import type { AccountCharacter, Character } from './characters.ts';
 import type { DbFailure, ModuleDbFailure, SqlParam, SqlStatement, SqlStatementResult } from './db.ts';
-import type { ActivityEvent, ActivityQuery, LogLevel, TelemetryEventName } from './telemetry.ts';
+import type { ActivityEvent, ActivityQuery, EventSearch, LogLevel, TelemetryEventName } from './telemetry.ts';
 
 /**
  * The kernel export surface behind @openv/sdk-server and @openv/sdk-client (docs/reference/sdk.md). Only plain data
@@ -144,6 +144,11 @@ export interface KernelServerExports {
   ): Promise<Result<true, ConfigFailure>>;
   // Roles and overrides for a player (openv-control-plane only; the player's own permissions apply).
   rbacRoles(source: number): Promise<Result<RoleView[], RbacFailure>>;
+  /** Search every stored event (openv-control-plane only; needs `system.telemetry.events.read`). */
+  telemetrySearch(
+    source: number,
+    query: EventSearch,
+  ): Promise<Result<{ events: ActivityEvent[]; more: boolean }, 'forbidden' | DbFailure>>;
   /** A player's activity: events they caused or that happened to them or their characters (openv-control-plane only). */
   telemetryOfAccount(
     source: number,
@@ -301,6 +306,7 @@ export const KERNEL_SERVER_EXPORTS = [
   'configDiscard',
   'rbacRoles',
   'telemetryOfAccount',
+  'telemetrySearch',
   'rbacAccount',
   'rbacExplain',
   'rbacSetRole',

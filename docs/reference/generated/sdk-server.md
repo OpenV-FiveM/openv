@@ -339,6 +339,17 @@ ofAccount: (source: number, query: ActivityQuery) => Promise<Result<{
 }, "forbidden" | DbFailure>>
 ```
 
+### `Telemetry.search`
+
+Search every stored event (openv-control-plane only; needs `system.telemetry.events.read`).
+
+```ts
+search: (source: number, query: EventSearch) => Promise<Result<{
+    events: import("@openv/contracts").ActivityEvent[];
+    more: boolean;
+}, "forbidden" | DbFailure>>
+```
+
 ## `Zones`
 
 ### `Zones.ofPlayer`

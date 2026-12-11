@@ -14,6 +14,10 @@ None.
 
 ## 2026-12-11
 
+- **Logs section (agent):** the live monitor and correlation search from `docs/03` §B.5 are one Control Plane
+  section, **Logs**, behind `system.telemetry.events.read` (low; the node `docs/03` proposed for the search, used for
+  the monitor too rather than a second node). Filters by type, event, player and log reference; **Watch live** polls
+  for newer events every 3 seconds until the realtime sidecar exists. Activity and Logs share one event list.
 - **Settings in plain words (owner):** "the tax rules page has the same issue the perms had, nothing is plain
   english … check everything so far in the UI for the control panel". Every config field carries plain words in its
   schema with `fieldInfo` (title, help, choice names, units, pickers); the Control Plane types money in dollars and

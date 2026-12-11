@@ -32,6 +32,7 @@ server** (the RPC declares the permission in contracts), so a modified client ga
 | Doctor | `system.diagnostics.doctor.read` | `low` | Every `doctor` check, problems first, with the fix for each |
 | Roles | `system.rbac.roles.read` | `low` | Every role and what it can do; also shows roles and personal permissions on each player's page in Players |
 | Players | `system.players.sessions.read` | `low` | Who is online: server id, name, character, how long; read-only |
+| Logs | `system.telemetry.events.read` | `low` | Every stored event, searchable, with a live view |
 | Config | each namespace's own node | per namespace | The [config records](/reference/config/) of every namespace the player may edit |
 
 The `owner` role holds `*`, so it sees every section. To let a role see one, add its node to the role
@@ -81,6 +82,25 @@ lands in `config_audit`.
 
 This is the one staff panel: from Phase 4, `openv-admin` adds its tabs and the admin actions (goto, bring,
 freeze, spectate, kick, ban…) to this same page.
+
+## Logs
+
+Everything the server recorded (the four [telemetry streams](/reference/telemetry/)), newest first, for staff holding
+`system.telemetry.events.read` (`controlPlane:events`). It is the live monitor and the correlation search in one
+screen.
+
+- **Lines** read like the player Activity: time (UTC), a plain name ("Request refused by the server"), who did it and
+  who it was about, and the type. Security lines have a red edge, settings and permissions an amber one. Click a line
+  for its details.
+- **Filters:** the type buttons (Everything, Money, Settings and permissions, In the city, Security), **Every kind of
+  event** (one event by its plain name), and the search box: an account number (`12`), `account:12`,
+  `character:12`, or a 26-letter log reference (correlation id). Active filters show as chips; click one to remove
+  it, or **Clear all**.
+- **From a line:** **Everything from this action** shows every event with the same log reference (one action's whole
+  story: the request, what it changed, any tax). **Only account 12** narrows to that player.
+- **Watch live** checks for new events every 3 seconds and adds them to the top, highlighted, with the filters still
+  applied. Security with Watch live on is the live monitor.
+- **Load older** pages back 50 at a time.
 
 ## Roles
 

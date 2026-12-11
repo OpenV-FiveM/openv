@@ -103,7 +103,7 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | Config editor | every registered namespace: forms generated from the schema, Draft → Validate → Diff → Publish → Rollback, change sets, history | `openv-control-plane` | In progress |
 | 3D builders | translate/rotate gizmos, polygon and box/sphere zones, points with heading, snap to ground, published vs draft ghosts, cursor/fly toggle with key hints; zones live for all players on publish | `openv-control-plane` | In progress |
 | Overview, players and sessions, roles and overrides, taxes, ledger explorer | the console's `doctor`, `sessions`, `role`/`perm`, tax rules and `ledger` as screens | `openv-control-plane` | In progress |
-| Live monitor and correlation search | `security_telemetry` live, all four streams by `correlationId` | `openv-control-plane` | Planned |
+| Live monitor and correlation search | `security_telemetry` live, all four streams by `correlationId` | `openv-control-plane` | In progress |
 | Owner guides for the Control Plane | `docs/guides/owners/` | docs | Planned |
 | Realtime sidecar (live UI pushes, web side, Discord bot) | optional; design written and signed off before any code | separate service | Planned |
 

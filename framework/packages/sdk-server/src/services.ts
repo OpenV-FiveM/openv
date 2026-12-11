@@ -1,6 +1,7 @@
 import type {
   AccountAccess,
   ActivityQuery,
+  EventSearch,
   AccountCharacter,
   BucketOptions,
   GrantRequest,
@@ -162,6 +163,8 @@ export const Telemetry = {
     core().telemetryRecord(name, input),
   /** A player's activity for the Control Plane (openv-control-plane only; needs `system.players.activity.read`). */
   ofAccount: (source: number, query: ActivityQuery) => core().telemetryOfAccount(source, query),
+  /** Search every stored event (openv-control-plane only; needs `system.telemetry.events.read`). */
+  search: (source: number, query: EventSearch) => core().telemetrySearch(source, query),
 };
 
 /** Live sessions (docs/reference/sdk.md); openv-core is the source of truth. */

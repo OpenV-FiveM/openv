@@ -428,6 +428,42 @@ output: {
 }
 ```
 
+## `controlPlane:events`
+
+- Rate limit (per session, when a client calls): 2/s, burst 6
+- Permission: `system.telemetry.events.read`
+
+```ts
+input: {
+  stream: "ledger" | "config_audit" | "world_activity" | "security_telemetry" | null;
+  name: "ledger:transferred" | "ledger:taxed" | "ledger:accountOpened" | "config:drafted" | "config:published" | "config:discarded" | "rbac:granted" | "rbac:revoked" | "rbac:roleAssigned" | "rbac:roleRemoved" | "rbac:overrideExpired" | "command:used" | "diagnostics:bundleCreated" | "diagnostics:bugReported" | "characters:created" | "characters:deleted" | "characters:spawned" | "characters:loggedOut" | "characters:afkKicked" | "example:greeted" | "routing:playerMoved" | "routing:bucketReleased" | "session:started" | "session:ended" | "rpc:rejected" | "state:reverted" | "state:refused" | "access:banned" | "access:unbanned" | "access:refused" | "ui:progressRejected" | "jobs:created" | "jobs:changed" | "jobs:given" | "jobs:removed" | null;
+  correlationId: string | null;
+  who: string | null;
+  before: number | null;
+  after: number | null;
+}
+
+output: {
+  ok: true;
+  value: {
+    events: {
+      id: number;
+      stream: "ledger" | "config_audit" | "world_activity" | "security_telemetry";
+      name: string;
+      correlationId: string;
+      actor: unknown;
+      subject: unknown;
+      data: unknown;
+      at: number;
+    }[];
+    more: boolean;
+  };
+} | {
+  ok: false;
+  reason: string;
+}
+```
+
 ## `controlPlane:permCheck`
 
 - Rate limit (per session, when a client calls): 2/s, burst 5
@@ -550,7 +586,7 @@ output: {
 input: null
 
 output: {
-  sections: ("doctor" | "players" | "roles" | "config")[];
+  sections: ("doctor" | "players" | "logs" | "roles" | "config")[];
   viewer: string;
 }
 ```

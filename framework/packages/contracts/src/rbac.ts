@@ -42,6 +42,7 @@ export const PERMISSION_AREAS: Record<string, string> = {
   'system.rbac': 'Staff permissions',
   'system.diagnostics': 'Server health',
   'system.players': 'Players online',
+  'system.telemetry': 'Server logs',
   'system.kernel': 'Developer tools',
   'players.access': 'Joining the server',
   'players.characters': 'Characters',

@@ -107,6 +107,19 @@ export interface ActivityEvent {
   at: number;
 }
 
+/** A search of every stored event (the Control Plane's Logs). Every filter given must match. */
+export interface EventSearch {
+  stream: TelemetryStream | null;
+  name: TelemetryEventName | null;
+  correlationId: string | null;
+  /** `account:<id>` or `character:<id>`, matched as actor or subject. */
+  who: string | null;
+  /** Only events older than this id (paging back). */
+  before: number | null;
+  /** Only events newer than this id (live updates). */
+  after: number | null;
+}
+
 export interface ActivityQuery {
   accountId: number;
   /** Only events older than this id (paging); null for the newest. */

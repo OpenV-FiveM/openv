@@ -11,7 +11,8 @@ import {
 } from './rbac.ts';
 import { defineRpc } from './rpc.ts';
 import { SESSION_STATES } from './session.ts';
-import { TELEMETRY_STREAMS } from './telemetry.ts';
+import { TELEMETRY_EVENTS, TELEMETRY_STREAMS, type TelemetryEventName } from './telemetry.ts';
+import { ULID_PATTERN } from './ids.ts';
 import { defineView } from './ui.ts';
 
 /**
@@ -41,6 +42,13 @@ export const CONTROL_PLANE_PERMISSIONS = {
       'Open the Activity tab on a player’s page: when they joined and left, what they did and what staff did to them.',
     riskTier: 'low',
   },
+  logsRead: {
+    node: 'system.telemetry.events.read',
+    label: 'See server logs',
+    description:
+      'Open the Logs section: search everything the server recorded, and watch security events as they happen.',
+    riskTier: 'low',
+  },
   sessionsRead: {
     node: 'system.players.sessions.read',
     label: 'See who is online',
@@ -57,11 +65,35 @@ export const CONTROL_PLANE_PERMISSIONS = {
 export const CONTROL_PLANE_SECTIONS = {
   doctor: { label: 'Doctor', node: CONTROL_PLANE_PERMISSIONS.doctorRead.node },
   players: { label: 'Players', node: CONTROL_PLANE_PERMISSIONS.sessionsRead.node },
+  logs: { label: 'Logs', node: CONTROL_PLANE_PERMISSIONS.logsRead.node },
   roles: { label: 'Roles', node: CONTROL_PLANE_PERMISSIONS.rolesRead.node },
   config: { label: 'Config', node: null },
 } as const;
 export type ControlPlaneSection = keyof typeof CONTROL_PLANE_SECTIONS;
 const SECTION_IDS = Object.keys(CONTROL_PLANE_SECTIONS) as [ControlPlaneSection, ...ControlPlaneSection[]];
+
+/** A page of stored events, newest first, for Activity and Logs. */
+const eventPageSchema = z.union([
+  z.object({
+    ok: z.literal(true),
+    value: z.object({
+      events: z.array(
+        z.object({
+          id: z.number(),
+          stream: z.enum(TELEMETRY_STREAMS),
+          name: z.string(),
+          correlationId: z.string(),
+          actor: z.nullable(z.string()),
+          subject: z.nullable(z.string()),
+          data: z.nullable(z.string()),
+          at: z.number(),
+        }),
+      ),
+      more: z.boolean(),
+    }),
+  }),
+  z.object({ ok: z.literal(false), reason: z.string() }),
+]);
 
 /** A row of the Players section: a live session and the character it plays, if any. */
 export const playerRowSchema = z.object({
@@ -260,33 +292,28 @@ export const CONTROL_PLANE_RPCS = {
     rateLimit: { perSecond: 2, burst: 4 },
   }),
   /** A player page's Activity: their events, newest first, 50 at a time. */
+  events: defineRpc('controlPlane:events', {
+    input: z.object({
+      stream: z.nullable(z.enum(TELEMETRY_STREAMS)),
+      name: z.nullable(
+        z.enum(Object.keys(TELEMETRY_EVENTS) as [TelemetryEventName, ...TelemetryEventName[]]),
+      ),
+      correlationId: z.nullable(z.string().check(z.regex(ULID_PATTERN))),
+      who: z.nullable(z.string().check(z.regex(/^(account|character):\d{1,18}$/))),
+      before: z.nullable(z.int().check(z.gte(1))),
+      after: z.nullable(z.int().check(z.gte(0))),
+    }),
+    output: eventPageSchema,
+    permission: CONTROL_PLANE_PERMISSIONS.logsRead.node,
+    rateLimit: { perSecond: 2, burst: 6 },
+  }),
   activity: defineRpc('controlPlane:activity', {
     input: z.object({
       accountId: z.int().check(z.gte(1)),
       before: z.nullable(z.int().check(z.gte(1))),
       stream: z.nullable(z.enum(TELEMETRY_STREAMS)),
     }),
-    output: z.union([
-      z.object({
-        ok: z.literal(true),
-        value: z.object({
-          events: z.array(
-            z.object({
-              id: z.number(),
-              stream: z.enum(TELEMETRY_STREAMS),
-              name: z.string(),
-              correlationId: z.string(),
-              actor: z.nullable(z.string()),
-              subject: z.nullable(z.string()),
-              data: z.nullable(z.string()),
-              at: z.number(),
-            }),
-          ),
-          more: z.boolean(),
-        }),
-      }),
-      z.object({ ok: z.literal(false), reason: z.string() }),
-    ]),
+    output: eventPageSchema,
     permission: CONTROL_PLANE_PERMISSIONS.activityRead.node,
     rateLimit: { perSecond: 2, burst: 4 },
   }),

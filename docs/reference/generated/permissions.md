@@ -27,5 +27,6 @@ Tiers and roles: [Permissions Reference](/reference/permissions/).
 | `system.rbac.roles.assign` | Add people to roles | `critical` | Put people in a staff role or take them out. Only roles whose permissions you have yourself. |
 | `system.rbac.roles.publish` | Edit roles | `critical` | Create roles and change what each one can do. You can only add permissions you have yourself. |
 | `system.rbac.roles.read` | See roles and permissions | `low` | Open the Roles section and look up anyone’s roles and personal permissions. Changing them needs more. |
+| `system.telemetry.events.read` | See server logs | `low` | Open the Logs section: search everything the server recorded, and watch security events as they happen. |
 | `world.example.settings.publish` | Edit the example greeting | `elevated` | Change the example module’s greeting. |
 | `world.spatial.zones.publish` | Edit zones | `critical` | Create and change areas of the map that other systems react to. |

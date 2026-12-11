@@ -120,6 +120,7 @@ the caller's account doesn't hold the node ([RPC Reference](/reference/rpc/)).
 | `system.kernel.diagnostics.probe` | Developer permission test | `low` | `openv-core` | Used by the developer test tools to prove permission checks work. Staff never need it. |
 | `system.diagnostics.doctor.read` | See server health | `low` | `openv-control-plane` | Open the Doctor section: what is working on the server and how to fix what isn’t. |
 | `system.rbac.roles.read` | See roles and permissions | `low` | `openv-control-plane` | Open the Roles section and look up anyone’s roles and personal permissions. Changing them needs more. |
+| `system.telemetry.events.read` | See server logs | `low` | `openv-control-plane` | Open the Logs section: search everything the server recorded, and watch security events as they happen. |
 | `system.players.activity.read` | See player activity | `low` | `openv-control-plane` | Open the Activity tab on a player’s page: when they joined and left, what they did and what staff did to them. |
 | `system.players.sessions.read` | See who is online | `low` | `openv-control-plane` | Open the Players section: who is online, their character and how long they have played. |
 | `world.example.settings.publish` | Edit the example greeting | `elevated` | `openv-example` | Change the example module’s greeting. |

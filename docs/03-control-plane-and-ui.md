@@ -165,14 +165,14 @@ Rules:
 | Section | Backed by | Node prefix (proposed) |
 | :--- | :--- | :--- |
 | Overview / Doctor | `doctor` JSON | `system.diagnostics.doctor.*` |
-| Live monitor | `security_telemetry` stream (calls, refusals, reverts) | `system.telemetry.monitor.*` |
+| Live monitor | `security_telemetry` stream (calls, refusals, reverts) (built: Logs with Security and Watch live, `system.telemetry.events.read`) | `system.telemetry.events.read` |
 | Players & sessions | sessions, accounts (built: read-only list, `system.players.sessions.read`) | `system.players.sessions.*` |
 | Ledger explorer | ledger tables, read-only + reversal | `economy.ledger.*` |
 | Taxes | `economy.taxRules` records | `economy.tax.rules.*` |
 | Zones & places | `spatial.zones` records | `world.spatial.zones.*` |
 | Config | all registered namespaces | per namespace, declared with its schema |
 | Roles & overrides | `rbac.roles` records, overrides (built: membership and overrides, `system.rbac.roles.read`; role records, `system.rbac.roles.publish`) | `system.rbac.*` |
-| Audit / correlation search | all four streams by `correlationId` | `system.telemetry.events.read` |
+| Audit / correlation search | all four streams by `correlationId` (built: Logs, `controlPlane:events`) | `system.telemetry.events.read` |
 
 All nodes keep the four-segment `domain.category.module.action` form; the table lists prefixes, and the exact
 nodes and risk tiers are fixed in contracts. Each section and action is hidden unless the viewer holds its node, and
