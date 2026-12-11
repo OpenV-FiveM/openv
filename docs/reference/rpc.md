@@ -65,6 +65,7 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `controlPlane:configRecord` | client → server | one config key: live value, draft, changes and history |
 | `controlPlane:configDraft` | client → server | saves a config key's draft (whole value) |
 | `controlPlane:configPublish` | client → server | publishes a config key's draft, with a reason |
+| `controlPlane:configPublishSet` | client → server | a change set: `{ records: { namespace, key }[] (2–20), reason }` publishes those drafts in one transaction, or none |
 | `controlPlane:configRollback` | client → server | publishes a config key's earlier version again, with a reason |
 | `controlPlane:configDiscard` | client → server | discards a config key's draft |
 | `controlPlane:treasuries` | client → server | treasury ledger accounts (`{ id, owner }[]`) a tax rule can pay into; needs `economy.ledger.taxes.publish` |

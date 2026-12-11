@@ -64,7 +64,8 @@ skipped (its seed default applies instead), logged, and reported by `doctor`.
 
 ## Audit
 
-`config:drafted`, `config:published` (with the field changes, and `rolledBackFrom` for a rollback) and
+`config:drafted`, `config:published` (with the field changes, `rolledBackFrom` for a rollback, and `set` listing a
+change set's records, which share one correlation id) and
 `config:discarded` are recorded in the `config_audit` stream. Publishes and discards also go to the Discord `admin`
 channel in production ([Telemetry Reference](/reference/telemetry/)).
 

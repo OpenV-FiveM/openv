@@ -123,6 +123,13 @@ export const Config = {
     history: (source: number, namespace: string, key: string) => core().configHistory(source, namespace, key),
     publish: (source: number, namespace: string, key: string, reason: string, correlationId: CorrelationId) =>
       core().configPublish(source, namespace, key, reason, correlationId),
+    /** A change set: these open drafts publish together in one transaction, or none do. */
+    publishSet: (
+      source: number,
+      records: { namespace: string; key: string }[],
+      reason: string,
+      correlationId: CorrelationId,
+    ) => core().configPublishSet(source, records, reason, correlationId),
     rollback: (
       source: number,
       namespace: string,

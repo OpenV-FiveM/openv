@@ -129,7 +129,7 @@ Rules:
 
 **Built (Phase 1):** the record engine and the `config` console command (`docs/reference/config.md`). **Built
 (Phase 3):** JSON Schema export and the generated forms of the Control Plane's Config section
-(`docs/reference/control-plane.md`). Change sets and keyed client deltas follow.
+(`docs/reference/control-plane.md`), and change sets (§B.3). Keyed client deltas follow.
 
 ### B.3 Workflow: `Draft → Validate → Diff → Publish → (Rollback)`
 
@@ -143,7 +143,8 @@ Rules:
 5. **Rollback:** one click on any previous version creates a **new** version whose payload equals the chosen one and
    publishes it through the same path. History is never rewritten.
 6. **Change sets:** several drafts can be grouped and published atomically (e.g. move a garage zone and its spawn
-   points together).
+   points together). **Built (Phase 3):** Config › Publish together; each draft is validated with the others of the
+   set applied, then all publish in one transaction under one correlation id (`docs/reference/control-plane.md`).
 
 ### B.4 3D gizmos and in-world builders
 

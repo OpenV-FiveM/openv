@@ -243,6 +243,8 @@ export const configRecordViewSchema = z.object({
 });
 
 const EDIT = { perSecond: 2, burst: 5 };
+/** The most drafts one change set publishes. */
+export const CONFIG_SET_MAX = 20;
 
 export const CONTROL_PLANE_RPCS = {
   /** The sections this player may see (empty: no access) and who they are. */
@@ -485,6 +487,17 @@ export const CONTROL_PLANE_RPCS = {
   configPublish: defineRpc('controlPlane:configPublish', {
     input: z.object({ ...recordRef, reason: reasonSchema }),
     output: configOutcome(changedSchema),
+    rateLimit: EDIT,
+  }),
+  /** A change set: several open drafts published together in one transaction, or none of them. */
+  configPublishSet: defineRpc('controlPlane:configPublishSet', {
+    input: z.object({
+      records: z.array(z.object(recordRef)).check(z.minLength(2), z.maxLength(CONFIG_SET_MAX)),
+      reason: reasonSchema,
+    }),
+    output: configOutcome(
+      z.array(z.object({ ...recordRef, version: z.number(), changes: z.array(changeSchema) })),
+    ),
     rateLimit: EDIT,
   }),
   /** Publishes a new version equal to an earlier one. */

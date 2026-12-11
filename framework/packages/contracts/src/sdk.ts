@@ -130,6 +130,14 @@ export interface KernelServerExports {
     reason: string,
     correlationId: CorrelationId,
   ): Promise<Result<{ version: number; changes: ConfigChange[] }, ConfigFailure>>;
+  configPublishSet(
+    source: number,
+    records: { namespace: string; key: string }[],
+    reason: string,
+    correlationId: CorrelationId,
+  ): Promise<
+    Result<{ namespace: string; key: string; version: number; changes: ConfigChange[] }[], ConfigFailure>
+  >;
   configRollback(
     source: number,
     namespace: string,
@@ -334,6 +342,7 @@ export const KERNEL_SERVER_EXPORTS = [
   'configDiff',
   'configHistory',
   'configPublish',
+  'configPublishSet',
   'configRollback',
   'configDiscard',
   'rbacRoles',

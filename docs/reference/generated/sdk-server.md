@@ -152,6 +152,16 @@ edit: {
         version: number;
         changes: import("@openv/contracts").ConfigChange[];
     }, "conflict" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "forbidden" | "invalid_key" | "invalid_payload" | "no_draft" | "not_found" | "reason_required" | "rejected" | "too_large" | "unchanged" | "unknown_namespace">>;
+    /** A change set: these open drafts publish together in one transaction, or none do. */
+    publishSet: (source: number, records: {
+        namespace: string;
+        key: string;
+    }[], reason: string, correlationId: CorrelationId) => Promise<Result<{
+        namespace: string;
+        key: string;
+        version: number;
+        changes: import("@openv/contracts").ConfigChange[];
+    }[], "conflict" | "db_error" | "db_timeout_unknown" | "db_unavailable" | "forbidden" | "invalid_key" | "invalid_payload" | "no_draft" | "not_found" | "reason_required" | "rejected" | "too_large" | "unchanged" | "unknown_namespace">>;
     rollback: (source: number, namespace: string, key: string, version: number, reason: string, correlationId: CorrelationId) => Promise<Result<{
         version: number;
         changes: import("@openv/contracts").ConfigChange[];

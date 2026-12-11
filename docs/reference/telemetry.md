@@ -30,7 +30,7 @@ Names and shapes live in `@openv/contracts` (`telemetry.ts`).
 | `ledger:transferred` | `ledger` | a transfer or reversal commits | `transactionId`, `category`, `gross`, `net`, `tax`, `entries`, `memo` |
 | `ledger:taxed` | `ledger` | a transfer took tax | `taxRuleId`, `tax` |
 | `config:drafted` | `config_audit` | a config draft is created or edited | `namespace`, `key`, `version`, `changes` (count) |
-| `config:published` | `config_audit` | a record is published or rolled back | `namespace`, `key`, `version`, `reason`, `changes`, `rolledBackFrom?` |
+| `config:published` | `config_audit` | a record is published or rolled back | `namespace`, `key`, `version`, `reason`, `changes`, `rolledBackFrom?`, `set?` (every `namespace:key` of its change set) |
 | `config:discarded` | `config_audit` | a draft is thrown away | `namespace`, `key` |
 | `rbac:granted` | `config_audit` | a personal override is granted | `pattern`, `effect`, `expiresAt`, `riskTier`, `reason` |
 | `rbac:revoked` | `config_audit` | an override is revoked | `pattern`, `reason` |

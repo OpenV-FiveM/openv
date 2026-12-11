@@ -340,6 +340,38 @@ output: {
 }
 ```
 
+## `controlPlane:configPublishSet`
+
+- Rate limit (per session, when a client calls): 2/s, burst 5
+
+```ts
+input: {
+  records: {
+    namespace: string;
+    key: string;
+  }[];
+  reason: string;
+}
+
+output: {
+  ok: true;
+  value: {
+    namespace: string;
+    key: string;
+    version: number;
+    changes: {
+      path: string;
+      before: unknown;
+      after: unknown;
+    }[];
+  }[];
+} | {
+  ok: false;
+  reason: "unknown_namespace" | "invalid_key" | "invalid_payload" | "too_large" | "rejected" | "no_draft" | "not_found" | "unchanged" | "reason_required" | "forbidden" | "conflict" | "db_unavailable" | "db_timeout_unknown" | "db_error";
+  message?: string;
+}
+```
+
 ## `controlPlane:configRecord`
 
 - Rate limit (per session, when a client calls): 2/s, burst 5

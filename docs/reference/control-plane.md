@@ -5,10 +5,9 @@ description: openv-control-plane, the in-game staff panel - opening it, sections
 
 # Control Plane
 
-> **Status:** Phase 3. The panel shell, the **Doctor** section and the **Config** editor (Draft → Validate → Diff →
-> Publish → Rollback, one key at a time) are built. Change sets, keyed client deltas, players and sessions, roles,
-> taxes, the ledger explorer, the live monitor, correlation search and the 3D builders follow
-> ([Feature catalogue](/feature-catalogue/)).
+> **Status:** Phase 3. Built: the panel shell and the Doctor, Players, Money, Logs, Roles and Config sections
+> (Draft → Validate → Diff → Publish → Rollback, change sets), and the zone and point builders. Keyed client deltas,
+> entity placements and routes follow ([Feature catalogue](/feature-catalogue/)).
 
 `openv-control-plane` is the in-game staff panel over config records and the kernel's operator tools
 (`docs/03-control-plane-and-ui.md` Part B). Its screens are module views rendered inside `openv-ui`
@@ -182,6 +181,15 @@ breadcrumb under the title goes back to any step.
 6. **History** lists every published version with who published it, the time (UTC) and the reason; the live one is marked.
    **Go back to this version** asks for its own reason, then publishes a new version equal to it.
 
+7. **Publish together** (a change set): when two or more drafts are waiting, the area list offers **Publish
+   together**. It lists every open draft you may publish, each with what it changes and an **Open** link; all are
+   included at first, and **Included** / **Left out** picks which go. One reason covers them all. Each draft's area
+   checks it as if the others were already live (a spawn point inside a zone being moved in the same set is
+   checked against the zone's new place), then they publish in one database transaction: all of them go live, or
+   none do and the reason says which one stopped it. Between 2 and 20 drafts (`CONFIG_SET_MAX`) per set.
+   Each one gets its own version in History with the shared reason, and the same log reference, so
+   [Logs](#logs) finds the whole set from any of them.
+
 Area names come from contracts: `KERNEL_CONFIG_INFO` for openv-core's namespaces, and the `info` field (`group`,
 `label`, `description`) a module gives `defineConfigNamespace`. Without one, the namespace id is shown under
 **Other**.
@@ -243,6 +251,7 @@ limit.
 | `controlPlane:configRecord` | client → server | the namespace's node | one key: live value, open draft, its changes, history |
 | `controlPlane:configDraft` | client → server | the namespace's node | saves the whole value as the key's draft |
 | `controlPlane:configPublish` | client → server | the namespace's node | publishes the draft (reason required) |
+| `controlPlane:configPublishSet` | client → server | each namespace's node | publishes 2–20 drafts together in one transaction, or none (reason required) |
 | `controlPlane:configRollback` | client → server | the namespace's node | publishes a new version equal to an earlier one |
 | `controlPlane:configDiscard` | client → server | the namespace's node | throws the open draft away |
 

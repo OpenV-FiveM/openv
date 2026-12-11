@@ -14,6 +14,11 @@ None.
 
 ## 2026-12-11
 
+- **Change sets (agent):** docs/03 §B.3 step 6 is built as Config › **Publish together**: pick 2–20 open drafts (any
+  areas the player may publish), one reason, one transaction, one correlation id; all go live or none. Each draft's
+  area validates it with the rest of the set applied, so linked changes (a zone and its spawn points) are checked
+  together. No new table: a set is the records sharing a correlation id, and `config:published` lists the set.
+  Rolling back stays per entry for now.
 - **Money section (agent):** the ledger explorer from `docs/03` §B.5 is the Control Plane's **Money** section:
   accounts, statements, add / remove / set money and undo a payment, following `sandbox-admin`'s economy tools
   (permission, reason, owner notified, logged). Nodes `economy.ledger.accounts.read` (low),
