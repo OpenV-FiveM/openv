@@ -7,9 +7,14 @@ description: Phase 4 inventory of items, player and other inventories, stashes, 
 
 **Sandbox read:** Sandbox's fork of `ox_inventory` (262 files, about 22,000 lines of logic and 35,000 lines of data),
 starting from Framework-V's inventory `docs/sandbox/ox_inventory.md`, which was checked line by line against the code.
+**Framework-V reference (owner, 2026-12-11):** Framework-V's own port, `fv-inventory` (`resources/[domains]/fv-inventory`,
+about 6,000 lines of TypeScript: storage, operations, swaps, drops, durability, metadata, admin commands, and Sandbox's
+items and storage types already converted), is the reference when building `openv-inventory`, re-implemented with
+OpenV's fixes. Its screen in `fv-ui/ui/src/inventory` is a port of `ox_inventory's` GPL web UI, so OpenV reads it for
+behaviour only and never copies it.
 **OpenV home:** `openv-inventory` (server rules, storage, crafting), its screen drawn by `openv-ui`. Weapons, armour
 and attachments are on the weapons page; shops on the
-finance page.
+[finance page](/inventory/phase-4/finance/).
 
 Two OpenV rules change Sandbox's design: **cash is a ledger account** (Sandbox kept a `money` item in step with the
 character's cash; OpenV keeps the item, backed by the ledger: improvement 4), and **`ox_inventory`'s screen is GPL-3.0**, so OpenV's screen is written fresh.
@@ -95,7 +100,7 @@ Plan values as on [Chat](/inventory/phase-4/chat/).
 ## Belongs to other systems
 
 Weapons, ammo, attachments, skins, armour plates, parachutes, back props, throwables (weapons page); shops and player
-shops (finance page); money laundering, road-sign stealing, drug states, gang chains (Phase 6); donor vanity items
+shops ([finance page](/inventory/phase-4/finance/)); money laundering, road-sign stealing, drug states, gang chains (Phase 6); donor vanity items
 (improvement 5); food, drink and drunk effects (needs page); clothing items (appearance page).
 
 ## Sandbox bugs and security holes not carried over

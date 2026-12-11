@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-11
 
+- **Phase 4 inventory, finance and shops (owner):** approved: keep all transaction history (the bank screen shows 30
+  days with "show older"); bills stored, dismissed after 7 days; crypto balances as ledger accounts in their own unit;
+  NPC shop prices leave the economy (system sink) with sales tax to the treasury, business-owned shops pay the
+  business; new ledger categories `mint.starter` and `sink.purchase`, usable only by `openv-finance`.
+- **Inventory reference (owner):** Framework-V's `fv-inventory` is the reference when building `openv-inventory`
+  (server code re-implemented with OpenV's fixes; its `fv-ui` screen is a port of ox_inventory's GPL UI, read for
+  behaviour only).
 - **Cash as an item (owner):** "we should 100% make money an item"; chose an item **backed by the ledger** over a plain
   item. Invariant 2 now reads: cash is a ledger account, shown in the inventory as a `money` item; every move of it
   (give, drop, stash, steal) is a ledger transfer, and each drop, stash or trunk holding cash has its own ledger
