@@ -104,7 +104,8 @@ export function crossCheck(
 
 /**
  * `ov_*` tables created by migrations compared with the `### \`ov_…\`` headings of database.md. A module table's
- * heading names its resource (`### \`ov_x\` (\`openv-gov\`, …)`); it is skipped when that resource isn't checked out.
+ * heading names its resource (`### \`ov_x\` (\`openv-gov\`, …)`), others are openv-core's; a table is skipped when its
+ * resource isn't checked out.
  */
 export function checkTables(
   created: readonly string[],
@@ -113,7 +114,7 @@ export function checkTables(
 ): DocIssue[] {
   const documented = new Set(
     [...databasePage.matchAll(/^###\s+`(ov_[a-z0-9_]+)`(?:\s+\(`(openv-[a-z0-9-]+)`)?/gm)]
-      .filter((m) => !m[2] || present(m[2]))
+      .filter((m) => present(m[2] ?? 'openv-core'))
       .map((m) => m[1]!),
   );
   const made = new Set(created);
