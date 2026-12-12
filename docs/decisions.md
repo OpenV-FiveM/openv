@@ -14,6 +14,9 @@ None.
 
 ## 2026-12-12
 
+- **Phase 4 inventory, voice (owner):** all approved. Sandbox's ranges (1.5, 3, 12 m) are the defaults; in-world
+  speakers are built in Phase 4 (allowed link hosts as config, 3 per character); WHIP-style NPC voice lines and lore
+  phone calls are logged for later, with scripted world events.
 - **Phase 4 inventory, world (owner):** OpenV writes its own interior loader but keeps every setting Bob74's loader
   has. Sandbox's 77 sound files (no licence) are used on the owner's server only: `openv-world` plays sounds from a
   git-ignored folder the owner fills; the public repos ship game sounds and free-licensed ones. Phase 4 seeds only the
