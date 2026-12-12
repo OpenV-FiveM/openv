@@ -52,7 +52,7 @@ Plan values: **Build** (this slice), **Built** (OpenV has it), **Later** (waits 
 | admin `saveall`, `forceunload <id>` | `sessions` and the staff panel's Players page already cover dropping and unloading | Built (as console and panel tools) |
 | admin `printqueue`, `debug` | `queue` console command; `doctor` | Built / Not needed |
 | admin `payphone` | | Later (phone, Phase 6) |
-| admin `addstate`, `addstatetarget` | | Later (needs and status, this phase) |
+| admin `addstate`, `addstatetarget` | | Later ([Needs and medical](/inventory/phase-4/needs-and-medical/)) |
 | staff `checkradio <stateId>`, `viewfreq <frequency>` | | Later (voice, this phase) |
 | Kick and ban chat commands (commented out in Sandbox) | kick and ban stay in the staff panel | Not needed |
 

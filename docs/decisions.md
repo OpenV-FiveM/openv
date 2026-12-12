@@ -12,6 +12,16 @@ Entries marked **Proposed** are agent proposals awaiting the owner's sign-off.
 
 None.
 
+## 2026-12-12
+
+- **Everything editable goes in the creator menu (owner):** "anything that could be edited should go in the creator
+  menu". Every tunable a system has (rates, thresholds, prices, timers, zones, item effects, toggles) is a config record
+  edited and published from the Control Plane, never a constant in code; code ships seed defaults only.
+- **Phase 4 inventory, needs and medical (owner):** all approved. Hospital check-in keeps Sandbox's two prices
+  ($150 with no EMS on duty, $850 with EMS on) and, when EMS is on duty, calls them first and only treats
+  automatically if nobody answers in time. Dropping chosen items on respawn is an option, off by default. Needs don't
+  fall while offline; new characters start full.
+
 ## 2026-12-11
 
 - **Dealerships to Phase 5; electric vehicles (owner):** dealerships (staffed, NoPixel 4.0-style ordering) move to

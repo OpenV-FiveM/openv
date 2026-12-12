@@ -101,7 +101,7 @@ Plan values as on [Chat](/inventory/phase-4/chat/).
 
 Weapons, ammo, attachments, skins, armour plates, parachutes, back props, throwables (weapons page); shops and player
 shops ([finance page](/inventory/phase-4/finance/)); money laundering, road-sign stealing, drug states, gang chains (Phase 6); donor vanity items
-(improvement 5); food, drink and drunk effects (needs page); clothing items (appearance page).
+(improvement 5); food, drink and drunk effects ([Needs and medical](/inventory/phase-4/needs-and-medical/)); clothing items (appearance page).
 
 ## Sandbox bugs and security holes not carried over
 
