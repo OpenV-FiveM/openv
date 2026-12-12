@@ -47,6 +47,8 @@ export const KERNEL_COMMANDS = {
   devtest: 'devtest',
   /** F8 in `openv-devtest`: `char <list|create|delete|select|spawn|play|logout>` until the character screen (Phase 4). */
   char: 'char',
+  /** F8 in `openv-devtest`: `hudtest <status|buff|modifier|busy|clear>`: drives the status HUD before the systems that feed it. */
+  hudtest: 'hudtest',
   zones: 'zones',
   /** `buckets` lists managed routing buckets; `buckets move <server id> <bucket>` moves a player. */
   buckets: 'buckets',

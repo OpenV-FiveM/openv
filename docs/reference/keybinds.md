@@ -22,6 +22,7 @@ declared (`unknown_name`).
 | `secondary_action` | G | `openv-core` | Global: the second action of a prompt |
 | `cancel_action` | Escape | `openv-core` | Global: cancel a progress or prompt |
 | `ui_menu_look` | Left Shift | `openv-ui` | In a menu that allows it, takes the menu back after Shift handed the camera to the game |
+| `ui_toggle` | F11 | `openv-ui` | Shows or hides the status HUD (Sandbox's id) |
 | `admin_menu` | Home | `openv-control-plane` | Opens the Control Plane (Sandbox's id) |
 | `builder_place` | E | `openv-control-plane` | Zone builder, moving in the world: add a polygon point, or move the shape, where you aim |
 | `builder_undo` | Backspace | `openv-control-plane` | Zone builder: remove the last polygon point |

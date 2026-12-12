@@ -51,11 +51,13 @@ From `sandbox-jobs` (`server/component.lua` `Duty`, `server/threads.lua`) and `s
 - **Player companies:** `Management:Create` makes a `Company_<n>` job owned by the creator, salary 100, one grade
   `owner` (level 100, `JOB_MANAGEMENT`, `JOB_FIRE`, `JOB_HIRE`, `JOB_MANAGE_EMPLOYEES`).
 
-## Waiting on buffs and status (Phase 4)
+## Waiting on the systems that make a player busy
 
-From `sandbox-hud` (`client/progress.lua`, `client/buffs.lua`): `Progress:Modifier(percent, ms)` speeds up or slows
-down progress actions for a while (one modifier at a time) and shows the `prog_mod` buff for its duration. Built with
-the buffs HUD.
+From `sandbox-hud/client/hud.lua` `Hud:IsDisabled()`: besides death and a progress action (built), Sandbox counts the
+player as busy while cuffed, escorted (not counted while dead), hospitalised, crafting, with the inventory or phone
+open, or with the inventory disabled. Each of those systems calls `Hud.busy(reason, true)` when it is built
+([Status HUD](/reference/ui/#status-hud)). Sandbox's `isDead` player state comes from medical; until then death is the
+game's own (`IsEntityDead`).
 
 ## Waiting on appearance (`openv-player`, Phase 4)
 

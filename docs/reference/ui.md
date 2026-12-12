@@ -241,6 +241,7 @@ const done = await Ui.progress(source, { label: 'Picking lock', duration: 6000 }
 | `controls` | `movement`, `carMovement`, `mouse`, `combat`: Sandbox's control groups, disabled while it runs |
 | `animation` | `{ dict, clip, flags? }` (restarted if interrupted) or `{ scenario }` (not in a vehicle) |
 | `props` | up to 2 `{ model, bone?, offset?, rotation? }` held on a ped bone (default 60309); created networked, so a `strict` routing bucket refuses them |
+| `ignoreModifier` | the speed modifier (below) doesn't change this action |
 
 It ends `done`, `cancel` (cancel key, death, logout, the starting resource stopping, `Ui.reset()`) or `fail`
 (left the vehicle, or another action is already running: "Already Doing An Action"). `progressCancel(force?)`
@@ -251,6 +252,70 @@ takes `{ onStart, onTick, tickRate? }` callbacks (Sandbox's start and tick event
 reports it finished **and** the full duration has passed on the server's clock; a report that comes early returns
 `fail` and is recorded as `ui:progressRejected` (`security_telemetry`). A client-started action is UX only:
 anything that matters is started from the server or checked with a timed action ([RPC](/reference/rpc/)).
+
+**Speed modifier** (Sandbox's `Progress:Modifier`): `Ui.progressModifier(percent, ms)` makes client-started actions
+take `percent` (10–1000) of their duration for `ms` (1 s to 1 hour) and shows the `prog_mod` buff while it lasts.
+One at a time: it returns `false` while one runs. It never changes a server-started action, whose time the server
+checks on its own clock. Logging out ends it.
+
+## Status HUD
+
+Sandbox's status HUD, in the moodboard's look: a ring per value at the bottom left beside the game's minimap, with its
+number under it. In order: health (the game's health minus 100, as Sandbox; red and blinking under 10 %), armour
+(only above 0), the statuses resources add, then running buffs. It shows while a character is in play and hides while
+the pause menu is open; `ui_toggle` (F11, [Keybinds](/reference/keybinds/)) hides and shows it. Health and armour are
+read every 200 ms. Other layouts (center, condensed, minimap; bars or numbers) and the player's HUD settings come
+with the player settings.
+
+### Statuses
+
+`Hud.setStatus(status)` (Sandbox's `Hud:RegisterStatus`) adds a ring, or replaces the one of that name this resource
+added; `Hud.statusValue(name, value)` changes its value; `Hud.removeStatus(name)` removes it. A name belongs to the
+resource that added it.
+
+| Field | Rules |
+| :--- | :--- |
+| `name` | `[a-z][a-z0-9_-]{0,31}` |
+| `value`, `max` | the ring is `value / max` full; the number shown is `value` rounded; `max` above 0 |
+| `icon` | `heart`, `shield`, `food`, `drink`, `brain`, `wind`, `radio`, `timer`, `hourglass`, `coffee`, `cigarette`, `stethoscope`, `dumbbell`, `muscle`, `pulse`, `zap`, `pill`, `skull`, `mic` |
+| `color` | `#rrggbb`, the ring's colour |
+| `flash` | blinks at 10 % or less |
+| `order` | lower first; 999 when omitted |
+| `hideZero`, `hideHigh` | hidden at 0, or at 90 % or more |
+| `visibleWhileDead` | statuses hide while dead unless set |
+| `inverted` | high is bad (stress): never blinks when low |
+
+```ts
+Hud.setStatus({ name: 'hunger', value: 100, max: 100, icon: 'food', color: '#f2a72e', flash: true, order: 1 });
+Hud.statusValue('hunger', 42);
+```
+
+### Buffs
+
+`Hud.defineBuff({ id, icon, color, type })` (Sandbox's `Buffs:RegisterBuff`) defines a buff; any resource may then
+show it with `Hud.applyBuff({ id, value?, label?, max?, unique? })`:
+
+| Type | Ring |
+| :--- | :--- |
+| `timed` | counts down `value` seconds (drawn against `max` seconds when given), blinks in its last 5 seconds and goes when it runs out; without a `value` it just shows its icon |
+| `value` | `value` from 0 to 100 |
+| `permanent` | its icon until removed |
+
+`label` (up to 6 characters, Sandbox's `override`, e.g. `S+`) shows instead of the icon. `unique: true` replaces a
+running buff of that id (Sandbox's `ApplyUniqueBuff`). `Hud.updateBuff(id, { value?, label? })` changes every running
+buff of that id (`label: null` removes the label); `Hud.removeBuff(id)` removes them (Sandbox's `RemoveBuffType`).
+Buffs hide while dead. `openv-ui` defines Sandbox's four, removed on logout: `prog_mod` (coffee), `stress_ticks`
+(cigarette), `heal_ticks` (stethoscope), `armor_ticks` (dumbbell). Definitions, statuses and buffs a resource added go
+when it stops.
+
+### Busy check
+
+`Hud.isDisabled()` is Sandbox's `Hud:IsDisabled()`: true while the player is dead, in a progress action, or busy for any
+reason a resource holds with `Hud.busy(reason, true)` (inventory open, cuffed, …; `Hud.busy(reason, false)` releases
+it, and it is released when that resource stops). `Hud.isDisabled({ allowDead: true })` is `IsDisabledAllowDead()`:
+it ignores death, the action, and reasons set with `{ countsWhenDead: false }` (escorted). It is a client-side hint for
+whether to open something; the server still decides. Which systems set which reasons:
+[Sandbox parity](/sandbox-parity/).
 
 ## Design tokens
 
@@ -289,7 +354,7 @@ Client → page pushes (`SendNUIMessage`, queued until the page is ready) and pa
 
 | Push | Request |
 | :--- | :--- |
-| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `action:show`, `action:hide`, `info:show`, `info:close`, `views:suspend`, `menu:update`, `menu:remove`, `characters:afk`, `ui:reset` | `ui:ready` (with the page's user agent), `views:answer`, `views:close`, `views:escape`, `menu:select`, `menu:open`, `menu:look`, `characters:list`, `characters:create`, `characters:delete`, `characters:select`, `characters:spawn` |
+| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `action:show`, `action:hide`, `info:show`, `info:close`, `views:suspend`, `menu:update`, `menu:remove`, `characters:afk`, `ui:reset`, `hud:visible`, `hud:vitals`, `hud:state` | `ui:ready` (with the page's user agent), `views:answer`, `views:close`, `views:escape`, `menu:select`, `menu:open`, `menu:look`, `characters:list`, `characters:create`, `characters:delete`, `characters:select`, `characters:spawn` |
 
 ## Dev preview
 
@@ -301,11 +366,12 @@ serves the page in a browser with a mock client, over a backdrop from `design/ui
 Backdrops are served by the preview only: never built, bundled or committed.
 
 A menu docked on the left, styled like the staff sidebar, opens every screen, grouped: **Notifications** (each type, persistent, remove, clear),
-**Progress**, **Prompts and overlays** (action prompt, info overlay, idle warning), **Dialogs** (confirm, input, list
+**Progress**, **Status HUD** (show or hide, take damage, sample buffs), **Prompts and overlays** (action prompt, info overlay, idle warning), **Dialogs** (confirm, input, list
 menu, settings menu) and **Screens** (character screen, Control Plane with a sample doctor report and a sample
 Tax rules and Character rules kept in memory). **Close all views** closes everything open. While the menu shows, the
 game screen sits to its right so the menu never covers a view; **Hide** folds it into a tab.
 
 ## Not built yet
 
-The 3D character scene, UI sounds and an in-game theme switch: [Feature catalogue](/feature-catalogue/).
+The other HUD layouts, the compass and location, the vehicle HUD, the voice indicator, player settings (with the
+in-game theme switch) and the pause menu: [HUD and player settings](/inventory/phase-4/hud-and-settings/).

@@ -230,6 +230,20 @@ char logout
 
 Drives the [character RPCs](/reference/characters/) until the character screen exists.
 
+## `hudtest` (F8, `openv-devtest`)
+
+```text
+hudtest status <hunger|thirst|stress> <0-100> [flash]
+hudtest buff <timed|value|permanent> [seconds|value] [label]
+hudtest modifier <percent> <seconds>   speed modifier for client-started progress
+hudtest progress                       a 5 s client-started progress
+hudtest busy <on|off>
+hudtest disabled                       prints Hud.isDisabled() with and without allowDead
+hudtest clear
+```
+
+Drives the [status HUD](/reference/ui/#status-hud) until needs, medical and the other systems feed it.
+
 ## `ban`, `unban`, `bans`
 
 ```text

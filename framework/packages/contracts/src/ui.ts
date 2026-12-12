@@ -82,6 +82,8 @@ export const UI_KEYBINDS = {
     pad: 'keyboard',
     description: 'Menus: look around',
   }),
+  /** Sandbox's `ui_toggle` (F11): shows or hides the HUD. */
+  hudToggle: defineKeybind('ui_toggle', { key: 'f11', pad: 'keyboard', description: 'HUD: show or hide' }),
 } as const;
 
 // ---------------------------------------------------------------- notifications
@@ -375,8 +377,19 @@ export const progressOptionsSchema = z.object({
     ]),
   ),
   props: z.optional(z.array(progressPropSchema).check(z.maxLength(2))),
+  /** Sandbox's `ignoreModifier`: the speed modifier doesn't change this action. Server-started ones never change. */
+  ignoreModifier: z.optional(z.boolean()),
 });
 export type ProgressOptions = z.input<typeof progressOptionsSchema>;
+
+/**
+ * Sandbox's `Progress:Modifier(percent, ms)`: client-started actions take `percent` of their duration for `ms`, one
+ * modifier at a time, shown as the `prog_mod` buff. Never applies to server-started actions.
+ */
+export const progressModifierSchema = z.object({
+  percent: z.int().check(z.gte(10), z.lte(1000)),
+  ms: z.int().check(z.gte(1000), z.lte(3_600_000)),
+});
 
 export const PROGRESS_RESULTS = ['done', 'cancel', 'fail'] as const;
 export type ProgressResult = (typeof PROGRESS_RESULTS)[number];
@@ -388,6 +401,95 @@ export interface ProgressCallbacks {
   /** Milliseconds between ticks; every frame when omitted. */
   tickRate?: number;
 }
+
+// ---------------------------------------------------------------- status HUD
+
+/** Icons a HUD status or buff may name (bundled in openv-ui). */
+export const HUD_ICONS = [
+  'heart',
+  'shield',
+  'food',
+  'drink',
+  'brain',
+  'wind',
+  'radio',
+  'timer',
+  'hourglass',
+  'coffee',
+  'cigarette',
+  'stethoscope',
+  'dumbbell',
+  'muscle',
+  'pulse',
+  'zap',
+  'pill',
+  'skull',
+  'mic',
+] as const;
+export type HudIcon = (typeof HUD_ICONS)[number];
+
+const HUD_ID = /^[a-z][a-z0-9_-]{0,31}$/;
+const hexColour = z.string().check(z.regex(/^#[0-9a-fA-F]{6}$/));
+
+/** Sandbox's `Hud:RegisterStatus(name, current, max, icon, color, flash, update, options)`. */
+export const hudStatusSchema = z.object({
+  name: z.string().check(z.regex(HUD_ID)),
+  value: z.number(),
+  max: z.number().check(z.gt(0)),
+  icon: z.enum(HUD_ICONS),
+  color: hexColour,
+  /** Blinks at 10 % or less. */
+  flash: z.optional(z.boolean()),
+  /** Lower first; 999 when omitted. */
+  order: z.optional(z.int()),
+  /** Hidden at 0. */
+  hideZero: z.optional(z.boolean()),
+  /** Hidden at 90 % or more. */
+  hideHigh: z.optional(z.boolean()),
+  /** Still shown while dead (statuses hide while dead otherwise). */
+  visibleWhileDead: z.optional(z.boolean()),
+  /** High is bad (stress): never blinks when low. */
+  inverted: z.optional(z.boolean()),
+});
+export type HudStatus = z.input<typeof hudStatusSchema>;
+
+/** `timed`: counts down `value` seconds; `value`: a 0–100 fill or a label; `permanent`: an icon until removed. */
+export const HUD_BUFF_TYPES = ['timed', 'value', 'permanent'] as const;
+export type HudBuffType = (typeof HUD_BUFF_TYPES)[number];
+
+/** Sandbox's `Buffs:RegisterBuff(id, icon, color, duration, type)`. */
+export const hudBuffDefSchema = z.object({
+  id: z.string().check(z.regex(HUD_ID)),
+  icon: z.enum(HUD_ICONS),
+  color: hexColour,
+  type: z.enum(HUD_BUFF_TYPES),
+});
+export type HudBuffDef = z.input<typeof hudBuffDefSchema>;
+
+/** Sandbox's `Buffs:ApplyBuff` / `ApplyUniqueBuff(id, val, override, options)`. */
+export const hudBuffApplySchema = z.object({
+  id: z.string().check(z.regex(HUD_ID)),
+  /** timed: seconds left; value: 0–100. */
+  value: z.optional(z.number().check(z.gte(0), z.lte(86_400))),
+  /** Sandbox's `override`: short text shown instead of the icon, e.g. `S+`. */
+  label: z.optional(z.string().check(z.minLength(1), z.maxLength(6))),
+  /** timed: the full length in seconds the ring is drawn against (Sandbox's `customMax`). */
+  max: z.optional(z.number().check(z.gt(0), z.lte(86_400))),
+  /** Replaces a running buff of the same id instead of adding another (Sandbox's `ApplyUniqueBuff`). */
+  unique: z.optional(z.boolean()),
+});
+export type HudBuffApply = z.input<typeof hudBuffApplySchema>;
+
+/** Buffs openv-ui defines when it starts (Sandbox registers them on spawn); removed on logout. */
+export const HUD_BUILTIN_BUFFS = [
+  { id: 'prog_mod', icon: 'coffee', color: '#D6451A', type: 'timed' },
+  { id: 'stress_ticks', icon: 'cigarette', color: '#DE3333', type: 'timed' },
+  { id: 'heal_ticks', icon: 'stethoscope', color: '#52984A', type: 'timed' },
+  { id: 'armor_ticks', icon: 'dumbbell', color: '#4056B3', type: 'timed' },
+] as const satisfies readonly HudBuffDef[];
+
+/** A reason the player counts as busy for `Hud.isDisabled()` (e.g. `inventory`), held by the resource that set it. */
+export const HUD_BUSY_REASON = /^[a-z][a-zA-Z0-9_-]{0,31}$/;
 
 // ---------------------------------------------------------------- server → client
 
@@ -499,6 +601,27 @@ export interface UiClientExports {
   screenButton(down: boolean): void;
   screenScroll(delta: number): void;
   screenClose(): void;
+  /** Speeds up or slows down client-started progress for a while; false if refused or one is running. */
+  progressModifier(percent: number, ms: number): boolean;
+  /** Adds a status to the HUD, or replaces the one of that name this resource added; false if refused. */
+  hudStatusSet(status: HudStatus): boolean;
+  /** Changes a status's value (Sandbox's `Status:Client:Update`); false if this resource has no such status. */
+  hudStatusValue(name: string, value: number): boolean;
+  hudStatusRemove(name: string): void;
+  /** Defines a buff this resource applies; false if refused or another resource defined the id. */
+  hudBuffDefine(def: HudBuffDef): boolean;
+  /** Shows a defined buff; false if refused or the id isn't defined. */
+  hudBuffApply(buff: HudBuffApply): boolean;
+  /** Changes the value or label of every running buff of that id. */
+  hudBuffUpdate(id: string, patch: { value?: number; label?: string | null }): boolean;
+  /** Removes every running buff of that id (Sandbox's `RemoveBuffType`). */
+  hudBuffRemove(id: string): void;
+  /** Marks the player busy for `reason`, held by this resource; `countsWhenDead` false leaves it out of `allowDead` checks. */
+  hudBusy(reason: string, busy: boolean, countsWhenDead: boolean): boolean;
+  /** Sandbox's `Hud:IsDisabled()`; with `allowDead`, `IsDisabledAllowDead()`. */
+  hudIsDisabled(allowDead: boolean): boolean;
+  /** The HUD is on screen. */
+  hudIsShown(): boolean;
 }
 
 export const UI_CLIENT_EXPORTS = [
@@ -536,4 +659,15 @@ export const UI_CLIENT_EXPORTS = [
   'screenButton',
   'screenScroll',
   'screenClose',
+  'progressModifier',
+  'hudStatusSet',
+  'hudStatusValue',
+  'hudStatusRemove',
+  'hudBuffDefine',
+  'hudBuffApply',
+  'hudBuffUpdate',
+  'hudBuffRemove',
+  'hudBusy',
+  'hudIsDisabled',
+  'hudIsShown',
 ] as const satisfies readonly (keyof UiClientExports)[];

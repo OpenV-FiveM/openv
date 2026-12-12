@@ -16,6 +16,7 @@ import { core } from './core.ts';
 
 export { Ui, type UiView, type UiViewHandlers } from './ui.ts';
 export { UiMenu, type MenuHandlers, type MenuPatch } from './menu.ts';
+export { Hud } from './hud.ts';
 
 const guard =
   <T>(name: string, run: (input: never) => T | Promise<T>) =>

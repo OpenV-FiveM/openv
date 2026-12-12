@@ -15,6 +15,9 @@ Plan values as on [Chat](/inventory/phase-4/chat/).
 
 ## Status HUD
 
+Built and tested 2026-12-12 (slice 1; voice indicator, other layouts and settings follow). The owner wants its look
+redone when the server is polished.
+
 | Sandbox | OpenV | Plan |
 | :--- | :--- | :--- |
 | Health (shown as health − 100) and armour | same | Build |

@@ -14,6 +14,17 @@ None.
 
 ## 2026-12-12
 
+- **Status HUD tested; restyle later (owner):** "that all works perfect", but "it looks abit meh at the moment". The
+  status HUD's look is to be redone when the server is polished; the behaviour stays as built.
+- **HUD slice 1, status HUD (agent):** built in `openv-ui` with the client SDK's `Hud`, following `sandbox-hud`: health
+  (minus 100) and armour every 200 ms, statuses other resources add (order, flash at 10 %, hide at zero or high,
+  visible while dead, inverted), Sandbox's three buff types and its four built-in buffs, the `ui_toggle` bind (F11), hidden
+  under the pause menu. Drawn as the moodboard HUD mockup shows it: a ring per value beside the minimap, its number below.
+  One layout for now; the others and the settings come with player settings. `Hud.isDisabled()` counts death, a
+  progress action and **busy reasons** that other resources hold (`Hud.busy`), released when they stop, rather than
+  Sandbox's mix of player state flags; the systems that set them are listed in `docs/sandbox-parity.md`.
+  `Progress:Modifier` (no caller anywhere in Sandbox) is built as `Ui.progressModifier` for client-started actions only:
+  a server-started action keeps its own time, since the server checks it on its own clock.
 - **Bus stop screen working (owner):** the fade to and from the bus stop is a little longer so the screen has drawn
   before it shows: `departureFadeMs`, default 1 s each way (was 0.5 s), plus the same again on black. Back from the bus stop fades out over the same time before the screen goes, and
   fades the cards in at that speed.

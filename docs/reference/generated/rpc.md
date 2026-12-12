@@ -1165,6 +1165,7 @@ input: {
       z: number;
     };
   }[];
+  ignoreModifier?: boolean;
 }
 
 output: {

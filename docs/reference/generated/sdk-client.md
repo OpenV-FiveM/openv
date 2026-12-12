@@ -309,6 +309,14 @@ progressFinish: () => void
 progressCurrent: () => string | null
 ```
 
+### `Ui.progressModifier`
+
+Sandbox's `Progress:Modifier(percent, ms)`: client-started actions take `percent` of their duration for `ms` (shown as the `prog_mod` buff). One at a time (false while one runs); server-started actions never change.
+
+```ts
+progressModifier: (percent: number, ms: number) => boolean
+```
+
 ### `Ui.reset`
 
 Closes every view and notification and releases the cursor (Sandbox's UI reset).
@@ -352,4 +360,91 @@ interface MenuHandlers {
     /** The menu closed (Escape, `close()`, logout, a new menu). */
     onClose?: () => void;
 }
+```
+
+## `Hud`
+
+Sandbox's status HUD (docs/reference/ui.md): statuses and buffs this resource adds leave with it, and busy reasons it holds are released when it stops. Without openv-ui running every call returns false.
+
+### `Hud.setStatus`
+
+Adds a ring, or replaces the one of that name this resource added (Sandbox's `Hud:RegisterStatus`).
+
+```ts
+setStatus: (status: HudStatus) => boolean
+```
+
+### `Hud.statusValue`
+
+Changes a status's value (Sandbox's `Status:Client:Update`).
+
+```ts
+statusValue: (name: string, value: number) => boolean
+```
+
+### `Hud.removeStatus`
+
+```ts
+removeStatus: (name: string) => void
+```
+
+### `Hud.defineBuff`
+
+Sandbox's `Buffs:RegisterBuff`; any resource may then apply the id.
+
+```ts
+defineBuff: (def: HudBuffDef) => boolean
+```
+
+### `Hud.applyBuff`
+
+Sandbox's `ApplyBuff` (or `ApplyUniqueBuff` with `unique: true`).
+
+```ts
+applyBuff: (buff: HudBuffApply) => boolean
+```
+
+### `Hud.updateBuff`
+
+Changes every running buff of that id; `label: null` removes its label.
+
+```ts
+updateBuff: (id: string, patch: {
+    value?: number;
+    label?: string | null;
+}) => boolean
+```
+
+### `Hud.removeBuff`
+
+Sandbox's `RemoveBuffType`.
+
+```ts
+removeBuff: (id: string) => void
+```
+
+### `Hud.busy`
+
+Marks the player busy (inventory open, cuffed, …) for `Hud.isDisabled()`. `countsWhenDead: false` (escorted) leaves the reason out of `isDisabled({ allowDead: true })`.
+
+```ts
+busy: (reason: string, busy: boolean, options?: {
+    countsWhenDead?: boolean;
+}) => boolean
+```
+
+### `Hud.isDisabled`
+
+Sandbox's `Hud:IsDisabled()`: dead, in a progress action, or busy. `allowDead` (`IsDisabledAllowDead`) ignores death, the action and reasons that don't count while dead. A client-side hint: the server decides.
+
+```ts
+isDisabled: (options?: {
+    allowDead?: boolean;
+}) => boolean
+```
+
+### `Hud.isShown`
+
+```ts
+isShown: () => boolean
 ```

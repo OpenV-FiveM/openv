@@ -113,7 +113,7 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | :--- | :--- | :--- |
 | Character select scene, spawn selection, logout points | `openv-player` (select scene with config-driven scenes and places, and the bus stop spawn screen: built and tested 2026-12-12; logout points come with interaction; peds wear appearance once it is built) | In progress |
 | Appearance: creator, clothing, barber, tattoos, surgery, outfits | `openv-player` | Planned |
-| HUD: health, armour, needs, voice, vehicle, compass, crosshair | `openv-ui` + `openv-player` | Planned |
+| HUD: health, armour, needs, voice, vehicle, compass, crosshair | `openv-ui` + `openv-player` (status HUD built and tested 2026-12-12, its look to be redone at polish: health, armour, statuses and buffs other systems add, the busy check, F11; needs, voice, vehicle, compass and the other layouts follow) | In progress |
 | Pause menu and player settings: OpenV's own pause menu built from cortex-pause's ideas (pages, map with places and routes, staff-edited news/rules/guides, keybind editor), HUD options, light / dark theme (see decisions, 2026-12-11) | `openv-ui` | Planned |
 | Chat, chat commands, OOC / proximity, templates | `openv-core` | Planned |
 | Staff panel: players, kick/ban, spectate, teleport, noclip, reports, logs, world tools (tabs and player-page actions inside the one Home staff panel) | `openv-admin` | Planned |

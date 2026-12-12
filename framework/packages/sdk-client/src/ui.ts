@@ -18,7 +18,7 @@ import { UiMenu, type MenuHandlers } from './menu.ts';
 let greeted = false;
 
 /** openv-ui's exports, or null when it isn't running (a server may run without UI). */
-function ui(): UiClientExports | null {
+export function ui(): UiClientExports | null {
   const g = globalThis as unknown as { exports: Record<string, UiClientExports | undefined> };
   const api = g.exports[UI_RESOURCE];
   if (!api) return null;
@@ -131,6 +131,11 @@ export const Ui = {
   progressFail: (): void => ui()?.progressFail(),
   progressFinish: (): void => ui()?.progressFinish(),
   progressCurrent: (): string | null => ui()?.progressCurrent() ?? null,
+  /**
+   * Sandbox's `Progress:Modifier(percent, ms)`: client-started actions take `percent` of their duration for `ms`
+   * (shown as the `prog_mod` buff). One at a time (false while one runs); server-started actions never change.
+   */
+  progressModifier: (percent: number, ms: number): boolean => ui()?.progressModifier(percent, ms) ?? false,
   /** Closes every view and notification and releases the cursor (Sandbox's UI reset). */
   reset: (): void => ui()?.reset(),
 };
