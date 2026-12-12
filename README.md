@@ -15,8 +15,8 @@ Run it as shipped, or turn modules off and bring your own. Every planned system 
 > connect queue, whitelist and bans, keybinds, jobs (`openv-gov`), module guides and the docs site
 > (<https://openv-fivem.github.io/openv/>). Phase 3: the `openv-ui` kit and the in-game staff panel (Doctor,
 > Players, Money, Logs, Roles, Config with change sets, zone and spawn point builders), with
-> [owner guides](docs/guides/owners/control-plane.md). Phase 4 so far: every system inventoried, and the character
-> select scene (`openv-player`) with the bus stop spawn screen.
+> [owner guides](docs/guides/owners/control-plane.md). Phase 4 so far: every system inventoried, the character
+> select scene (`openv-player`) with the bus stop spawn screen, and the status HUD.
 > Nothing is released or playable yet. Console commands: [`docs/reference/commands.md`](docs/reference/commands.md).
 
 ## What OpenV is for
