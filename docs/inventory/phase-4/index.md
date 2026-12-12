@@ -28,7 +28,7 @@ previous server (Sandbox) does it, says where it goes in OpenV, and lists the im
 | Weapons; animations, emotes, walk styles, props; interaction and targeting | [Weapons, animations and interaction](/inventory/phase-4/weapons-animations-interaction/) | Written |
 | Doors and locks; time and weather; blips, interiors, objects, NPCs, locations; sounds | [World](/inventory/phase-4/world/) | Written |
 | Voice | [Voice](/inventory/phase-4/voice/) | Written |
-| Loading screen | Loading screen | To write |
+| Loading screen | [Loading screen](/inventory/phase-4/loading-screen/) | Written |
 
 ## Decisions waiting on the owner
 
@@ -45,3 +45,4 @@ Each page ends with its own numbered list. Answered decisions go into `docs/deci
 - [Weapons, animations and interaction](/inventory/phase-4/weapons-animations-interaction/#improvements-owner-decided-2026-12-12): all approved; Sandbox's emotes come across as game facts only.
 - [World](/inventory/phase-4/world/#improvements-owner-decided-2026-12-12): weather ported from Framework-V; own interior loader with all of Bob74's settings; Sandbox's sounds on the owner's server only; doors seeded per system.
 - [Voice](/inventory/phase-4/voice/#improvements-owner-decided-2026-12-12): all approved; NPC voice lines logged for later.
+- [Loading screen](/inventory/phase-4/loading-screen/#improvements-owner-decided-2026-12-12): all approved, with an editable changelog.

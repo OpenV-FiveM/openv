@@ -14,6 +14,10 @@ None.
 
 ## 2026-12-12
 
+- **Phase 4 inventory, loading screen (owner):** all approved. No music ships (owners add tracks, players start muted);
+  rotating tips and an editable changelog (dated entries published in the Control Plane, shared with the character
+  splash); cash and bank on the character cards, only to that player, with a toggle to hide them. Every Phase 4 area
+  is now inventoried (roadmap deliverable 1).
 - **Phase 4 inventory, voice (owner):** all approved. Sandbox's ranges (1.5, 3, 12 m) are the defaults; in-world
   speakers are built in Phase 4 (allowed link hosts as config, 3 per character); WHIP-style NPC voice lines and lore
   phone calls are logged for later, with scripted world events.

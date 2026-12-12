@@ -110,10 +110,11 @@ hurt and treated, be moderated. Systems and their resources: [Feature Catalogue]
 
 **Deliverables**
 1. Inventory of every Phase 4 catalogue row (every feature, command, setting, screen), written before building.
-2. `openv-player` (character scene and spawn, appearance, needs, medical, weapons, animations, interaction, voice),
-   `openv-admin` (staff panel, anticheat, screenshots), `openv-inventory` (items, stashes, crafting; cash stays in
-   the ledger), `openv-finance` (wallet, banking, ATMs, billing, loans, shops), `openv-vehicles` (ownership, keys,
-   garages, impound, fuel, dealerships), `openv-world` (time/weather, doors, blips, interiors, NPCs, sounds),
+   **Done 2026-12-12:** [Phase 4 inventory](/inventory/phase-4/), every improvement decided by the owner.
+2. `openv-player` (character scene and spawn, appearance, needs, medical, weapons, animations, interaction), `openv-voice`,
+   `openv-admin` (staff panel, anticheat, screenshots), `openv-inventory` (items, stashes, crafting; the cash item is a
+   view of a ledger balance), `openv-finance` (wallet, banking, ATMs, billing, loans, shops), `openv-vehicles` (ownership, keys,
+   garages, impound, fuel; dealerships moved to Phase 5), `openv-world` (time/weather, doors, blips, interiors, NPCs, sounds),
    `openv-loadscreen`, chat in `openv-core`.
 3. txAdmin recipe, CDN-first media with `sync-media` scripts, streamed asset packs.
 
