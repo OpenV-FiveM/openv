@@ -14,6 +14,12 @@ None.
 
 ## 2026-12-12
 
+- **Phase 4 inventory, world (owner):** OpenV writes its own interior loader but keeps every setting Bob74's loader
+  has. Sandbox's 77 sound files (no licence) are used on the owner's server only: `openv-world` plays sounds from a
+  git-ignored folder the owner fills; the public repos ship game sounds and free-licensed ones. Phase 4 seeds only the
+  doors its own systems need; later systems add theirs.
+- **Weather (owner):** "the weather system in frameworkv is perfect to port". `fv-world`'s time, weather, weather
+  regions, storms, island and world rules are ported to `openv-world`.
 - **Phase 4 inventory, weapons, animations and interaction (owner):** all approved. Sandbox's ~4,000 emotes are in the
   dpemotes/rpemotes format (GPL-3.0), so the owner chose "game facts only": only GTA's animation names (dictionary
   and clip) are taken; OpenV writes its own records and never copies the file. One interaction system with both styles
