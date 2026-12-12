@@ -25,7 +25,7 @@ previous server (Sandbox) does it, says where it goes in OpenV, and lists the im
 | Shops and markets | [Finance and shops](/inventory/phase-4/finance/) | Written |
 | Vehicles; garages and impound; fuel (dealerships moved to Phase 5) | [Vehicles](/inventory/phase-4/vehicles/) | Written |
 | Needs and status; medical | [Needs and medical](/inventory/phase-4/needs-and-medical/) | Written |
-| Weapons; animations, emotes, walk styles, props; interaction and targeting | Weapons, animations and interaction | To write |
+| Weapons; animations, emotes, walk styles, props; interaction and targeting | [Weapons, animations and interaction](/inventory/phase-4/weapons-animations-interaction/) | Written |
 | Doors and locks; time and weather; blips, interiors, objects, NPCs, locations; sounds | World | To write |
 | Voice | Voice | To write |
 | Loading screen | Loading screen | To write |
@@ -42,3 +42,4 @@ Each page ends with its own numbered list. Answered decisions go into `docs/deci
 - [Finance and shops](/inventory/phase-4/finance/#improvements-owner-decided-2026-12-11): all 5 approved.
 - [Vehicles](/inventory/phase-4/vehicles/#improvements-owner-decided-2026-12-11): all decided: own minigames, battery and chargers for electric cars; dealerships moved to Phase 5 with NoPixel 4.0-style ordering.
 - [Needs and medical](/inventory/phase-4/needs-and-medical/#improvements-owner-decided-2026-12-12): all 3 approved.
+- [Weapons, animations and interaction](/inventory/phase-4/weapons-animations-interaction/#improvements-owner-decided-2026-12-12): all approved; Sandbox's emotes come across as game facts only.

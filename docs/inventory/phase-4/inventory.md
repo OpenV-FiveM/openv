@@ -13,7 +13,7 @@ items and storage types already converted), is the reference when building `open
 OpenV's fixes. Its screen in `fv-ui/ui/src/inventory` is a port of `ox_inventory's` GPL web UI, so OpenV reads it for
 behaviour only and never copies it.
 **OpenV home:** `openv-inventory` (server rules, storage, crafting), its screen drawn by `openv-ui`. Weapons, armour
-and attachments are on the weapons page; shops on the
+and attachments are on [Weapons, animations and interaction](/inventory/phase-4/weapons-animations-interaction/); shops on the
 [finance page](/inventory/phase-4/finance/).
 
 Two OpenV rules change Sandbox's design: **cash is a ledger account** (Sandbox kept a `money` item in step with the
@@ -99,7 +99,7 @@ Plan values as on [Chat](/inventory/phase-4/chat/).
 
 ## Belongs to other systems
 
-Weapons, ammo, attachments, skins, armour plates, parachutes, back props, throwables (weapons page); shops and player
+Weapons, ammo, attachments, skins, armour plates, parachutes, back props, throwables ([Weapons, animations and interaction](/inventory/phase-4/weapons-animations-interaction/)); shops and player
 shops ([finance page](/inventory/phase-4/finance/)); money laundering, road-sign stealing, drug states, gang chains (Phase 6); donor vanity items
 (improvement 5); food, drink and drunk effects ([Needs and medical](/inventory/phase-4/needs-and-medical/)); clothing items (appearance page).
 

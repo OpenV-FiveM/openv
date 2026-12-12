@@ -14,6 +14,10 @@ None.
 
 ## 2026-12-12
 
+- **Phase 4 inventory, weapons, animations and interaction (owner):** all approved. Sandbox's ~4,000 emotes are in the
+  dpemotes/rpemotes format (GPL-3.0), so the owner chose "game facts only": only GTA's animation names (dictionary
+  and clip) are taken; OpenV writes its own records and never copies the file. One interaction system with both styles
+  (look-at targeting and proximity prompts), chosen per player. At most 5 live scenes per player, as config.
 - **Everything editable goes in the creator menu (owner):** "anything that could be edited should go in the creator
   menu". Every tunable a system has (rates, thresholds, prices, timers, zones, item effects, toggles) is a config record
   edited and published from the Control Plane, never a constant in code; code ships seed defaults only.
