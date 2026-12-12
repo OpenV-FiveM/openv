@@ -35,7 +35,7 @@ redone when the server is polished.
 | Compass with direction (N, NE, …), zone and "street x cross street", every 200 ms | same | Build |
 | Waypoint on the compass and its distance in miles under the minimap | same | Build |
 | Minimap bottom left, square mask, radar only with a phone open or a GPS item | same | Build; GPS item rule with inventory |
-| Streamed custom minimap tiles and map textures | | Build (improvement 2) |
+| Streamed custom minimap tiles and map textures | Sandbox's own files in `openv-ui` (owner, 2026-12-12) | Built |
 | Cinematic bars | same | Build |
 | Hold middle mouse to zoom the camera (FOV 20), blocked while aiming | same, keybind `_zoom` | Build |
 | `U`: state ids over players within 25 m for 6 s, then 10 s cooldown; vehicle class labels over nearby player cars | same | Build |

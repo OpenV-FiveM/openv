@@ -67,10 +67,22 @@ async function writeAssets(resource: Resource): Promise<void> {
   const { dir, outDir, config } = resource;
 
   const files = config.files?.length ? await glob(config.files, { cwd: dir }) : [];
+  const missing = (config.dataFiles ?? []).filter((d) => !files.includes(d.path));
+  if (missing.length)
+    throw new Error(`data_file not listed by files: ${missing.map((d) => d.path).join(', ')}`);
   for (const file of files) {
     const target = path.join(outDir, file);
     await mkdir(path.dirname(target), { recursive: true });
     await cp(path.join(dir, file), target);
+  }
+
+  if (config.stream) {
+    const streamed = await glob('stream/**/*', { cwd: dir });
+    for (const file of streamed) {
+      const target = path.join(outDir, file);
+      await mkdir(path.dirname(target), { recursive: true });
+      await cp(path.join(dir, file), target);
+    }
   }
 
   const migrations = path.join(dir, 'migrations');

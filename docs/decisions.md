@@ -14,6 +14,26 @@ None.
 
 ## 2026-12-12
 
+- **HUD slice 2 tested; look later (owner):** "seems good for now we can work better on the look later". The location,
+  compass, minimap and resized status block work in game; their look is redone with the rest of the HUD at polish.
+- **Minimap and HUD follow AutLaaw/sandbox-fivem (owner):** the minimap was skewed, then too wide after the owner swapped
+  the files; the HUD was too big at 1440p. The owner pointed at github.com/AutLaaw/sandbox-fivem's `sandbox-hud` as the
+  way that works. `openv-ui/stream/` now holds that repo's minimap files (81, hashes checked; its `core.ypt`,
+  `hud_reticle.gfx` and `veh_xs_vehicle_mods.ypt` are not minimap files and were left out), with
+  `int3232302352.gfx` as a `SCALEFORM_DLC_FILE` data file (new build option `dataFiles`). The minimap uses that
+  repo's component positions with no mask swap, and the HUD is placed from its `GetMinimapAnchor` box. The status
+  block now follows Sandbox's Default layout and sizes (armour and health bars, then statuses and buffs as icons with
+  upright bars) in OpenV's look; the location panel and compass are smaller to match.
+- **Sandbox's minimap files in OpenV (owner):** "bring over them streamed textures". Asked whether unlicensed files
+  may go in the public repos, the owner chose to commit them anyway, inside `openv-ui` (not a new `openv-hud`). The
+  minimap tiles, `squaremap` mask and minimap scaleforms (82 files) are in `openv-ui/stream/` with
+  `licenses/NOTICE-minimap.txt` saying where they came from and that OpenV's MIT licence doesn't cover them; the
+  unused `circlemap`, `circlemap2` and `nsrpmap` were left out. This replaces improvement 2 (own mask, game tiles) and
+  is an owner exception to AGENTS.md §6. New build option `stream: true`.
+- **HUD slice 2, location and minimap (agent):** following `sandbox-hud`: location panel over the rings (street x
+  cross street, zone, clock, direction, waypoint miles), compass tape at the top centre in a vehicle (Sandbox shows it
+  only in a vehicle; the moodboard's look), the minimap placed on spawn, the radar in a vehicle only until the
+  GPS item and phone exist.
 - **Status HUD tested; restyle later (owner):** "that all works perfect", but "it looks abit meh at the moment". The
   status HUD's look is to be redone when the server is polished; the behaviour stays as built.
 - **HUD slice 1, status HUD (agent):** built in `openv-ui` with the client SDK's `Hud`, following `sandbox-hud`: health

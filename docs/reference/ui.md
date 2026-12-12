@@ -260,25 +260,38 @@ checks on its own clock. Logging out ends it.
 
 ## Status HUD
 
-Sandbox's status HUD, in the moodboard's look: a ring per value at the bottom left beside the game's minimap, with its
-number under it. In order: health (the game's health minus 100, as Sandbox; red and blinking under 10 %), armour
-(only above 0), the statuses resources add, then running buffs. It shows while a character is in play and hides while
+Sandbox's Default status layout, in OpenV's look, sized as Sandbox's (they grow with the screen's resolution):
+armour (five parts, only above 0) and health bars with their numbers, then a row of statuses and running buffs, each
+an icon beside a thin upright bar (a buff with a label shows the label). The block sits on the minimap's bottom edge:
+right of the minimap while the radar shows, at its left edge otherwise (Sandbox's `GetMinimapAnchor`, from the
+screen's aspect ratio and safe zone). Health is the game's health minus 100, as Sandbox; red and blinking under 10 %. It shows while a character is in play and hides while
 the pause menu is open; `ui_toggle` (F11, [Keybinds](/reference/keybinds/)) hides and shows it. Health and armour are
 read every 200 ms. Other layouts (center, condensed, minimap; bars or numbers) and the player's HUD settings come
 with the player settings.
 
+### Location, compass and minimap
+
+Sandbox's location every 200 ms, in a panel over the bars: the street ("A x B" with a cross street), the zone's name,
+the game clock, the direction faced (N, NE, …) and, with a waypoint set, its distance in miles (updated every 100 ms).
+In a vehicle a compass tape shows at the top centre: the 120° ahead, the bearing below it and the waypoint marked on
+it. The radar shows in a vehicle; on foot it shows only with a phone or GPS item, which
+come later ([Sandbox parity](/sandbox-parity/)). On each spawn the minimap is placed bottom left with Sandbox's
+component positions, at radar zoom 1200, north blip hidden. `openv-ui` streams Sandbox's minimap tiles and scaleforms
+(`stream/`, as in github.com/AutLaaw/sandbox-fivem; `int3232302352.gfx` is a `SCALEFORM_DLC_FILE` data file; licence
+unknown, not MIT: `licenses/NOTICE-minimap.txt`). Street or area names and anchoring options come with the player settings.
+
 ### Statuses
 
-`Hud.setStatus(status)` (Sandbox's `Hud:RegisterStatus`) adds a ring, or replaces the one of that name this resource
+`Hud.setStatus(status)` (Sandbox's `Hud:RegisterStatus`) adds a status, or replaces the one of that name this resource
 added; `Hud.statusValue(name, value)` changes its value; `Hud.removeStatus(name)` removes it. A name belongs to the
 resource that added it.
 
 | Field | Rules |
 | :--- | :--- |
 | `name` | `[a-z][a-z0-9_-]{0,31}` |
-| `value`, `max` | the ring is `value / max` full; the number shown is `value` rounded; `max` above 0 |
+| `value`, `max` | the bar is `value / max` full; the number shown is `value` rounded; `max` above 0 |
 | `icon` | `heart`, `shield`, `food`, `drink`, `brain`, `wind`, `radio`, `timer`, `hourglass`, `coffee`, `cigarette`, `stethoscope`, `dumbbell`, `muscle`, `pulse`, `zap`, `pill`, `skull`, `mic` |
-| `color` | `#rrggbb`, the ring's colour |
+| `color` | `#rrggbb`, the bar's colour |
 | `flash` | blinks at 10 % or less |
 | `order` | lower first; 999 when omitted |
 | `hideZero`, `hideHigh` | hidden at 0, or at 90 % or more |
@@ -354,7 +367,7 @@ Client → page pushes (`SendNUIMessage`, queued until the page is ready) and pa
 
 | Push | Request |
 | :--- | :--- |
-| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `action:show`, `action:hide`, `info:show`, `info:close`, `views:suspend`, `menu:update`, `menu:remove`, `characters:afk`, `ui:reset`, `hud:visible`, `hud:vitals`, `hud:state` | `ui:ready` (with the page's user agent), `views:answer`, `views:close`, `views:escape`, `menu:select`, `menu:open`, `menu:look`, `characters:list`, `characters:create`, `characters:delete`, `characters:select`, `characters:spawn` |
+| `notify:add`, `notify:remove`, `notify:clear`, `views:open`, `views:close`, `progress:start`, `progress:end`, `action:show`, `action:hide`, `info:show`, `info:close`, `views:suspend`, `menu:update`, `menu:remove`, `characters:afk`, `ui:reset`, `hud:visible`, `hud:vitals`, `hud:state`, `hud:minimap`, `hud:location`, `hud:waypoint` | `ui:ready` (with the page's user agent), `views:answer`, `views:close`, `views:escape`, `menu:select`, `menu:open`, `menu:look`, `characters:list`, `characters:create`, `characters:delete`, `characters:select`, `characters:spawn` |
 
 ## Dev preview
 
@@ -373,5 +386,5 @@ game screen sits to its right so the menu never covers a view; **Hide** folds it
 
 ## Not built yet
 
-The other HUD layouts, the compass and location, the vehicle HUD, the voice indicator, player settings (with the
+The other HUD layouts, the vehicle HUD, the voice indicator, player settings (with the
 in-game theme switch) and the pause menu: [HUD and player settings](/inventory/phase-4/hud-and-settings/).

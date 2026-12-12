@@ -44,6 +44,17 @@ describe('renderManifest', () => {
     expect(out).toContain("files {\n  'dist/ui/**/*',\n}");
   });
 
+  it('renders data_file entries', () => {
+    const out = renderManifest({
+      name: 'openv-ui',
+      config: { dataFiles: [{ type: 'SCALEFORM_DLC_FILE', path: 'stream/int3232302352.gfx' }] },
+      hasClient: true,
+      hasServer: false,
+      files: ['stream/int3232302352.gfx'],
+    });
+    expect(out).toContain("data_file 'SCALEFORM_DLC_FILE' 'stream/int3232302352.gfx'");
+  });
+
   it('never emits ui_page or loadscreen', () => {
     const out = renderManifest({
       name: 'openv-x',

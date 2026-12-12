@@ -51,6 +51,12 @@ From `sandbox-jobs` (`server/component.lua` `Duty`, `server/threads.lua`) and `s
 - **Player companies:** `Management:Create` makes a `Company_<n>` job owned by the creator, salary 100, one grade
   `owner` (level 100, `JOB_MANAGEMENT`, `JOB_FIRE`, `JOB_HIRE`, `JOB_MANAGE_EMPLOYEES`).
 
+## Waiting on the phone and the GPS item (radar on foot)
+
+From `sandbox-hud/client/events.lua` and `hud.lua`: on foot the radar shows only while the phone is open or the
+character holds a GPS item (`States` contains `GPS`); in a vehicle it always shows. OpenV shows it in a vehicle now;
+the on-foot rule comes with the inventory's GPS item and the phone (Phase 6).
+
 ## Waiting on the systems that make a player busy
 
 From `sandbox-hud/client/hud.lua` `Hud:IsDisabled()`: besides death and a progress action (built), Sandbox counts the

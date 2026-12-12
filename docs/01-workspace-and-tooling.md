@@ -167,7 +167,8 @@ export default defineResource({
 ```
 
 Options (`ResourceConfig` in `framework/tooling/src/index.ts`): `description`, `version`, `dependencies`, `client` /
-`server` (set `false` to skip a side), `files` (globs copied to the output and listed in `files {}`), `nodeVersion`.
+`server` (set `false` to skip a side), `files` (globs copied to the output and listed in `files {}`), `stream` (copy `stream/` to the output, never listed in
+`files`; FXServer streams it to players), `dataFiles` (`data_file` entries, e.g. `{ type: 'SCALEFORM_DLC_FILE', path }`; the build fails unless `files` lists each path), `nodeVersion`.
 A side is built when `src/client/index.ts` / `src/server/index.ts` exists.
 
 Generated manifest rules:
@@ -179,8 +180,8 @@ Generated manifest rules:
 - `migrations/NNNN_name.sql` files are copied with a generated `migrations/index.json` (§6.3).
 - **`ui_page`** only for `openv-ui` (`ui: true`; any other resource setting `ui` fails the build). A resource with
   `views: true` contributes `ui/views.tsx` to `openv-ui`'s page through the build-time registry
-  (`virtual:openv-views`, with `@openv/ui-kit` aliased to `openv-ui`'s kit). `loadscreen` (for `openv-loadscreen`) and stream folders (`stream/` for Legacy,
-  `stream_enhanced/` for Enhanced, selected per recipe) arrive in Phase 4.
+  (`virtual:openv-views`, with `@openv/ui-kit` aliased to `openv-ui`'s kit). `stream: true` copies `stream/` (Legacy GTA V; `openv-ui`'s minimap files first). `loadscreen` (for
+  `openv-loadscreen`) and `stream_enhanced/` for Enhanced (selected per recipe) arrive later in Phase 4.
 
 ### `check-invariants` (part of `pnpm check`)
 

@@ -21,6 +21,10 @@ export interface ResourceConfig {
    * (docs/03 §A.2). Rebuild openv-ui after changing them.
    */
   views?: boolean;
+  /** Copy `stream/` (Legacy GTA V) to the output; FXServer streams it to players. Never listed in `files`. */
+  stream?: boolean;
+  /** `data_file` entries, e.g. a `SCALEFORM_DLC_FILE`; each path must also be listed by `files`. */
+  dataFiles?: { type: 'SCALEFORM_DLC_FILE'; path: string }[];
   /** Node version requested from FXServer for the server bundle. */
   nodeVersion?: '22';
 }

@@ -37,6 +37,8 @@ export function renderManifest({ name, config, hasClient, hasServer, files }: Ma
   if (config.ui) lines.push('', `ui_page '${UI_PAGE}'`);
   const listed = config.ui ? [UI_FILES, ...files] : files;
   if (listed.length > 0) lines.push('', ...luaList('files', listed));
+  if (config.dataFiles?.length)
+    lines.push('', ...config.dataFiles.map((d) => `data_file ${luaString(d.type)} ${luaString(d.path)}`));
   if (config.dependencies?.length) lines.push('', ...luaList('dependencies', config.dependencies));
 
   return `${lines.join('\n')}\n`;
