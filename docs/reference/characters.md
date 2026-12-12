@@ -74,6 +74,9 @@ Creations are queued one at a time inside `openv-core`, so the limit check and t
    - only **Last Location** if the character logged out dead (health 100 or less);
    - otherwise Last Location (when `lastLocation` is on), the enabled `characters.spawnPoints` records, and any
      extras from the `characters:spawnPoints` hook. Duplicate ids are dropped.
+   The server then sends `characters:selected` (`{ id }`) to that player, so the select scene can send the
+   character to wait. **`characters:deselect`** goes back: the selection is dropped and `characters:selecting` is
+   sent again (`not_selected` without a selection, `already_playing` after spawning).
 3. **`characters:spawn`** must name an offered point. The model is the first valid answer to
    `characters:spawnModel`, otherwise `mp_m_freemode_01` / `mp_f_freemode_01`. Saved health is used if alive,
    otherwise full health; saved armour. The session becomes `active` with the character bound (RPC handlers see
@@ -83,6 +86,14 @@ Creations are queued one at a time inside `openv-core`, so the limit check and t
    in the shared world, bucket 0), health and armour, then the `characters:saving` hook.
 5. **`characters:logout`** saves, runs `characters:loggedOut`, records `characters:loggedOut` and returns the
    player to selection. A character in play can't be deleted (`in_use`).
+
+**The character screen** (`openv-ui`) opens on the scene's opening view (any key continues), then has two steps:
+choose a character (cards along the bottom over the select scene, none picked at first; Enter continues, Del
+deletes), then choose a spawn on the bus stop screen in the world (or the Spawn At panel without it; Enter plays,
+Esc goes back). While the
+player moves between cards, `openv-ui` sends the highlighted card with `Characters.focus` (a client-side hint the
+server never reads) so the scene can turn to that character. The scene itself is `openv-player`'s
+([Player](/reference/player/)); without it the screen shows over black.
 
 **AFK on selection.** Entering selection starts a timer; picking a character stops it. Holders of
 `players.characters.afk.exempt` are skipped (checked again at kick time). The character screen shows the warning as a

@@ -16,3 +16,6 @@
 [submodule "framework/resources/[core]/openv-control-plane"]
 	path = framework/resources/[core]/openv-control-plane
 	url = https://github.com/OpenV-FiveM/openv-control-plane.git
+[submodule "framework/resources/[modules]/openv-player"]
+	path = framework/resources/[modules]/openv-player
+	url = https://github.com/OpenV-FiveM/openv-player.git

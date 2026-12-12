@@ -420,6 +420,22 @@ export const UI_RPCS = {
 // ---------------------------------------------------------------- client exports
 
 /** openv-ui's client export surface; every call is tagged with the calling resource. */
+/** A page openv-ui draws onto a world object's texture (a DUI); the caller moves its cursor. */
+export interface WorldScreenOptions {
+  /** Which page; only the character spawn screen so far. */
+  screen: 'spawn';
+  /** The object's model (its texture dictionary) and the texture the page replaces. */
+  model: string;
+  texture: string;
+  width: number;
+  height: number;
+  /** Spawn screen: travel times are measured from here at this speed (metres per second). */
+  from: { x: number; y: number; z: number };
+  speed: number;
+  /** Leaving from the screen (Back) fades to black over this many milliseconds first. */
+  fadeMs: number;
+}
+
 export interface UiClientExports {
   /** Sent once per resource instance by the SDK (as `sdkHello` for openv-core). */
   uiHello(instance: string): void;
@@ -473,6 +489,16 @@ export interface UiClientExports {
   progressCurrent(): string | null;
   /** Sandbox's UI reset: closes every view and notification and releases focus. */
   reset(): void;
+  /** Character select: the opening view is showing; any key or click calls `onSkip`. */
+  selectIntro(active: boolean, onSkip: (() => void) | null): void;
+  /** Draws a page onto a world object; false when it can't (one at a time). */
+  screenOpen(options: WorldScreenOptions): boolean;
+  /** The cursor on the page, in page pixels. */
+  screenPointer(x: number, y: number): void;
+  /** The left mouse button went down or up over the page. */
+  screenButton(down: boolean): void;
+  screenScroll(delta: number): void;
+  screenClose(): void;
 }
 
 export const UI_CLIENT_EXPORTS = [
@@ -504,4 +530,10 @@ export const UI_CLIENT_EXPORTS = [
   'viewPush',
   'viewClose',
   'viewSuspend',
+  'selectIntro',
+  'screenOpen',
+  'screenPointer',
+  'screenButton',
+  'screenScroll',
+  'screenClose',
 ] as const satisfies readonly (keyof UiClientExports)[];

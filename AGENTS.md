@@ -125,7 +125,8 @@ Full rationale in `docs/00-vision-and-architecture.md` and `docs/02-core-kernel-
    2026-12-11): the item is only a view of a ledger balance, and every move of it (give, drop, stash, steal) is a ledger
    transfer; no code changes a money item count directly. Every commit is one `oxmysql` transaction.
 3. **`openv-ui` is the only NUI host.** Only `resources/[ui]/openv-ui` may declare `ui_page` or call `SetNuiFocus`,
-   `SetNuiFocusKeepInput` or `SendNUIMessage`. The manifest generator and `pnpm check` enforce this.
+   `SetNuiFocusKeepInput` or `SendNUIMessage`, or host a page drawn onto a world object (`CreateDui`,
+   `SendDuiMessage`). The manifest generator and `pnpm check` enforce this.
    (`openv-loadscreen` may use the `loadscreen` directive only.)
 4. **No hardcoded world data, no flat-file config writes.** Locations, prices, toggles, tunables and zones are
    schema-backed config records with `Draft → Publish` and versioned rollback. No `SaveResourceFile` config, no

@@ -19,6 +19,16 @@ payload: {
 }
 ```
 
+## `characters:selected`
+
+- Rate limit (per session, when a client calls): 20/s, burst 20 (default)
+
+```ts
+payload: {
+  id: number;
+}
+```
+
 ## `characters:selecting`
 
 - Rate limit (per session, when a client calls): 20/s, burst 20 (default)

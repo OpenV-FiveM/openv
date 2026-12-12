@@ -18,6 +18,8 @@ sidebar:
 - the only `ui_page` (one HTML document, one bundle);
 - the only calls to `SetNuiFocus`, `SetNuiFocusKeepInput`, `SendNUIMessage` and `RegisterNuiCallback`
   (all used by Framework-V's `fv-ui`: `src/client/nui/services/focus.ts`, `bridge.ts`);
+- the only pages drawn onto world objects (DUI: `CreateDui`, `SendDuiMessage`), which are its own page with a
+  `#screen=` address;
 - the component kit (buttons, inputs, lists, sheets, dialogs, toasts, progress, HUD primitives);
 - view hosting for every other resource, including `openv-control-plane`.
 

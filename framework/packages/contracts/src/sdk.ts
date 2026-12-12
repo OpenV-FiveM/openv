@@ -323,6 +323,10 @@ export interface KernelClientExports {
   keybindsEnable(): void;
   /** The key the player has bound, as text for prompts ("Press G"), or null. */
   keybindKey(id: string): string | null;
+  /** Character select: the card the player has highlighted (a client-side hint only), or null. */
+  characterFocus(id: number | null): void;
+  /** Listens to `characterFocus`; called at once with the current card. Released with the resource. */
+  characterOnFocus(handler: (id: number | null) => void): void;
 }
 
 /** Every export name, for the install loop and docs:check. */
@@ -409,6 +413,8 @@ export const KERNEL_CLIENT_EXPORTS = [
   'keybindsDisable',
   'keybindsEnable',
   'keybindKey',
+  'characterFocus',
+  'characterOnFocus',
 ] as const satisfies readonly (keyof KernelClientExports)[];
 
 /** A resource's principal when it acts through the SDK. */

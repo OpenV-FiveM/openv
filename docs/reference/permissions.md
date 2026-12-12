@@ -127,3 +127,4 @@ the caller's account doesn't hold the node ([RPC Reference](/reference/rpc/)).
 | `system.players.activity.read` | See player activity | `low` | `openv-control-plane` | Open the Activity tab on a player’s page: when they joined and left, what they did and what staff did to them. |
 | `system.players.sessions.read` | See who is online | `low` | `openv-control-plane` | Open the Players section: who is online, their character and how long they have played. |
 | `world.example.settings.publish` | Edit the example greeting | `elevated` | `openv-example` | Change the example module’s greeting. |
+| `world.player.scenes.publish` | Edit character select scenes | `elevated` | `openv-player` | Change where characters stand on character select, the camera views and the waiting spot. |

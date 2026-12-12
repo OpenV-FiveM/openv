@@ -116,6 +116,27 @@ drafted, published and rolled back with the same `config` commands and audit as 
 One record, key `default`: `{ greeting }` (1–64 characters), printed by `example greeting`. Permission:
 `world.example.settings.publish` (elevated).
 
+### `player.selectScenes` (`openv-player`)
+
+One record per character select scene; the key is the scene id. Seeded with Sandbox's three: `lodge`, `rooftop`,
+`casino`. Fields: `label`, `enabled` (one enabled scene is picked at random), `intro` (the blurred opening view),
+`introMs` (how long it stays; any key skips it; 0 skips it always), `introStandAt`, `standAt` (where the hidden
+player stands so the scene streams in), `cameras` (1–8 views the camera drifts between), `moveMs` and `pauseMs`,
+`departure` (where the chosen character waits, Sandbox's bus stop: `x, y, z, heading` and a `scenario` or an
+animation `dict` and `clip`), `departureCamera`, `departureStandAt`, `departureFadeMs` (the fade to and from the waiting spot, each way; the
+screen is held on black that long again so the spawn screen has drawn), and `screen` (optional: the spawn screen drawn
+onto the `model` nearest the camera (within 50 m), replacing `texture`; `width` × `height` page pixels; where
+the page sits on the object, `left`/`right` across it and `top`/`bottom` above its base, in metres; `curve`, Sandbox's
+height correction; `speed` for travel times, metres per second). Permission: `world.player.scenes.publish`
+(elevated). See [Player](/reference/player/).
+
+### `player.selectSpots` (`openv-player`)
+
+One record per place a character's ped stands in a select scene; the key is free (seeds use `<scene>-<order>`, e.g.
+`lodge-1`). Fields: `scene` (the scene id), `order` (characters fill places from the lowest up; at most 8 are used),
+`x, y, z, heading` (placed with **Edit in world**), and a `scenario` or an animation `dict` and `clip`. Add a record to
+add a place; remove one to take it away. Permission: `world.player.scenes.publish` (elevated).
+
 ## Namespaces owned by `openv-core`
 
 ### `spatial.zones`

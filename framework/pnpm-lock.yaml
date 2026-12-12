@@ -377,6 +377,28 @@ importers:
         specifier: workspace:*
         version: link:../../../tooling
 
+  resources/[modules]/openv-player:
+    dependencies:
+      '@openv/contracts':
+        specifier: workspace:*
+        version: link:../../../packages/contracts
+      '@openv/sdk-client':
+        specifier: workspace:*
+        version: link:../../../packages/sdk-client
+      '@openv/sdk-server':
+        specifier: workspace:*
+        version: link:../../../packages/sdk-server
+      '@openv/shared':
+        specifier: workspace:*
+        version: link:../../../packages/shared
+      zod:
+        specifier: ^4.1.12
+        version: 4.6.7
+    devDependencies:
+      '@openv/tooling':
+        specifier: workspace:*
+        version: link:../../../tooling
+
   resources/[ui]/openv-ui:
     dependencies:
       '@fontsource/barlow-condensed':

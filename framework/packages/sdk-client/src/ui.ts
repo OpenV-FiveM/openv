@@ -4,6 +4,7 @@ import {
   type InputOptions,
   type InputValues,
   type ListMenus,
+  type WorldScreenOptions,
   type NotifyOptions,
   type ProgressCallbacks,
   type ProgressOptions,
@@ -104,6 +105,20 @@ export const Ui = {
   menuIsOpen: (): boolean => ui()?.menuIsOpen() ?? false,
   /** Sandbox's list menu: the chosen item's `value`, or null when closed. */
   listMenu: async (menus: ListMenus): Promise<string | null> => (await ui()?.listMenu(menus)) ?? null,
+  /** Character select: the opening view is showing; any key or click on the page calls `onSkip`. */
+  selectIntro: (active: boolean, onSkip: (() => void) | null = null): void =>
+    ui()?.selectIntro(active, onSkip),
+  /**
+   * A page drawn onto a world object (a DUI), one at a time; this resource moves its cursor. Closed when this resource
+   * stops. False if openv-ui isn't running or one is open.
+   */
+  screen: {
+    open: (options: WorldScreenOptions): boolean => ui()?.screenOpen(options) ?? false,
+    pointer: (x: number, y: number): void => ui()?.screenPointer(x, y),
+    button: (down: boolean): void => ui()?.screenButton(down),
+    scroll: (delta: number): void => ui()?.screenScroll(delta),
+    close: (): void => ui()?.screenClose(),
+  },
   /**
    * Sandbox's progress: `done`, `cancel` (cancel key, death, logout, this resource stopping) or `fail` (left the
    * vehicle, another action running). A client-side timer: for anything that must be trusted, start it from the

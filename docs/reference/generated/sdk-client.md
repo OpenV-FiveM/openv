@@ -125,6 +125,22 @@ The character this player is playing (from the kernel's player state), or null w
 local: () => ActiveCharacter | null
 ```
 
+### `Characters.focus`
+
+Character select: tells scenes which card is highlighted (a hint only; the server never reads it).
+
+```ts
+focus: (id: number | null) => void
+```
+
+### `Characters.onFocus`
+
+Runs now with the highlighted card and on every change, until this resource stops.
+
+```ts
+onFocus: (handler: (id: number | null) => void) => void
+```
+
 ## `Ui`
 
 ### `Ui.open`
@@ -235,6 +251,28 @@ Sandbox's list menu: the chosen item's `value`, or null when closed.
 
 ```ts
 listMenu: (menus: ListMenus) => Promise<string | null>
+```
+
+### `Ui.selectIntro`
+
+Character select: the opening view is showing; any key or click on the page calls `onSkip`.
+
+```ts
+selectIntro: (active: boolean, onSkip?: (() => void) | null) => void
+```
+
+### `Ui.screen`
+
+A page drawn onto a world object (a DUI), one at a time; this resource moves its cursor. Closed when this resource stops. False if openv-ui isn't running or one is open.
+
+```ts
+screen: {
+    open: (options: WorldScreenOptions) => boolean;
+    pointer: (x: number, y: number) => void;
+    button: (down: boolean) => void;
+    scroll: (delta: number) => void;
+    close: () => void;
+}
 ```
 
 ### `Ui.progress`

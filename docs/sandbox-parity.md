@@ -24,6 +24,9 @@ From `sandbox-jobs` (`server/component.lua` `Duty`, `server/threads.lua`) and `s
   into their personal bank account, with a lock so it can't be collected twice. In OpenV the money comes from the
   state treasury for government jobs and from the company's society account for companies (owner, 2026-12-11).
   NPC placement waits on the world/interaction systems (Phase 4).
+- **Job spawn points:** from `sandbox-jobs/server/middleware.lua`: each job a character holds can add spawn points
+  to the character screen (all of the job's, or only its workplace's), shown with the job's icon. In OpenV they come
+  in through the `characters:spawnPoints` hook.
 
 ## Waiting on finance (`openv-finance`, Phase 4)
 
@@ -56,10 +59,16 @@ the buffs HUD.
 
 ## Waiting on appearance (`openv-player`, Phase 4)
 
-From `sandbox-characters` (`client/nui.lua`): the character screen stands each character's ped in a scene (a lodge, a
-rooftop or the casino, picked at random), each with an idle animation, and moves a scripted camera between them.
-Until appearance exists the screen shows a silhouette on each card. The scenes' positions become config records,
-not code.
+From `sandbox-characters` (`client/nui.lua`): the scene peds wear each character's saved look. The scene itself is
+built (`player.selectScenes`, [Player](/reference/player/)); until appearance exists the peds use the default
+freemode look for the character's gender.
+
+## Waiting on housing (Phase 6)
+
+From `sandbox-properties/server/middleware.lua` and `sandbox-apartments` (later `sandbox-housing-v2`): every property
+the character holds a key to (not foreclosed, not a container or warehouse) is a spawn point, as is their apartment,
+where they wake up inside. In OpenV these come in through the `characters:spawnPoints` hook, with an icon per kind of
+spawn on the bus stop screen.
 
 ## Waiting on the owner (character screen)
 

@@ -33,7 +33,7 @@ const SQL_DIRS = [
 ];
 
 const NUI_PATTERN =
-  /\b(SetNuiFocus|SetNuiFocusKeepInput|SendNUIMessage|RegisterNuiCallback|RegisterNUICallback|ui_page)\b/g;
+  /\b(SetNuiFocus|SetNuiFocusKeepInput|SendNUIMessage|RegisterNuiCallback|RegisterNUICallback|ui_page|CreateDui|SendDuiMessage)\b/g;
 const NET_PATTERN =
   /\b(onNet|emitNet|RegisterNetEvent|TriggerClientEvent|TriggerServerEvent|TriggerLatentClientEvent|TriggerLatentServerEvent)\b/g;
 const SAVE_FILE_PATTERN = /\bSaveResourceFile\b/g;

@@ -15,7 +15,8 @@ Run it as shipped, or turn modules off and bring your own. Every planned system 
 > connect queue, whitelist and bans, keybinds, jobs (`openv-gov`), module guides and the docs site
 > (<https://openv-fivem.github.io/openv/>). Phase 3: the `openv-ui` kit and the in-game staff panel (Doctor,
 > Players, Money, Logs, Roles, Config with change sets, zone and spawn point builders), with
-> [owner guides](docs/guides/owners/control-plane.md).
+> [owner guides](docs/guides/owners/control-plane.md). Phase 4 so far: every system inventoried, and the character
+> select scene (`openv-player`) with the bus stop spawn screen.
 > Nothing is released or playable yet. Console commands: [`docs/reference/commands.md`](docs/reference/commands.md).
 
 ## What OpenV is for
@@ -60,6 +61,7 @@ This repo is the **hub**: documentation, build tooling, shared contracts, and ev
 | `openv` (this repo) | Docs, tooling, `@openv/contracts`, `@openv/shared`, `server-data/` examples |
 | [`openv-core`](https://github.com/OpenV-FiveM/openv-core) | The kernel resource |
 | [`openv-example`](https://github.com/OpenV-FiveM/openv-example) | The sample module, built only on the SDK |
+| [`openv-player`](https://github.com/OpenV-FiveM/openv-player) | Player systems: the character select scene, then appearance, needs, medical and more |
 | [`openv-devtest`](https://github.com/OpenV-FiveM/openv-devtest) | Development only: plays a cheating client to prove the kernel refuses it |
 
 ```sh

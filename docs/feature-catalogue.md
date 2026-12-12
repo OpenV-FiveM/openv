@@ -98,7 +98,7 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 | Light and dark themes | every colour a token; a light palette beside the dark default; switched by the player in game once player settings exist | `openv-ui` (both palettes built; the in-game switch waits on player settings, Phase 4) | In progress |
 | Action prompts | Sandbox: show/hide by id with the key name from the keybinds registry, all hidden on logout | `openv-ui` + SDK | Done |
 | Info overlay | Sandbox: title and description panel, show/close | `openv-ui` + SDK | Done |
-| Character select, create, spawn screens | over the Phase 2 character service: list, create (names, date of birth, gender, rules from `characters.rules`), delete, play, spawn picker from `characters.spawnPoints`, AFK warning; the 3D selection scene waits on appearance (Phase 4) | `openv-ui` (built; finished with the 3D scene and appearance in Phase 4) | In progress |
+| Character select, create, spawn screens | over the Phase 2 character service: list, create (names, date of birth, gender, rules from `characters.rules`), delete, play, spawn picker from `characters.spawnPoints`, AFK warning; the 3D selection scene and the bus stop spawn screen are built (2026-12-12); peds wear appearance once it is built | `openv-ui` (finished with appearance in Phase 4) | In progress |
 | Control Plane shell | sections hidden unless the viewer holds their node; server re-checks every request | `openv-control-plane` | Done |
 | Config editor | every registered namespace: forms generated from the schema, Draft → Validate → Diff → Publish → Rollback, change sets, history | `openv-control-plane` | Done |
 | 3D builders | translate/rotate gizmos, polygon and box/sphere zones, points with heading, snap to ground, published vs draft ghosts, cursor/fly toggle with key hints; zones live for all players on publish | `openv-control-plane` (zone and point builders built; entity placements and routes come with the first Phase 4 system that needs them) | In progress |
@@ -111,7 +111,7 @@ status bars, interaction menu, targeting, death screen, …) come with those sys
 
 | System | Resource | Status |
 | :--- | :--- | :--- |
-| Character select scene, spawn selection, logout points | `openv-player` | Planned |
+| Character select scene, spawn selection, logout points | `openv-player` (select scene with config-driven scenes and places, and the bus stop spawn screen: built and tested 2026-12-12; logout points come with interaction; peds wear appearance once it is built) | In progress |
 | Appearance: creator, clothing, barber, tattoos, surgery, outfits | `openv-player` | Planned |
 | HUD: health, armour, needs, voice, vehicle, compass, crosshair | `openv-ui` + `openv-player` | Planned |
 | Pause menu and player settings: OpenV's own pause menu built from cortex-pause's ideas (pages, map with places and routes, staff-edited news/rules/guides, keybind editor), HUD options, light / dark theme (see decisions, 2026-12-11) | `openv-ui` | Planned |

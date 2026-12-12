@@ -56,6 +56,22 @@ output: {
 }
 ```
 
+## `characters:deselect`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+
+```ts
+input: null
+
+output: {
+  ok: true;
+  value: null;
+} | {
+  ok: false;
+  reason: "no_session" | "invalid_dob" | "limit_reached" | "not_found" | "in_use" | "unavailable" | "already_playing" | "not_selected" | "unknown_spawn" | "not_playing";
+}
+```
+
 ## `characters:list`
 
 - Rate limit (per session, when a client calls): 2/s, burst 4
@@ -867,6 +883,106 @@ input: {
 
 output: {
   id: number;
+}
+```
+
+## `player:selectScene`
+
+- Rate limit (per session, when a client calls): 2/s, burst 4
+
+```ts
+input: null
+
+output: {
+  ok: true;
+  value: {
+    id: string;
+    scene: {
+      label: string;
+      enabled: boolean;
+      intro: {
+        x: number;
+        y: number;
+        z: number;
+        rotX: number;
+        rotY: number;
+        rotZ: number;
+        fov: number;
+      };
+      introMs: number;
+      introStandAt: {
+        x: number;
+        y: number;
+        z: number;
+      };
+      standAt: {
+        x: number;
+        y: number;
+        z: number;
+      };
+      cameras: {
+        x: number;
+        y: number;
+        z: number;
+        rotX: number;
+        rotY: number;
+        rotZ: number;
+        fov: number;
+      }[];
+      moveMs: number;
+      pauseMs: number;
+      departure: {
+        x: number;
+        y: number;
+        z: number;
+        heading: number;
+        scenario?: string;
+        dict?: string;
+        clip?: string;
+      };
+      departureCamera: {
+        x: number;
+        y: number;
+        z: number;
+        rotX: number;
+        rotY: number;
+        rotZ: number;
+        fov: number;
+      };
+      departureStandAt: {
+        x: number;
+        y: number;
+        z: number;
+      };
+      departureFadeMs: number;
+      screen?: {
+        model: string;
+        texture: string;
+        width: number;
+        height: number;
+        left: number;
+        right: number;
+        top: number;
+        bottom: number;
+        curve: number;
+        speed: number;
+      };
+    };
+    spots: {
+      scene: string;
+      order: number;
+      x: number;
+      y: number;
+      z: number;
+      heading: number;
+      scenario?: string;
+      dict?: string;
+      clip?: string;
+    }[];
+  };
+} | {
+  ok: false;
+  reason: "no_scene";
 }
 ```
 

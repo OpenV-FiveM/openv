@@ -32,4 +32,5 @@ Tiers and roles: [Permissions Reference](/reference/permissions/).
 | `system.rbac.roles.read` | See roles and permissions | `low` | Open the Roles section and look up anyone’s roles and personal permissions. Changing them needs more. |
 | `system.telemetry.events.read` | See server logs | `low` | Open the Logs section: search everything the server recorded, and watch security events as they happen. |
 | `world.example.settings.publish` | Edit the example greeting | `elevated` | Change the example module’s greeting. |
+| `world.player.scenes.publish` | Edit character select scenes | `elevated` | Change where characters stand, the camera views and the waiting spot on character select. |
 | `world.spatial.zones.publish` | Edit zones | `critical` | Create and change areas of the map that other systems react to. |

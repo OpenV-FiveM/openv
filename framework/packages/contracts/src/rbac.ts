@@ -49,6 +49,7 @@ export const PERMISSION_AREAS: Record<string, string> = {
   'economy.ledger': 'Money and taxes',
   'world.spatial': 'Map zones',
   'world.example': 'Example module',
+  'world.player': 'Player',
 };
 
 export type GrantEffect = 'allow' | 'deny';

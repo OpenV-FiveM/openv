@@ -6,8 +6,8 @@ description: openv-ui, the only NUI host - views and the focus stack, notificati
 # UI Reference
 
 `openv-ui` (`resources/[ui]/openv-ui`) is the only resource with a NUI page: the only `ui_page`, and the only code
-calling `SetNuiFocus`, `SetNuiFocusKeepInput`, `SendNUIMessage` and `RegisterNuiCallback` (`pnpm check` and the build
-refuse them anywhere else). Every other resource reaches the page through `Ui` in the SDK. The page is never a
+calling `SetNuiFocus`, `SetNuiFocusKeepInput`, `SendNUIMessage` and `RegisterNuiCallback`, and the only one drawing a
+page onto a world object (`CreateDui`, `SendDuiMessage`); `pnpm check` and the build refuse them anywhere else. Every other resource reaches the page through `Ui` in the SDK. The page is never a
 trust boundary: anything a screen asks for becomes an RPC the server validates. Design: `docs/03` Part A.
 
 ## Views and focus
@@ -185,18 +185,38 @@ The `ui:characters` view (`system` layer, not closable) is Sandbox's character s
 [character service](/reference/characters/). It opens when the server sends `characters:selecting` (joining, or after
 logout), or when `openv-ui` starts while no character is being played, and closes once the character spawns.
 
-- **Choose:** one card per character (state id, name, date of birth, gender, when last played) and a "New character"
-  slot while slots are free (`characters.rules` `maxCharacters`). Choosing a card asks the server for that
-  character's spawn points (`characters:select`); "Last Location" is among them when the rules allow it.
-- **Play:** pick a spawn point, then Play (or double-click, or Enter). The server checks the spawn point.
+- **Opening view:** while the select scene shows its opening view, the page shows "Press any key to continue"; any key
+  or click skips it (`Ui.selectIntro`, below).
+- **Choose:** slim cards along the bottom over the select scene, one per character (state id, name, date of birth,
+  gender, when last played), and a "New character" slot while slots are free (`characters.rules` `maxCharacters`).
+  No card is picked at first; moving to one turns the scene's camera to that character (`Characters.focus`).
+  Continue asks the server for that character's spawn points (`characters:select`); "Last Location" is among them
+  when the rules allow it.
+- **Spawn:** the character waits at the bus stop and the spawn screen is drawn onto the bus stop poster (below); the
+  page steps aside and the game takes the mouse. Until it appears the page says "Heading to the bus stop…"; if it
+  hasn't appeared after 6 seconds (no scene, or no such object nearby) the page shows a Spawn At panel instead: pick a point, then Play (or double-click, or Enter); Back or Esc returns. The
+  server checks the spawn point either way.
 - **Create:** first and last name, date of birth (day, an in-page month list, year) and gender. The server applies the
   name pattern and the age rules and answers why it refuses.
 - **Delete:** asks first. A deleted character's state id is never reused.
 - **Idle warning:** `characters:afkWarning` shows a countdown before the AFK kick.
-- **Keys:** ← → move between cards, Enter plays (or creates), Delete deletes.
+- **Keys:** ← → move between cards, Enter continues (or creates), Delete deletes.
 
-Every action is a character RPC from the player's client; the page never decides anything itself. The 3D scene with
-each character's ped waits on appearance (Phase 4).
+Every action is a character RPC from the player's client; the page never decides anything itself. The 3D scene is
+`openv-player`'s ([Player](/reference/player/)).
+
+### Pages in the world
+
+`Ui.screen.open({ screen, model, texture, width, height, from, speed, fadeMs })` draws one of `openv-ui`'s own pages onto a
+world object: the page is loaded as `index.html#screen=<name>` in its own browser (a DUI) and replaces `texture` on
+`model`. One at a time; the caller moves its cursor with `Ui.screen.pointer(x, y)` (page pixels),
+`Ui.screen.button(down)` and `Ui.screen.scroll(delta)`, and closes it with `Ui.screen.close()` (also when the caller
+stops). Its requests go to the same handlers as the main page. The only page so far is `spawn`: Sandbox's bus stop
+ticket machine, in OpenV's look, listing each offered spawn point with a travel time from `from` at `speed` metres per
+second, and a Back button (`characters:deselect`), which first fades to black over `fadeMs`.
+
+`Ui.selectIntro(active, onSkip)` tells the character screen the opening view is showing; any key or click calls
+`onSkip`.
 
 ## Progress
 

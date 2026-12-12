@@ -90,4 +90,8 @@ export const Characters = {
   /** The character this player is playing (from the kernel's player state), or null while selecting. */
   local: (): ActiveCharacter | null =>
     (LocalPlayer.state[CHARACTER_STATE_KEY] as ActiveCharacter | null) ?? null,
+  /** Character select: tells scenes which card is highlighted (a hint only; the server never reads it). */
+  focus: (id: number | null): void => core().characterFocus(id),
+  /** Runs now with the highlighted card and on every change, until this resource stops. */
+  onFocus: (handler: (id: number | null) => void): void => core().characterOnFocus(handler),
 };

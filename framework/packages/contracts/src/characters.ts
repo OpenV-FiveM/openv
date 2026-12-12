@@ -123,6 +123,12 @@ export const CHARACTER_RPCS = {
     output: outcome(z.array(spawnPointSchema)),
     rateLimit: SLOW,
   }),
+  /** Back from choosing a spawn to choosing a character (before spawning only). */
+  deselect: defineRpc('characters:deselect', {
+    input: z.optional(z.null()),
+    output: outcome(z.null()),
+    rateLimit: SLOW,
+  }),
   /** Spawns the selected character at one of the offered points. */
   spawn: defineRpc('characters:spawn', {
     input: z.object({ spawnPointId }),
@@ -140,11 +146,15 @@ export const CHARACTER_RPCS = {
 export const CHARACTER_EVENTS = {
   /** Server → client: hide and freeze the player behind a black screen; selection is next. */
   selecting: defineEvent('characters:selecting', { payload: z.optional(z.null()) }),
-  /** Server → client: load the model and appear at this point. */
+  /** Server → client: this character was picked; spawn points are next. */
+  selected: defineEvent('characters:selected', {
+    payload: z.object({ id: z.number().check(z.int(), z.positive()) }),
+  }),
   /** Server → client: idle on character selection; kicked in `seconds` unless a character is picked. */
   afkWarning: defineEvent('characters:afkWarning', {
     payload: z.object({ seconds: z.int().check(z.nonnegative()) }),
   }),
+  /** Server → client: load the model and appear at this point. */
   spawnAt: defineEvent('characters:spawnAt', {
     payload: z.object({
       x: z.number(),

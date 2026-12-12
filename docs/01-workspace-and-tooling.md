@@ -188,7 +188,7 @@ Static checks that fail CI (`framework/tooling/src/invariants.ts`, unit-tested).
 documentation may mention a banned API.
 
 1. **`nui-host`:** only `resources/[ui]/openv-ui` contains `SetNuiFocus`, `SetNuiFocusKeepInput`, `SendNUIMessage`,
-   `RegisterNuiCallback` or `ui_page`.
+   `RegisterNuiCallback`, `ui_page`, `CreateDui` or `SendDuiMessage`.
 2. **`net-events`:** no `onNet` / `emitNet` / `RegisterNetEvent` / `TriggerClientEvent` / `TriggerServerEvent` /
    `TriggerLatent*Event` outside `openv-core`'s RPC module (`src/runtime/rpc/`, `src/client/rpc/`) and
    `resources/[dev]/`, whose test resources play a cheating client on purpose and stop themselves in production. Also an oxlint

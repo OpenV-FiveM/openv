@@ -14,6 +14,28 @@ None.
 
 ## 2026-12-12
 
+- **Bus stop screen working (owner):** the fade to and from the bus stop is a little longer so the screen has drawn
+  before it shows: `departureFadeMs`, default 1 s each way (was 0.5 s), plus the same again on black. Back from the bus stop fades out over the same time before the screen goes, and
+  fades the cards in at that speed.
+- **Spawn list follows Sandbox (owner asked):** default spawn points and last location now; job spawn points (Phase 5)
+  and owned properties and apartments (Phase 6) are added through the `characters:spawnPoints` hook when those systems
+  are built (logged in `docs/sandbox-parity.md`).
+- **Bus stop screen fixes (owner):** the old Spawn At panel no longer flashes before the screen; it only appears if
+  no screen shows within 6 seconds. The cursor follows Sandbox exactly: the bus stop object nearest the camera, a
+  collision ray from the camera, that object hidden locally every frame, Sandbox's offsets to page pixels.
+- **Character select, after the first in-game test (owner):** hold the opening view (the sign) for a while before
+  moving to the scene, with a skip (`introMs`, default 6 s; any key skips). No card is picked at first, so moving to
+  one shows the camera turning to that character. Build Sandbox's bus stop spawn screen (DUI) now, restyled in
+  OpenV's look. Scene places must be easy to move and add in the creator menu: they are now their own records
+  (`player.selectSpots`) placed with the Control Plane's **Edit in world**. Pages drawn onto world objects are
+  hosted by `openv-ui` only (`CreateDui` / `SendDuiMessage` added to the `nui-host` check and invariant 3).
+- **Character select scene fixes (owner):** no camera swoop from the opening view (set up behind black, as Sandbox);
+  peds held exactly on their spots (frozen, no collision, as Sandbox).
+- **Character select layout (owner):** "Scene + slim cards, 2 steps". Character cards sit along the bottom over
+  `openv-player`'s 3D select scene (Sandbox's lodge, rooftop and casino, as `player.selectScenes` config records);
+  highlighting a card turns the camera to that character. Continue sends the character to wait at the bus stop and
+  shows the Spawn At panel with Play and Back (`characters:deselect`). Sandbox's in-world ticket machine is logged in
+  `docs/sandbox-parity.md`.
 - **No streamed asset packs (owner):** "we dont need assets". Removed from the Phase 4 deliverables in
   `docs/05-roadmap.md`, matching the earlier catalogue answer.
 - **Phase 4 inventory, loading screen (owner):** all approved. No music ships (owners add tracks, players start muted);

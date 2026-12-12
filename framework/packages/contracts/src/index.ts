@@ -24,3 +24,4 @@ export * from './registry.ts';
 export * from './ui.ts';
 export * from './controlPlane.ts';
 export * from './realtime.ts';
+export * from './player.ts';
