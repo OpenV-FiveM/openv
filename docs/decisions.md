@@ -14,6 +14,8 @@ None.
 
 ## 2026-12-12
 
+- **No streamed asset packs (owner):** "we dont need assets". Removed from the Phase 4 deliverables in
+  `docs/05-roadmap.md`, matching the earlier catalogue answer.
 - **Phase 4 inventory, loading screen (owner):** all approved. No music ships (owners add tracks, players start muted);
   rotating tips and an editable changelog (dated entries published in the Control Plane, shared with the character
   splash); cash and bank on the character cards, only to that player, with a toggle to hide them. Every Phase 4 area

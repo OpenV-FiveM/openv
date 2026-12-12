@@ -116,7 +116,7 @@ hurt and treated, be moderated. Systems and their resources: [Feature Catalogue]
    view of a ledger balance), `openv-finance` (wallet, banking, ATMs, billing, loans, shops), `openv-vehicles` (ownership, keys,
    garages, impound, fuel; dealerships moved to Phase 5), `openv-world` (time/weather, doors, blips, interiors, NPCs, sounds),
    `openv-loadscreen`, chat in `openv-core`.
-3. txAdmin recipe, CDN-first media with `sync-media` scripts, streamed asset packs.
+3. txAdmin recipe, CDN-first media with `sync-media` scripts (no streamed asset packs: owner, 2026-12-12).
 
 **Exit criteria**
 - [ ] Every Phase 4 catalogue row is Done or moved by the owner.
