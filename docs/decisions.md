@@ -14,6 +14,13 @@ None.
 
 ## 2026-12-14
 
+- **Full Sandbox audit is the next task (owner):** "Put the full audit as the next task. We are primarily rebuilding
+  sandbox into a MUCH better improved version of itself." Found: `sandbox-base`'s client init thread (`core/cl_core.lua`)
+  was only summarised in one line of the World inventory, and five `sandbox-base` items (rich presence,
+  `weaponanimations.meta`, restart handling, client helpers, the name generator) were on no list. Before anything else is
+  built, every Phase 4 inventory page is checked against every Sandbox file it covers (and Framework-V's
+  `docs/sandbox/` maps): each behaviour, value, command and flag gets a row (built, planned, waiting on a named system, or
+  missing), and anything missing is added. Player settings and the full status HUD come after the audit.
 - **Bigger slices (owner):** "we seem to be doing really small slices at a time, Lets do more each time". From now on a
   slice takes in several related catalogue rows at once (a whole screen or system with its settings), not one feature.
 - **HUD slice 3 tested (owner):** "Seems to work": state ids on U, the zoom and `/uir`.
