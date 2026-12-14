@@ -37,8 +37,8 @@ redone when the server is polished.
 | Minimap bottom left, square mask, radar only with a phone open or a GPS item | same | Build; GPS item rule with inventory |
 | Streamed custom minimap tiles and map textures | Sandbox's own files in `openv-ui` (owner, 2026-12-12) | Built |
 | Cinematic bars | same | Build |
-| Hold middle mouse to zoom the camera (FOV 20), blocked while aiming | same, keybind `_zoom` | Build |
-| `U`: state ids over players within 25 m for 6 s, then 10 s cooldown; vehicle class labels over nearby player cars | same | Build |
+| Hold middle mouse to zoom the camera (FOV 20), blocked while aiming | same, keybind `camera_zoom`, in `openv-player` | Built (slice 3) |
+| `U`: state ids over players within 25 m for 6 s, then 10 s cooldown; vehicle class labels over nearby player cars | same, in `openv-player`; vehicle class labels with vehicles | Built (slice 3); vehicle labels Build (with vehicles) |
 | Pause menu: Esc disabled, double tap within 1.5 s opens the game's pause menu | OpenV's own pause menu (below) | Build (improvement 1) |
 
 ## Vehicle HUD
@@ -57,7 +57,7 @@ redone when the server is polished.
 | `/hud`: Hide HUD, Cinematic Mode, Street or Area names, Anchor to minimap, Align items, Longer bars, Transparent bar backgrounds, Numbers instead of icons, Anchor buffs to minimap, Buffs anchor location, vehicle layout | same options, plus light or dark theme (built in Phase 3, waiting on this switch) | Build |
 | Stored per character (`HUDConfig`), defaults filled on spawn | | Build (improvement 3) |
 | `F11` toggles the HUD | same keybind | Build |
-| `/uir` resets every screen (5 minute cooldown: "You're Trying To Do This Too Much, Stop.") | same, over `Ui.reset()` (built) | Build |
+| `/uir` resets every screen (5 minute cooldown: "You're Trying To Do This Too Much, Stop.") | same, over `Ui.reset()`, cooldown per account on the server (`openv-player`) | Built (slice 3) |
 
 ## Pause menu (OpenV's own, from cortex-pause's ideas)
 

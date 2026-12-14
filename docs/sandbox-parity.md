@@ -65,6 +65,20 @@ open, or with the inventory disabled. Each of those systems calls `Hud.busy(reas
 ([Status HUD](/reference/ui/#status-hud)). Sandbox's `isDead` player state comes from medical; until then death is the
 game's own (`IsEntityDead`).
 
+## Waiting on vehicles, the staff panel and chat (HUD tools)
+
+From `sandbox-hud/client/hud.lua` `ShowIds`, `client/zoom.lua` and `server/server.lua`. Built: state ids over players
+on U, the zoom and `/uir` ([Player](/reference/player/#hud-tools)). Waiting:
+
+- **Vehicles (`openv-vehicles`):** U also labels up to 15 player vehicles within 100 m with their class (from the
+  vehicle's `Class` state), when in sight and not emergency vehicles.
+- **Staff panel:** staff (Sandbox's `isDev`) also see ids over hidden players, and the ids are measured from the
+  noclip camera while it is on; the zoom is off while the staff free camera is on.
+- **Chat:** `/uir` is a chat command and its cooldown message a chat system message; until chat exists it works from F8
+  (and any chat that runs commands) and the message is a notification.
+- **A caller:** Sandbox's `blockZoom` export and the `zoom` player state have no caller yet; they come with the first
+  system that needs them.
+
 ## Waiting on appearance (`openv-player`, Phase 4)
 
 From `sandbox-characters` (`client/nui.lua`): the scene peds wear each character's saved look. The scene itself is

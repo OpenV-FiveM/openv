@@ -886,6 +886,22 @@ output: {
 }
 ```
 
+## `player:hudTools`
+
+- Rate limit (per session, when a client calls): 1/s, burst 3
+
+```ts
+input: null
+
+output: {
+  idsRange: number;
+  idsShowMs: number;
+  idsCooldownMs: number;
+  zoomFov: number;
+  resetCooldownMs: number;
+}
+```
+
 ## `player:selectScene`
 
 - Rate limit (per session, when a client calls): 2/s, burst 4
@@ -983,6 +999,22 @@ output: {
 } | {
   ok: false;
   reason: "no_scene";
+}
+```
+
+## `player:uiReset`
+
+- Rate limit (per session, when a client calls): 1/s, burst 2
+
+```ts
+input: null
+
+output: {
+  ok: true;
+} | {
+  ok: false;
+  reason: "cooldown";
+  leftMs: number;
 }
 ```
 

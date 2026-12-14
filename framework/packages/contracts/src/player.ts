@@ -1,6 +1,7 @@
 import { z } from 'zod/mini';
 import { defineConfigNamespace, fieldInfo } from './config.ts';
 import type { PermissionDefinition } from './rbac.ts';
+import { defineKeybind } from './keybinds.ts';
 import { defineRpc } from './rpc.ts';
 
 /** `openv-player`: the character select scene, then appearance, needs, medical and more (docs/reference/player.md). */
@@ -343,12 +344,55 @@ export const SELECT_SPOT_DEFAULTS: Readonly<Record<string, SelectSpot>> = Object
   ),
 );
 
+/** Sandbox's HUD tools (`sandbox-hud`): state ids over players on U, the middle mouse zoom and `/uir`. */
+export const hudToolsSchema = z.object({
+  idsRange: z
+    .number()
+    .check(
+      z.minimum(1),
+      z.maximum(100),
+      fieldInfo({ title: 'State ids: how far away players show', unit: 'metres' }),
+    ),
+  idsShowMs: ms('State ids: how long they show', 60_000).check(z.minimum(500)),
+  idsCooldownMs: ms('State ids: wait before they can be shown again', 600_000),
+  zoomFov: z
+    .number()
+    .check(
+      z.minimum(5),
+      z.maximum(60),
+      fieldInfo({ title: 'Zoom: field of view while held', unit: 'degrees' }),
+    ),
+  resetCooldownMs: ms('/uir: wait between resets', 3_600_000),
+});
+export type HudTools = z.output<typeof hudToolsSchema>;
+
+/** The one record in `player.hudTools`. */
+export const HUD_TOOLS_KEY = 'default';
+
+/** Seed defaults: Sandbox's 25 m, 6 s, 10 s, FOV 20 and 5 minutes. */
+export const HUD_TOOLS_DEFAULTS: Readonly<Record<string, HudTools>> = {
+  [HUD_TOOLS_KEY]: {
+    idsRange: 25,
+    idsShowMs: 6000,
+    idsCooldownMs: 10_000,
+    zoomFov: 20,
+    resetCooldownMs: 300_000,
+  },
+};
+
 export const PLAYER_PERMISSIONS = {
   scenesPublish: {
     node: 'world.player.scenes.publish',
     label: 'Edit character select scenes',
     description: 'Change where characters stand, the camera views and the waiting spot on character select.',
     riskTier: 'elevated',
+  },
+  hudToolsPublish: {
+    node: 'world.player.hudTools.publish',
+    label: 'Edit HUD tools',
+    description:
+      'Change how far and how long state ids show, the zoom, and how often players may reset their screens.',
+    riskTier: 'low',
   },
 } as const satisfies Record<string, PermissionDefinition>;
 
@@ -381,9 +425,52 @@ export const PLAYER_CONFIG = {
     permission: PLAYER_PERMISSIONS.scenesPublish,
     defaults: SELECT_SPOT_DEFAULTS,
   }),
+  /** One record, `HUD_TOOLS_KEY`. */
+  hudTools: defineConfigNamespace('player.hudTools', {
+    owner: 'openv-player',
+    info: {
+      group: 'HUD',
+      label: 'HUD tools',
+      description: 'State ids over nearby players, the camera zoom, and the /uir screen reset.',
+    },
+    schema: hudToolsSchema,
+    schemaVersion: 1,
+    permission: PLAYER_PERMISSIONS.hudToolsPublish,
+    defaults: HUD_TOOLS_DEFAULTS,
+  }),
+} as const;
+
+/** Sandbox's ids are on `ids_toggle` (U); its zoom bind `_zoom` is renamed, as ids start with a letter. */
+export const PLAYER_KEYBINDS = {
+  ids: defineKeybind('ids_toggle', { key: 'u', pad: 'keyboard', description: 'HUD: show state ids' }),
+  zoom: defineKeybind('camera_zoom', {
+    key: 'mouse_middle',
+    pad: 'mouse_button',
+    description: 'Camera: zoom while held',
+  }),
+} as const;
+
+export const PLAYER_COMMANDS = {
+  /** Chat or F8: `uir` resets every screen (Sandbox's `/uir`), at most once per `resetCooldownMs`. */
+  uir: 'uir',
 } as const;
 
 export const PLAYER_RPCS = {
+  /** Client → server: the published HUD tools record. */
+  hudTools: defineRpc('player:hudTools', {
+    input: z.optional(z.null()),
+    output: hudToolsSchema,
+    rateLimit: { perSecond: 1, burst: 3 },
+  }),
+  /** Client → server: may this player reset their screens now? The server keeps the cooldown (Sandbox's). */
+  uiReset: defineRpc('player:uiReset', {
+    input: z.optional(z.null()),
+    output: z.union([
+      z.object({ ok: z.literal(true) }),
+      z.object({ ok: z.literal(false), reason: z.enum(['cooldown']), leftMs: z.int() }),
+    ]),
+    rateLimit: { perSecond: 1, burst: 2 },
+  }),
   /** Client → server: the scene to show on character select (one enabled scene, picked by the server) and its places in order. */
   selectScene: defineRpc('player:selectScene', {
     input: z.optional(z.null()),

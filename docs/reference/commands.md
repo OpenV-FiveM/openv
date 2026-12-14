@@ -332,6 +332,16 @@ Stores what the server knows about you right now in `ov_bug_reports`: position, 
 session's last 20 telemetry events and the running resources with their versions (no IP addresses). Answers
 `bug report #42 saved. Give this number to staff.` Three reports at once, then one a minute.
 
+## `uir` (F8 or chat, players)
+
+```text
+uir
+```
+
+Sandbox's UI reset: closes every screen, menu and notification, releases the cursor and redraws the HUD. Once every
+5 minutes per account (`player.hudTools` `resetCooldownMs`, kept by the server); too soon shows "You're trying to do
+this too much, stop." Owned by `openv-player`.
+
 ## `bugs` (console)
 
 ```text

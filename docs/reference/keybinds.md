@@ -23,6 +23,8 @@ declared (`unknown_name`).
 | `cancel_action` | Escape | `openv-core` | Global: cancel a progress or prompt |
 | `ui_menu_look` | Left Shift | `openv-ui` | In a menu that allows it, takes the menu back after Shift handed the camera to the game |
 | `ui_toggle` | F11 | `openv-ui` | Shows or hides the status HUD (Sandbox's id) |
+| `ids_toggle` | U | `openv-player` | Shows the state ids of players nearby for a few seconds (Sandbox's id) |
+| `camera_zoom` | Middle mouse | `openv-player` | Zooms the camera while held; aiming drops it (Sandbox: `_zoom`) |
 | `admin_menu` | Home | `openv-control-plane` | Opens the Control Plane (Sandbox's id) |
 | `builder_place` | E | `openv-control-plane` | Zone builder, moving in the world: add a polygon point, or move the shape, where you aim |
 | `builder_undo` | Backspace | `openv-control-plane` | Zone builder: remove the last polygon point |

@@ -96,6 +96,8 @@ failure: it comes back as a successful reply carrying a `Result`.
 | `characters:afkWarning` | server → client | event: idle on character selection; `{ seconds }` until the kick |
 | `kernel:reportBug` | client → server | `bug <text>` in F8: stores a snapshot in `ov_bug_reports`, answers `{ id }`; 1 per minute, burst 3 |
 | `player:selectScene` | client → server | `openv-player`: one enabled `player.selectScenes` record, picked by the server (`no_scene` when none); 2/s, burst 4 ([Player](/reference/player/)) |
+| `player:hudTools` | client → server | `openv-player`: the published `player.hudTools` record; 1/s, burst 3 ([Player](/reference/player/#hud-tools)) |
+| `player:uiReset` | client → server | `openv-player`: may this player reset their screens now (`/uir`); `cooldown` with `leftMs` otherwise; the server keeps the cooldown per account; 1/s, burst 2 |
 | `example:greet` | client → server | `openv-example`: answers the caller's principal, the zones the server sees them in and a greeting count ([SDK](/reference/sdk/)) |
 | `realtime:ticket` | client → server | a single-use ticket for the realtime sidecar with the topics the player may receive; `off`, `unavailable` or `nothing` otherwise; 1/s, burst 3 ([Realtime](/reference/realtime/)) |
 | `spatial:zones` | client → server | one page (100) of enabled zones; 20/s, burst 40 ([Zones](/reference/spatial/)) |

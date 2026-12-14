@@ -128,3 +128,4 @@ the caller's account doesn't hold the node ([RPC Reference](/reference/rpc/)).
 | `system.players.sessions.read` | See who is online | `low` | `openv-control-plane` | Open the Players section: who is online, their character and how long they have played. |
 | `world.example.settings.publish` | Edit the example greeting | `elevated` | `openv-example` | Change the example module’s greeting. |
 | `world.player.scenes.publish` | Edit character select scenes | `elevated` | `openv-player` | Change where characters stand on character select, the camera views and the waiting spot. |
+| `world.player.hudTools.publish` | Edit HUD tools | `low` | `openv-player` | Change how far and how long state ids show, the zoom, and how often players may reset their screens. |

@@ -12,8 +12,20 @@ Entries marked **Proposed** are agent proposals awaiting the owner's sign-off.
 
 None.
 
+## 2026-12-14
+
+- **Bigger slices (owner):** "we seem to be doing really small slices at a time, Lets do more each time". From now on a
+  slice takes in several related catalogue rows at once (a whole screen or system with its settings), not one feature.
+- **HUD slice 3 tested (owner):** "Seems to work": state ids on U, the zoom and `/uir`.
+
 ## 2026-12-12
 
+- **HUD slice 3, HUD tools (agent):** Sandbox's state ids on U (25 m, 6 s, then 10 s rest), the middle mouse zoom (FOV
+  20, dropped when aiming) and `/uir` (once every 5 minutes, checked by the server), built in `openv-player` (it has a
+  server side for the config record and the cooldown; `openv-ui` has none). The values are the `player.hudTools`
+  config record. The `/uir` cooldown is kept per account rather than per server id, so reconnecting doesn't skip it.
+  Sandbox's zoom bind `_zoom` is `camera_zoom` (bind ids start with a letter). Vehicle class labels, staff extras and
+  the chat message wait on their systems (`docs/sandbox-parity.md`).
 - **HUD slice 2 tested; look later (owner):** "seems good for now we can work better on the look later". The location,
   compass, minimap and resized status block work in game; their look is redone with the rest of the HUD at polish.
 - **Minimap and HUD follow AutLaaw/sandbox-fivem (owner):** the minimap was skewed, then too wide after the owner swapped

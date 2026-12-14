@@ -137,6 +137,13 @@ One record per place a character's ped stands in a select scene; the key is free
 `x, y, z, heading` (placed with **Edit in world**), and a `scenario` or an animation `dict` and `clip`. Add a record to
 add a place; remove one to take it away. Permission: `world.player.scenes.publish` (elevated).
 
+### `player.hudTools` (`openv-player`)
+
+One record, `default`, seeded with Sandbox's values. Fields: `idsRange` (metres within which state ids show; 25),
+`idsShowMs` (how long they show; 6000), `idsCooldownMs` (wait before they can show again; 10000), `zoomFov` (the
+camera's field of view while zoom is held; 20), `resetCooldownMs` (wait between `/uir` resets, per account; 300000).
+Permission: `world.player.hudTools.publish` (low). See [Player](/reference/player/#hud-tools).
+
 ## Namespaces owned by `openv-core`
 
 ### `spatial.zones`
